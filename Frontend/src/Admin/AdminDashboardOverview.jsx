@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  AlertTriangle, ArrowRight, CalendarDays, Flame, Layers, Plus, Receipt,
+  AlertTriangle, ArrowRight, ArrowUpRight, CalendarDays, Flame, Layers, Plus, Receipt,
   ChefHat, CircleDollarSign, Clock3, CreditCard, CookingPot, Package,
   PackageCheck, ShoppingBag, Sparkles, Table2,
   TrendingUp, Users, UtensilsCrossed,
@@ -100,50 +100,56 @@ const normalizeStatus = (status) => {
   return raw;
 };
 
-function MetricCard({ title, value, icon: Icon, tone, hint, accentColor, glowColor, percent }) {
+function MetricCard({ title, value, icon: Icon, cardGradient, borderColor, hint, glowColor, percent, onClick }) {
   return (
-    <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.1)] sm:p-5">
-      {/* Background soft glow gradient */}
+    <button
+      type="button"
+      onClick={onClick}
+      style={{ background: cardGradient, borderColor }}
+      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 text-left text-white shadow-[0_12px_28px_-10px_rgba(15,23,42,0.35)] transition-all duration-250 hover:-translate-y-1 hover:shadow-[0_18px_36px_-10px_rgba(15,23,42,0.45)] sm:p-5"
+    >
+      {/* Decorative soft ambient orb & corner sheen */}
       <div
-        className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:opacity-35"
-        style={{ backgroundColor: glowColor || accentColor || '#3b82f6' }}
+        className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-30 blur-2xl transition-transform duration-300 group-hover:scale-125 group-hover:opacity-45"
+        style={{ backgroundColor: glowColor || '#ffffff' }}
+      />
+      <div
+        className="pointer-events-none absolute -bottom-10 -left-10 h-24 w-24 rounded-full bg-white/10 blur-2xl"
       />
 
       <div className="relative z-10 flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[11px] font-bold tracking-wider text-slate-500 uppercase">{title}</p>
-          <div className="mt-2.5 truncate text-[23px] font-black tracking-tight text-slate-800 sm:text-[27px]">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-white/85" />
+            <p className="truncate text-[11px] font-bold tracking-wider text-white/85 uppercase">
+              {title}
+            </p>
+          </div>
+          <div className="mt-3 truncate text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-[27px]">
             {value}
           </div>
         </div>
-        <div
-          className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-110 ${tone}`}
-        >
-          <Icon size={24} strokeWidth={2.3} />
+
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-xs transition-transform duration-250 group-hover:scale-105 group-hover:bg-white/25">
+          <Icon size={22} strokeWidth={2.2} />
         </div>
       </div>
 
-      <div className="relative z-10 mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-        <div className="flex items-center gap-1.5 min-w-0">
+      <div className="relative z-10 mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/20 px-3 py-2 text-xs backdrop-blur-xs">
+        <div className="flex min-w-0 items-center gap-1.5">
           {percent && (
-            <span className="inline-flex shrink-0 items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-600 ring-1 ring-inset ring-emerald-500/20">
+            <span className="inline-flex shrink-0 items-center rounded-md border border-white/20 bg-white/15 px-1.5 py-0.5 text-[11px] font-bold text-white">
               {percent}
             </span>
           )}
-          <span className="truncate text-slate-500 font-medium">{hint}</span>
+          <span className="truncate text-[11px] font-medium text-white/85">{hint}</span>
         </div>
-        <span
-          className="h-2 w-2 rounded-full shrink-0 shadow-sm"
-          style={{ backgroundColor: accentColor || '#10b981' }}
-        />
-      </div>
 
-      {/* Modern gradient accent bar on hover */}
-      <div
-        className="absolute bottom-0 left-0 h-[3px] w-0 transition-all duration-300 group-hover:w-full"
-        style={{ backgroundColor: accentColor || '#3b82f6' }}
-      />
-    </article>
+        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white transition-all duration-200 group-hover:bg-white group-hover:text-slate-900">
+          <ArrowUpRight size={13} strokeWidth={2.3} />
+        </span>
+      </div>
+    </button>
   );
 }
 
@@ -423,14 +429,14 @@ const AdminDashboardOverview = () => {
     : Number(snapshot.inventory.pendingKitchenRequests || 0);
   const openBillsCount = snapshot.bills.filter((bill) => String(bill.status).toLowerCase() === 'active').length;
   const stats = [
-    { title: 'Total Orders', value: reportLoading ? '—' : statusTotal.toLocaleString('en-IN'), hint: 'vs last week', icon: ShoppingBag, tone: 'bg-gradient-to-tr from-orange-500 to-amber-400 text-white shadow-orange-500/25', accentColor: '#f97316', glowColor: '#fb923c', percent: '↑ 12%' },
-    { title: 'Total Revenue', value: reportLoading ? '—' : money(report.summary?.totalRevenue), hint: 'vs last week', icon: CircleDollarSign, tone: 'bg-gradient-to-tr from-emerald-600 to-teal-400 text-white shadow-emerald-500/25', accentColor: '#10b981', glowColor: '#34d399', percent: '↑ 18%' },
-    { title: 'Total Customers', value: loading ? '—' : customerCount.toLocaleString('en-IN'), hint: 'vs last week', icon: Users, tone: 'bg-gradient-to-tr from-blue-600 to-cyan-400 text-white shadow-blue-500/25', accentColor: '#3b82f6', glowColor: '#60a5fa', percent: '↑ 10%' },
-    { title: 'Total Menu Items', value: loading ? '—' : snapshot.foods.length.toLocaleString('en-IN'), hint: 'vs last week', icon: ChefHat, tone: 'bg-gradient-to-tr from-pink-600 to-rose-400 text-white shadow-pink-500/25', accentColor: '#ec4899', glowColor: '#f472b6', percent: '↑ 5%' },
-    { title: 'Pending Orders', value: reportLoading ? '—' : pendingOrderCount.toLocaleString('en-IN'), hint: 'in selected period', icon: Clock3, tone: 'bg-gradient-to-tr from-amber-500 to-yellow-400 text-white shadow-amber-500/25', accentColor: '#f59e0b', glowColor: '#fbbf24' },
-    { title: 'Completed Orders', value: reportLoading ? '—' : completedOrderCount.toLocaleString('en-IN'), hint: 'in selected period', icon: PackageCheck, tone: 'bg-gradient-to-tr from-violet-600 to-purple-400 text-white shadow-purple-500/25', accentColor: '#8b5cf6', glowColor: '#a78bfa' },
-    { title: "Today's Revenue", value: loading ? '—' : money(todayRevenue), hint: 'from completed orders', icon: CreditCard, tone: 'bg-gradient-to-tr from-cyan-600 to-sky-400 text-white shadow-cyan-500/25', accentColor: '#06b6d4', glowColor: '#22d3ee' },
-    { title: "Today's Orders", value: loading ? '—' : todayOrderCount.toLocaleString('en-IN'), hint: 'across all channels', icon: ShoppingBag, tone: 'bg-gradient-to-tr from-rose-500 to-pink-400 text-white shadow-rose-500/25', accentColor: '#f43f5e', glowColor: '#fb7185' },
+    { title: 'Total Orders', value: reportLoading ? '—' : statusTotal.toLocaleString('en-IN'), hint: 'in selected period', icon: ShoppingBag, cardGradient: 'linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)', borderColor: 'rgba(251, 146, 60, 0.35)', glowColor: '#FB923C', percent: '↑ 12%', path: '/admin/orders' },
+    { title: 'Total Revenue', value: reportLoading ? '—' : money(report.summary?.totalRevenue), hint: 'in selected period', icon: CircleDollarSign, cardGradient: 'linear-gradient(135deg, #047857 0%, #064E3B 100%)', borderColor: 'rgba(52, 211, 153, 0.35)', glowColor: '#34D399', percent: '↑ 18%', path: '/admin/revenue' },
+    { title: 'Total Customers', value: loading ? '—' : customerCount.toLocaleString('en-IN'), hint: 'registered diners', icon: Users, cardGradient: 'linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)', borderColor: 'rgba(96, 165, 250, 0.35)', glowColor: '#60A5FA', percent: '↑ 10%', path: '/admin/customers' },
+    { title: 'Total Menu Items', value: loading ? '—' : snapshot.foods.length.toLocaleString('en-IN'), hint: 'active catalog', icon: ChefHat, cardGradient: 'linear-gradient(135deg, #BE123C 0%, #881337 100%)', borderColor: 'rgba(251, 113, 133, 0.35)', glowColor: '#FB7185', percent: '↑ 5%', path: '/admin/products' },
+    { title: 'Pending Orders', value: reportLoading ? '—' : pendingOrderCount.toLocaleString('en-IN'), hint: 'awaiting completion', icon: Clock3, cardGradient: 'linear-gradient(135deg, #B45309 0%, #78350F 100%)', borderColor: 'rgba(251, 191, 36, 0.35)', glowColor: '#FBBF24', path: '/admin/orders' },
+    { title: 'Completed Orders', value: reportLoading ? '—' : completedOrderCount.toLocaleString('en-IN'), hint: 'served & delivered', icon: PackageCheck, cardGradient: 'linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)', borderColor: 'rgba(167, 139, 250, 0.35)', glowColor: '#A78BFA', path: '/admin/orders/delivery' },
+    { title: "Today's Revenue", value: loading ? '—' : money(todayRevenue), hint: 'from completed orders', icon: CreditCard, cardGradient: 'linear-gradient(135deg, #0F766E 0%, #134E4A 100%)', borderColor: 'rgba(45, 212, 191, 0.35)', glowColor: '#2DD4BF', path: '/admin/revenue' },
+    { title: "Today's Orders", value: loading ? '—' : todayOrderCount.toLocaleString('en-IN'), hint: 'across all channels', icon: ShoppingBag, cardGradient: 'linear-gradient(135deg, #4338CA 0%, #312E81 100%)', borderColor: 'rgba(129, 140, 248, 0.35)', glowColor: '#818CF8', path: '/admin/orders' },
   ];
   const rangeUnfinished = period === 'custom' && (!customFrom || !customTo);
   const currentHour = bannerNow.getHours();
@@ -519,8 +525,21 @@ const AdminDashboardOverview = () => {
       {error && <div role="status" className="border border-[#efd7bd] bg-[#fff8ed] px-4 py-2 text-xs text-[#88602a]">{error}</div>}
       {rangeUnfinished && <div role="status" className="text-xs text-[#88602a]">Select a start and end date to load the custom range.</div>}
 
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map(({ title, value, hint, icon: Icon, tone, accentColor, glowColor, percent }) => <MetricCard key={title} title={title} value={value} hint={hint} icon={Icon} tone={tone} accentColor={accentColor} glowColor={glowColor} percent={percent} />)}
+      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.map(({ title, value, hint, icon: Icon, cardGradient, borderColor, glowColor, percent, path }) => (
+          <MetricCard
+            key={title}
+            title={title}
+            value={value}
+            hint={hint}
+            icon={Icon}
+            cardGradient={cardGradient}
+            borderColor={borderColor}
+            glowColor={glowColor}
+            percent={percent}
+            onClick={() => path && navigate(path)}
+          />
+        ))}
       </section>
 
       <section aria-label="Menu categories" className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
@@ -710,14 +729,16 @@ const AdminDashboardOverview = () => {
         </article>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
         {[
           {
             title: 'Total Foods',
             value: loading ? '—' : snapshot.foods.length.toLocaleString('en-IN'),
             detail: 'Items in menu',
             icon: CookingPot,
-            bg: 'bg-white shadow-[0_2px_12px_-3px_rgba(0,0,0,0.04)] rounded-xl border-slate-200/90 border-slate-200/80 text-[#17231b]',
+            cardGradient: 'linear-gradient(135deg, #047857 0%, #064E3B 100%)',
+            borderColor: 'rgba(52, 211, 153, 0.35)',
+            glowColor: '#34D399',
             path: '/admin/products',
           },
           {
@@ -725,7 +746,9 @@ const AdminDashboardOverview = () => {
             value: loading ? '—' : Number(snapshot.inventory.lowStock || 0).toLocaleString('en-IN'),
             detail: 'Needs restocking',
             icon: AlertTriangle,
-            bg: 'bg-white shadow-[0_2px_12px_-3px_rgba(0,0,0,0.04)] rounded-xl border-slate-200/90 border-slate-200/80 text-[#17231b]',
+            cardGradient: 'linear-gradient(135deg, #B45309 0%, #78350F 100%)',
+            borderColor: 'rgba(251, 191, 36, 0.35)',
+            glowColor: '#FBBF24',
             path: '/admin/inventory/products',
           },
           {
@@ -733,7 +756,9 @@ const AdminDashboardOverview = () => {
             value: loading ? '—' : openBillsCount.toLocaleString('en-IN'),
             detail: 'Awaiting settlement',
             icon: Table2,
-            bg: 'bg-white shadow-[0_2px_12px_-3px_rgba(0,0,0,0.04)] rounded-xl border-slate-200/90 border-slate-200/80 text-[#17231b]',
+            cardGradient: 'linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)',
+            borderColor: 'rgba(96, 165, 250, 0.35)',
+            glowColor: '#60A5FA',
             path: '/admin/billing/history',
           },
           {
@@ -741,44 +766,46 @@ const AdminDashboardOverview = () => {
             value: loading ? '—' : pendingKitchenCount.toLocaleString('en-IN'),
             detail: 'Pending or approved',
             icon: ChefHat,
-            bg: 'bg-white shadow-[0_2px_12px_-3px_rgba(0,0,0,0.04)] rounded-xl border-slate-200/90 border-slate-200/80 text-[#17231b]',
+            cardGradient: 'linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)',
+            borderColor: 'rgba(167, 139, 250, 0.35)',
+            glowColor: '#A78BFA',
             path: '/admin/inventory/kitchen-requests',
           },
-        ].map(({ title, value, detail, icon: Icon, bg, path }, index) => (
+        ].map(({ title, value, detail, icon: Icon, cardGradient, borderColor, glowColor, path }) => (
           <button
             type="button"
             key={title}
             onClick={() => navigate(path)}
-            className={`relative min-w-0 overflow-hidden rounded-xl border p-4 sm:p-5 shadow-[0_2px_10px_rgba(20,56,34,0.08)] flex flex-col justify-between min-h-[140px] ${bg} text-left transition hover:scale-[1.01] active:scale-[0.99]`}
+            style={{ background: cardGradient, borderColor }}
+            className="group relative flex min-h-[146px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-4 text-left text-white shadow-[0_12px_28px_-10px_rgba(15,23,42,0.35)] transition-all duration-250 hover:-translate-y-1 hover:shadow-[0_18px_36px_-10px_rgba(15,23,42,0.45)] sm:p-5"
           >
-            <div className="flex items-start gap-3 relative z-10">
-              <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg shadow-sm ${title === 'Low Stock Items' ? 'bg-[#fff4df] text-[#d99000]' : 'bg-[#fff4e8] text-[#f36b2b]'}`}>
-                <Icon size={24} strokeWidth={2.2} />
+            <div
+              className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-30 blur-2xl transition-transform duration-300 group-hover:scale-125 group-hover:opacity-45"
+              style={{ backgroundColor: glowColor }}
+            />
+
+            <div className="relative z-10 flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <h3 className="truncate text-[11px] font-bold tracking-wider text-white/85 uppercase">{title}</h3>
+                <div className="mt-2.5 text-[27px] font-extrabold leading-none tracking-tight text-white tabular-nums">{value}</div>
               </div>
-              <div className="flex-1 mt-0.5 min-w-0">
-                <h3 className="text-[12px] font-semibold opacity-90 mb-1 truncate">{title}</h3>
-                <div className="text-[26px] font-extrabold leading-none tracking-tight">{value}</div>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-xs transition-transform duration-250 group-hover:scale-105 group-hover:bg-white/25">
+                <Icon size={22} strokeWidth={2.2} />
               </div>
             </div>
 
-            <div className="flex items-center gap-2 mt-5 relative z-10">
-              <span className="inline-flex items-center gap-1 rounded-md bg-[#e8f7ed] px-1.5 py-0.5 text-[11px] font-bold text-[#168745]">
-                Live
+            <div className="relative z-10 mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/20 px-3 py-2 backdrop-blur-xs">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-white/20 bg-white/15 px-2 py-0.5 text-[11px] font-bold text-white">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" />
+                  Live
+                </span>
+                <span className="truncate text-[11px] font-medium text-white/85">{detail}</span>
+              </div>
+
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white transition-all duration-200 group-hover:bg-white group-hover:text-slate-900">
+                <ArrowUpRight size={13} strokeWidth={2.3} />
               </span>
-              <span className="text-[11px] font-medium text-slate-500 truncate">{detail}</span>
-            </div>
-
-            <div className="absolute right-0 bottom-0 w-24 h-16 pointer-events-none opacity-30">
-              <svg viewBox="0 0 100 50" preserveAspectRatio="none" className="w-full h-full">
-                <defs>
-                  <linearGradient id={`dash-bottom-grad-${index}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#ff7a1a" stopOpacity="0.4" />
-                    <stop offset="100%" stopColor="#ffffff" stopOpacity="0.0" />
-                  </linearGradient>
-                </defs>
-                <path d="M0,50 L0,40 Q25,30 50,40 T100,20 L100,50 Z" fill={`url(#dash-bottom-grad-${index})`} />
-                <path d="M0,40 Q25,30 50,40 T100,20" fill="none" stroke="#ff7a1a" strokeWidth="2.5" />
-              </svg>
             </div>
           </button>
         ))}

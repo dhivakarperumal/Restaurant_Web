@@ -29,8 +29,6 @@ const AdminLayout = () => {
   const isPrintPage = location.pathname.includes('/admin/pt-form/print/');
   const isBillingOrderPage = location.pathname === '/admin/billing/order';
   const isPosPage = location.pathname === '/admin/billing';
-  const isDashboard = location.pathname === '/admin';
-  const isProductsPage = location.pathname === '/admin/products';
 
 
   return (
@@ -70,12 +68,12 @@ const AdminLayout = () => {
         )}
 
         {/* Page Content */}
-        <main className={`flex-1 ${isPrintPage || isPosPage || isBillingOrderPage ? 'min-h-0 overflow-hidden p-0' : 'p-4 sm:p-5 lg:p-6'} ${!isPrintPage && !isBillingOrderPage ? 'overflow-y-auto' : ''} bg-white print:p-0 print:m-0 print:overflow-visible`}>
-          <div className={isBillingOrderPage ? 'h-full min-h-0 bg-transparent' : isPrintPage ? '' : isDashboard || isProductsPage || isPosPage ? 'bg-transparent print:bg-transparent print:border-none print:p-0 print:m-0 print:shadow-none print:backdrop-filter-none' : 'glass-container bg-white print:bg-transparent print:border-none print:p-0 print:m-0 print:shadow-none print:backdrop-filter-none'}>
+        <main className={`flex-1 ${isPrintPage || isPosPage || isBillingOrderPage ? 'min-h-0 overflow-hidden p-0' : 'p-4 sm:p-5 lg:p-6'} ${!isPrintPage && !isBillingOrderPage ? 'overflow-y-auto' : ''} ${isPrintPage ? 'bg-white' : 'admin-main-canvas'} print:p-0 print:m-0 print:bg-white print:overflow-visible`}>
+          <div className={isBillingOrderPage ? 'h-full min-h-0 bg-transparent' : isPrintPage ? '' : 'bg-transparent print:bg-transparent print:border-none print:p-0 print:m-0 print:shadow-none print:backdrop-filter-none'}>
             <Suspense fallback={
               <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4 print:hidden">
-                <PacmanLoader color="#ef4444" size={20} />
-                <p className="text-white/30 text-[10px] tracking-widest uppercase">Accessing Terminal...</p>
+                <PacmanLoader color="#0A4731" size={20} />
+                <p className="text-slate-500 text-[10px] tracking-widest uppercase">Accessing Terminal...</p>
               </div>
             }>
               <Outlet context={{

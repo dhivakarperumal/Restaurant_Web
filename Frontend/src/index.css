@@ -345,6 +345,15 @@
   color: var(--admin-color-primary);
 }
 
+.admin-theme .admin-main-canvas {
+  background-color: #eef4f1;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 42%),
+    radial-gradient(at 100% 8%, rgba(254, 185, 20, 0.10) 0px, transparent 36%),
+    radial-gradient(at 55% 100%, rgba(10, 71, 49, 0.08) 0px, transparent 48%),
+    linear-gradient(180deg, #eff6f2 0%, #e9f0ed 52%, #f4f7f5 100%);
+}
+
 html {
   scroll-behavior: smooth;
 }
