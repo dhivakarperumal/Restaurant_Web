@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  AlertTriangle, ArrowRight, CalendarDays, Flame, Layers, Receipt,
+  AlertTriangle, ArrowRight, CalendarDays, Flame, Layers, Plus, Receipt,
   ChefHat, CircleDollarSign, Clock3, CreditCard, CookingPot, Package,
-  PackageCheck, ShoppingBag, Table2,
+  PackageCheck, ShoppingBag, Sparkles, Table2,
   TrendingUp, Users, UtensilsCrossed,
 } from 'lucide-react';
 import {
@@ -11,6 +11,7 @@ import {
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 import api, { BACKEND_BASE_URL } from '../api';
+import { useAuth } from '../PrivateRouter/AuthContext';
 
 const PERIODS = [
   ['today', 'Today'], ['yesterday', 'Yesterday'], ['week', 'This Week'],
@@ -148,6 +149,7 @@ function MetricCard({ title, value, icon: Icon, tone, hint, accentColor, glowCol
 
 const AdminDashboardOverview = () => {
   const navigate = useNavigate();
+  const { userProfile, profileName } = useAuth();
   const [period, setPeriod] = useState('year');
   const [customFrom, setCustomFrom] = useState('');
   const [customTo, setCustomTo] = useState('');
@@ -157,6 +159,7 @@ const AdminDashboardOverview = () => {
   const [reportLoading, setReportLoading] = useState(true);
   const [error, setError] = useState('');
   const [kitchenRequestsLoaded, setKitchenRequestsLoaded] = useState(false);
+  const [bannerNow] = useState(() => new Date());
 
   useEffect(() => {
     const controller = new AbortController();
@@ -430,21 +433,86 @@ const AdminDashboardOverview = () => {
     { title: "Today's Orders", value: loading ? '—' : todayOrderCount.toLocaleString('en-IN'), hint: 'across all channels', icon: ShoppingBag, tone: 'bg-gradient-to-tr from-rose-500 to-pink-400 text-white shadow-rose-500/25', accentColor: '#f43f5e', glowColor: '#fb7185' },
   ];
   const rangeUnfinished = period === 'custom' && (!customFrom || !customTo);
+  const currentHour = bannerNow.getHours();
+  const timeGreeting = currentHour < 12 ? 'Good Morning' : currentHour < 17 ? 'Good Afternoon' : 'Good Evening';
+  const adminName = userProfile?.displayName || profileName || 'Admin';
+  const todayLabel = formatDate(bannerNow, { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
 
   return (
-    <main className="min-h-screen space-y-3 pb-8 text-[#17231b] sm:space-y-4">
-      <section className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="m-0 flex items-baseline gap-3 whitespace-nowrap leading-tight text-slate-800">
-            <span className="shrink-0 text-[26px] font-bold sm:text-[18px]">Welcome My Dashboard</span>
-          </h1>
-          <p className="mt-1 text-[10px] leading-5 text-slate-500 sm:text-[12px]">Here’s what’s happening at your restaurant today.</p>
-        </div>
-        <div className="flex flex-wrap items-center justify-end gap-2">
-        {period === 'custom' && <>
-          <input type="date" aria-label="Start date" value={customFrom} onChange={(event) => setCustomFrom(event.target.value)} className="h-9 rounded-lg border border-[#dfe7dc] bg-white px-2 text-xs" />
-          <input type="date" aria-label="End date" value={customTo} onChange={(event) => setCustomTo(event.target.value)} className="h-9 rounded-lg border border-[#dfe7dc] bg-white px-2 text-xs" />
-        </>}
+    <main className="min-h-screen space-y-4 pb-8 text-[#17231b] sm:space-y-5">
+      <section
+        aria-label="Admin welcome banner"
+        className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-gradient-to-br from-[#0A4731] via-[#0E593E] to-[#062D22] p-5 text-white shadow-[0_14px_34px_-12px_rgba(10,71,49,0.45)] sm:p-6"
+      >
+        <div className="pointer-events-none absolute -right-12 -top-14 h-52 w-52 rounded-full bg-emerald-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-16 left-1/3 h-44 w-44 rounded-full bg-amber-300/10 blur-3xl" />
+
+        <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-white/10 px-3 py-1 text-emerald-100 backdrop-blur-sm">
+                <Sparkles size={12} className="text-amber-300" />
+                {timeGreeting}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/15 px-3 py-1 text-white/85">
+                <CalendarDays size={12} className="text-emerald-300" />
+                {todayLabel}
+              </span>
+            </div>
+
+            <h1 className="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+              Welcome back, {adminName}!
+            </h1>
+            <p className="mt-1.5 text-xs leading-relaxed text-emerald-100/85 sm:text-sm">
+              Here’s what’s happening across your restaurant’s dining, delivery, and kitchen operations today.
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur-sm">
+                <span className="h-2 w-2 rounded-full bg-emerald-300" />
+                <span className="text-emerald-100/85">Today’s Orders:</span>
+                <strong className="font-bold text-white">{loading ? '—' : todayOrderCount.toLocaleString('en-IN')}</strong>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur-sm">
+                <span className="h-2 w-2 rounded-full bg-amber-300" />
+                <span className="text-emerald-100/85">Open Bills:</span>
+                <strong className="font-bold text-white">{loading ? '—' : openBillsCount.toLocaleString('en-IN')}</strong>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur-sm">
+                <span className="h-2 w-2 rounded-full bg-sky-300" />
+                <span className="text-emerald-100/85">Active Deliveries:</span>
+                <strong className="font-bold text-white">{loading ? '—' : activeDeliveryCount.toLocaleString('en-IN')}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-end">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => navigate('/admin/billing/new')}
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#0A4731] shadow-md transition hover:-translate-y-0.5 hover:bg-emerald-50"
+              >
+                <Plus size={15} strokeWidth={2.5} />
+                New Order
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/admin/orders')}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+              >
+                View All Orders
+                <ArrowRight size={14} />
+              </button>
+            </div>
+
+            {period === 'custom' && (
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/15 bg-black/15 p-1.5 backdrop-blur-sm">
+                <input type="date" aria-label="Start date" value={customFrom} onChange={(event) => setCustomFrom(event.target.value)} className="h-8 rounded-lg border border-white/20 bg-white px-2 text-xs text-slate-800" />
+                <input type="date" aria-label="End date" value={customTo} onChange={(event) => setCustomTo(event.target.value)} className="h-8 rounded-lg border border-white/20 bg-white px-2 text-xs text-slate-800" />
+              </div>
+            )}
+          </div>
         </div>
       </section>
 

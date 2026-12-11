@@ -336,7 +336,7 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                   {/* ===== SUB MENU ===== */}
                   {!collapsed && (
                     <div
-                      className={`ml-6 pl-3 mt-1.5 space-y-1 border-l border-white/15 overflow-hidden transition-all duration-200 ${isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                      className={`ml-6 pl-3 mt-1.5 space-y-1 overflow-hidden transition-all duration-200 ${isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                         }`}
                     >
                       {item.children.map((sub) => {
@@ -360,7 +360,7 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                               isActive
                                 ? "admin-sidebar-link-active font-bold"
                                 : "text-white/85 hover:text-white"
-                            } flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs`}
+                            } flex items-center gap-2.5 rounded-xl px-3 py-3.5 text-xs`}
                             title={collapsed && sub.badge ? `${sub.label} (${pendingCount})` : ''}
                           >
                             <SubIcon className="w-3.5 h-3.5 shrink-0" />

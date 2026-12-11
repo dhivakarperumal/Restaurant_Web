@@ -247,7 +247,7 @@ const ChefSidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                   {/* ===== SUB MENU ===== */}
                   {!collapsed && (
                     <div
-                      className={`ml-6 pl-3 mt-1.5 space-y-1 border-l border-white/15 overflow-hidden transition-all duration-200 ${isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                      className={`ml-6 pl-3 mt-1.5 space-y-1 overflow-hidden transition-all duration-200 ${isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                         }`}
                     >
                       {item.children.map((sub) => {
@@ -268,7 +268,7 @@ const ChefSidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                             to={sub.path}
                             onClick={() => isOpen && onClose()}
                             className={`
-                              admin-sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold
+                              admin-sidebar-link flex items-center gap-2.5 px-3 py-3.5 rounded-xl text-xs font-semibold
                               ${isActive
                                 ? "admin-sidebar-link-active font-bold"
                                 : "text-white/85 hover:text-white"
