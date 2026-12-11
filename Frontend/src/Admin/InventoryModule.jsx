@@ -106,7 +106,7 @@ function InventoryTable({ columns, rows, emptyText = 'No records found.' }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
       <table className="min-w-full text-left text-sm">
-        <thead className="bg-orange-50 text-orange-700 border-b border-orange-100">
+        <thead className="border-b border-white/15 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
           <tr>
             {columns.map((column) => (
               <th key={column.key} className="whitespace-nowrap px-3 py-3 font-semibold">{column.label}</th>
@@ -867,15 +867,15 @@ function ProductsPage({ readOnly = false }) {
       )}
 
       {!readOnly && viewProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4" role="presentation" onMouseDown={(event) => {
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-md" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setViewProduct(null);
         }}>
-          <section className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="product-details-title">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 id="product-details-title" className="text-xl font-bold text-slate-900">Product Details</h2>
-              <button type="button" onClick={() => setViewProduct(null)} aria-label="Close product details" className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-600">×</button>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-[120px_1fr]">
+          <section className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="product-details-title">
+            <header className="flex items-center justify-between px-5 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
+              <h2 id="product-details-title" className="text-xl font-bold text-white">Product Details</h2>
+              <button type="button" onClick={() => setViewProduct(null)} aria-label="Close product details" className="rounded-full bg-white/10 px-2.5 py-1 text-sm font-semibold text-white/85 transition hover:bg-white/20 hover:text-white">×</button>
+            </header>
+            <div className="grid gap-4 p-5 sm:grid-cols-[120px_1fr]">
               <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-xl bg-slate-100 text-slate-500">
                 {viewProduct.image_url ? <img src={inventoryImageUrl(viewProduct.image_url)} alt={viewProduct.product_name} className="h-full w-full object-cover" /> : <Package size={32} />}
               </div>
@@ -897,13 +897,17 @@ function ProductsPage({ readOnly = false }) {
       )}
 
       {!readOnly && isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-xl font-bold text-slate-900">{editingProductId ? 'Edit Grocery' : 'Add Grocery'}</h2>
-              <button type="button" onClick={() => { setIsAddModalOpen(false); setEditingProductId(null); }} className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-600">×</button>
-            </div>
-            <form className="space-y-3" onSubmit={handleSubmit}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-md">
+          <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+            <header className="flex items-center justify-between px-5 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
+              <div>
+                <h2 className="text-xl font-bold text-white">{editingProductId ? 'Edit Grocery' : 'Add Grocery'}</h2>
+                <p className="mt-1 text-sm text-white/75">{editingProductId ? 'Update grocery details and stock levels.' : 'Add a grocery item to your inventory.'}</p>
+              </div>
+              <button type="button" onClick={() => { setIsAddModalOpen(false); setEditingProductId(null); }} aria-label="Close grocery form" className="rounded-full bg-white/10 px-2.5 py-1 text-sm font-semibold text-white/85 transition hover:bg-white/20 hover:text-white">×</button>
+            </header>
+            <form onSubmit={handleSubmit}>
+              <div className="space-y-3 p-5">
               <FormField label="Grocery name" required>
                 <input value={form.product_name} onChange={(e) => setForm({ ...form, product_name: e.target.value })} placeholder="Enter grocery name" className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]" required />
               </FormField>
@@ -925,10 +929,11 @@ function ProductsPage({ readOnly = false }) {
                   <option value="Inactive">Inactive</option>
                 </select>
               </FormField>
-              <div className="flex justify-end gap-3 pt-2">
-                <button type="button" onClick={() => { setIsAddModalOpen(false); setEditingProductId(null); }} className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700" disabled={isSavingProduct}>Cancel</button>
-                <button type="submit" disabled={isSavingProduct} className="rounded-xl bg-[#FF5A00] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#E94B00] disabled:cursor-not-allowed disabled:opacity-60">{isSavingProduct ? "Saving..." : editingProductId ? "Save Changes" : "Save Product"}</button>
               </div>
+              <footer className="flex justify-end gap-3 border-t border-white/10 px-5 py-4" style={{ background: 'var(--admin-sidebar-bg)' }}>
+                <button type="button" onClick={() => { setIsAddModalOpen(false); setEditingProductId(null); }} className="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20" disabled={isSavingProduct}>Cancel</button>
+                <button type="submit" disabled={isSavingProduct} className="rounded-xl bg-[#FF5A00] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#E94B00] disabled:cursor-not-allowed disabled:opacity-60">{isSavingProduct ? "Saving..." : editingProductId ? "Save Changes" : "Save Product"}</button>
+              </footer>
             </form>
           </div>
         </div>
@@ -2052,14 +2057,18 @@ function KitchenRequestsPage() {
       </div>
 
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-xl font-bold text-slate-900">{editingRequestId ? 'Edit Kitchen Request' : 'Add Kitchen Request'}</h2>
-              <button type="button" onClick={() => { setIsAddModalOpen(false); setEditingRequestId(null); resetForm(); }} className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-600">×</button>
-            </div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-md">
+          <div className="scrollbar-hide max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+            <header className="flex items-center justify-between px-5 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
+              <div>
+                <h2 className="text-xl font-bold text-white">{editingRequestId ? 'Edit Kitchen Request' : 'Add Kitchen Request'}</h2>
+                <p className="mt-1 text-sm text-white/75">{editingRequestId ? 'Update the request details and requested items.' : 'Request inventory items for kitchen use.'}</p>
+              </div>
+              <button type="button" onClick={() => { setIsAddModalOpen(false); setEditingRequestId(null); resetForm(); }} aria-label="Close kitchen request form" className="rounded-full bg-white/10 px-2.5 py-1 text-sm font-semibold text-white/85 transition hover:bg-white/20 hover:text-white">×</button>
+            </header>
 
-            <form className="space-y-4" onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit}>
+              <div className="space-y-4 p-5">
               <div className="grid gap-3 md:grid-cols-2">
                 <FormField label="Request number" required>
                   <input value={form.request_number} onChange={(e) => setForm({ ...form, request_number: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]" placeholder="KR-1001" required />
@@ -2121,25 +2130,29 @@ function KitchenRequestsPage() {
               <FormField label="Notes">
                 <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]" rows={3} placeholder="Add chef requirement or notes" />
               </FormField>
-
-              <div className="flex justify-end gap-3 pt-2">
-                <button type="button" onClick={() => { setIsAddModalOpen(false); setEditingRequestId(null); resetForm(); }} className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button>
-                <button type="submit" className="rounded-xl bg-[#FF5A00] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#E94B00]">{editingRequestId ? 'Save Changes' : 'Send Request'}</button>
               </div>
+              <footer className="flex justify-end gap-3 border-t border-white/10 px-5 py-4" style={{ background: 'var(--admin-sidebar-bg)' }}>
+                <button type="button" onClick={() => { setIsAddModalOpen(false); setEditingRequestId(null); resetForm(); }} className="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20">Cancel</button>
+                <button type="submit" className="rounded-xl bg-[#FF5A00] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#E94B00]">{editingRequestId ? 'Save Changes' : 'Send Request'}</button>
+              </footer>
             </form>
           </div>
         </div>
       )}
 
       {viewRequest && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4" role="presentation" onMouseDown={(event) => {
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-md" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setViewRequest(null);
         }}>
-          <section className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="kitchen-request-details-title">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 id="kitchen-request-details-title" className="text-xl font-bold text-slate-900">Kitchen Request Details</h2>
-              <button type="button" onClick={() => setViewRequest(null)} aria-label="Close request details" className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-600">×</button>
-            </div>
+          <section className="scrollbar-hide max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="kitchen-request-details-title">
+            <header className="flex items-center justify-between px-5 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
+              <div>
+                <h2 id="kitchen-request-details-title" className="text-xl font-bold text-white">Kitchen Request Details</h2>
+                <p className="mt-1 text-sm text-white/75">{viewRequest.request_number || 'Request details'}</p>
+              </div>
+              <button type="button" onClick={() => setViewRequest(null)} aria-label="Close request details" className="rounded-full bg-white/10 px-2.5 py-1 text-sm font-semibold text-white/85 transition hover:bg-white/20 hover:text-white">×</button>
+            </header>
+            <div className="p-5">
             <dl className="grid gap-4 text-sm sm:grid-cols-2">
               <div><dt className="text-slate-500">Request number</dt><dd className="font-semibold text-slate-900">{viewRequest.request_number || '—'}</dd></div>
               <div><dt className="text-slate-500">Status</dt><dd><StatusBadge value={viewRequest.status || 'Pending'} /></dd></div>
@@ -2162,27 +2175,29 @@ function KitchenRequestsPage() {
                 <p className="rounded-xl bg-slate-50 p-3 text-sm text-slate-500">No request items.</p>
               )}
             </div>
+            </div>
           </section>
         </div>
       )}
 
       {approvalRequest && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/45 p-4" role="presentation" onMouseDown={(event) => {
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-md" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setApprovalRequest(null);
         }}>
-          <section className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="issue-kitchen-request-title">
-            <div className="mb-4 flex items-start justify-between gap-4">
+          <section className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="issue-kitchen-request-title">
+            <header className="flex items-start justify-between gap-4 px-5 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
               <div>
-                <h2 id="issue-kitchen-request-title" className="text-xl font-bold text-slate-900">Approve Kitchen Request</h2>
-                <p className="mt-1 text-sm text-slate-500">{approvalRequest.request_number}</p>
+                <h2 id="issue-kitchen-request-title" className="text-xl font-bold text-white">Approve Kitchen Request</h2>
+                <p className="mt-1 text-sm text-white/75">{approvalRequest.request_number}</p>
               </div>
-              <button type="button" onClick={() => setApprovalRequest(null)} aria-label="Close approval confirmation" className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-600">×</button>
-            </div>
-            <p className="mb-3 text-sm text-slate-700">Confirm approval to add these requested quantities to current stock:</p>
+              <button type="button" onClick={() => setApprovalRequest(null)} aria-label="Close approval confirmation" className="rounded-full bg-white/10 px-2.5 py-1 text-sm font-semibold text-white/85 transition hover:bg-white/20 hover:text-white">×</button>
+            </header>
+            <div className="space-y-4 p-5">
+            <p className="text-sm text-slate-700">Confirm approval to add these requested quantities to current stock:</p>
             {approvalRequest.items?.length ? (
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="min-w-full text-left text-sm">
-                  <thead className="bg-orange-50 text-orange-700 border-b border-orange-100">
+                  <thead className="border-b border-white/15 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
                     <tr>
                       <th className="px-3 py-2 font-semibold">Product</th>
                       <th className="px-3 py-2 font-semibold">Current stock</th>
@@ -2212,8 +2227,9 @@ function KitchenRequestsPage() {
             ) : (
               <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">No stock items are listed for this request.</p>
             )}
-            <div className="mt-5 flex justify-end gap-3">
-              <button type="button" onClick={() => setApprovalRequest(null)} className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button>
+            </div>
+            <footer className="flex justify-end gap-3 border-t border-white/10 px-5 py-4" style={{ background: 'var(--admin-sidebar-bg)' }}>
+              <button type="button" onClick={() => setApprovalRequest(null)} className="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20">Cancel</button>
               <button
                 type="button"
                 onClick={async () => {
@@ -2225,23 +2241,23 @@ function KitchenRequestsPage() {
               >
                 Approve & Add Stock
               </button>
-            </div>
+            </footer>
           </section>
         </div>
       )}
 
       {rejectionRequest && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/45 p-4" role="presentation" onMouseDown={(event) => {
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-md" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setRejectionRequest(null);
         }}>
-          <section className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="reject-kitchen-request-title">
-            <div className="mb-4 flex items-start justify-between gap-4">
+          <section className="w-full overflow-hidden max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="reject-kitchen-request-title">
+            <header className="flex items-start justify-between gap-4 px-5 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
               <div>
-                <h2 id="reject-kitchen-request-title" className="text-xl font-bold text-slate-900">Reject Kitchen Request</h2>
-                <p className="mt-1 text-sm text-slate-500">{rejectionRequest.request_number}</p>
+                <h2 id="reject-kitchen-request-title" className="text-xl font-bold text-white">Reject Kitchen Request</h2>
+                <p className="mt-1 text-sm text-white/75">{rejectionRequest.request_number}</p>
               </div>
-              <button type="button" onClick={() => setRejectionRequest(null)} aria-label="Close rejection dialog" className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-600">×</button>
-            </div>
+              <button type="button" onClick={() => setRejectionRequest(null)} aria-label="Close rejection dialog" className="rounded-full bg-white/10 px-2.5 py-1 text-sm font-semibold text-white/85 transition hover:bg-white/20 hover:text-white">×</button>
+            </header>
             <form onSubmit={(event) => {
               event.preventDefault();
               if (!rejectionReason.trim()) {
@@ -2250,6 +2266,7 @@ function KitchenRequestsPage() {
               }
               handleRequestAction(rejectionRequest.id, 'reject');
             }}>
+              <div className="p-5">
               <label htmlFor="kitchen-request-rejection-reason" className="mb-2 block text-sm font-medium text-slate-700">Rejection reason</label>
               <textarea
                 id="kitchen-request-rejection-reason"
@@ -2260,10 +2277,11 @@ function KitchenRequestsPage() {
                 placeholder="Explain why this request is being rejected"
                 required
               />
-              <div className="mt-5 flex justify-end gap-3">
-                <button type="button" onClick={() => setRejectionRequest(null)} className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button>
-                <button type="submit" className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700">Submit Rejection</button>
               </div>
+              <footer className="flex justify-end gap-3 border-t border-white/10 px-5 py-4" style={{ background: 'var(--admin-sidebar-bg)' }}>
+                <button type="button" onClick={() => setRejectionRequest(null)} className="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20">Cancel</button>
+                <button type="submit" className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700">Submit Rejection</button>
+              </footer>
             </form>
           </section>
         </div>
