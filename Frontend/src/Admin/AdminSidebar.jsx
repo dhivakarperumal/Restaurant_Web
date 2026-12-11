@@ -253,6 +253,7 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
       {/* ========== SIDEBAR ========== */}
       <aside
         data-sidebar="admin-sidebar"
+        data-collapsed={collapsed ? "true" : "false"}
         className={`
           fixed top-0 left-0 z-50 h-full flex flex-col
           border-r border-white/20
@@ -264,7 +265,7 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
         `}
       >
         {/* ========== LOGO ========== */}
-        <div className={`flex items-center gap-3 border-b border-white/20 shrink-0 ${collapsed ? "px-3 py-3 justify-center" : "px-5 py-3"}`}>
+        <div className={`flex items-center gap-3 border-b border-white/10 bg-white/[0.03] shrink-0 ${collapsed ? "px-3 py-3 justify-center" : "px-5 py-3"}`}>
           <div className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/30 bg-white shadow-sm ${collapsed ? "h-12 w-12 p-1" : "h-16 w-16"}`}>
             <img src={Logo} alt="Admin restaurant logo" className="w-full h-full object-contain" />
           </div>
@@ -308,18 +309,23 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                     onClick={() => toggleMenu(item.label)}
                     title={collapsed ? item.label : ""}
                     className={`
-                      w-full flex items-center gap-3 px-3 py-3 rounded-lg text-sm
-                      admin-sidebar-link group
+                      admin-sidebar-link group w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm
                       ${isAnyChildActive
-                        ? "admin-sidebar-link-active border-l-2 border-white"
-                        : ""
+                        ? "admin-sidebar-parent-active"
+                        : "text-white"
                       }
+                      ${collapsed ? "justify-center" : ""}
                     `}
                   >
-                    <Icon className={`w-[17px] h-[17px] shrink-0 ${isAnyChildActive ? "text-white" : "text-white"}`} />
+                    <span className="admin-sidebar-icon-wrap flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 group-hover:bg-white/10">
+                      <Icon className="w-[17px] h-[17px] text-white" />
+                    </span>
                     {!collapsed && (
                       <>
                         <span className="flex-1 text-left font-semibold truncate text-white">{item.label}</span>
+                        {isAnyChildActive && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.9)]" />
+                        )}
                         <ChevronDown
                           className={`w-3.5 h-3.5 transition-transform duration-200 ${isMenuOpen ? "rotate-180" : ""}`}
                         />
@@ -330,7 +336,7 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                   {/* ===== SUB MENU ===== */}
                   {!collapsed && (
                     <div
-                      className={`ml-8 mt-1.5 space-y-1 overflow-hidden transition-all duration-200 ${isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                      className={`ml-6 pl-3 mt-1.5 space-y-1 border-l border-white/15 overflow-hidden transition-all duration-200 ${isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                         }`}
                     >
                       {item.children.map((sub) => {
@@ -352,13 +358,14 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                             onClick={() => isOpen && onClose()}
                             className={`admin-sidebar-link ${
                               isActive
-                                ? "admin-sidebar-link-active font-semibold"
-                                : "text-white"
-                            } flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs`}
+                                ? "admin-sidebar-link-active font-bold"
+                                : "text-white/85 hover:text-white"
+                            } flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs`}
                             title={collapsed && sub.badge ? `${sub.label} (${pendingCount})` : ''}
                           >
-                            <SubIcon className="w-3.5 h-3.5 shrink-0 text-white" />
-                            <span className="truncate flex-1 font-semibold text-white">{sub.label}</span>
+                            <SubIcon className="w-3.5 h-3.5 shrink-0" />
+                            <span className="truncate flex-1 font-semibold">{sub.label}</span>
+                            {isActive && <span className="admin-sidebar-active-dot" />}
                             {sub.badge === 'pending' && pendingCount > 0 && !collapsed && (
                               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 ml-2 shrink-0">
                                 {pendingCount}
@@ -374,7 +381,7 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
             }
 
             /* ===== NORMAL ITEM ===== */
-            const isActive = isRouteActive(item.path);
+            const isActive = isRouteActive(item.path, item.exact);
             return (
               <NavLink
                 key={item.path}
@@ -382,14 +389,17 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                 end={item.exact}
                 title={collapsed ? item.label : ""}
                 onClick={() => isOpen && onClose()}
-                className={`admin-sidebar-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${
+                className={`admin-sidebar-link group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${
                   isActive
-                    ? "admin-sidebar-link-active font-semibold shadow-md"
+                    ? "admin-sidebar-link-active font-bold"
                     : "text-white"
                 } ${collapsed ? "justify-center" : ""}`}
               >
-                <Icon className="w-[17px] h-[17px] shrink-0 text-white" />
-                {!collapsed && <span className="font-semibold truncate text-white">{item.label}</span>}
+                <span className="admin-sidebar-icon-wrap flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 group-hover:bg-white/10">
+                  <Icon className="w-[17px] h-[17px]" />
+                </span>
+                {!collapsed && <span className="font-semibold truncate flex-1">{item.label}</span>}
+                {!collapsed && isActive && <span className="admin-sidebar-active-dot" />}
               </NavLink>
             );
           })}
@@ -400,14 +410,17 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
           to="/"
           title={collapsed ? "Back Home" : ""}
           onClick={() => isOpen && onClose()}
-          className={`admin-sidebar-link mx-3 mb-3 flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${
+          className={`admin-sidebar-link group mx-3 mb-3 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${
             isRouteActive("/")
-              ? "admin-sidebar-link-active font-semibold shadow-md"
+              ? "admin-sidebar-link-active font-bold"
               : "text-white"
           } ${collapsed ? "justify-center" : ""}`}
         >
-          <Home className="w-[17px] h-[17px] shrink-0 text-white" />
-          {!collapsed && <span className="font-semibold truncate text-white">Back Home</span>}
+          <span className="admin-sidebar-icon-wrap flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 group-hover:bg-white/10">
+            <Home className="w-[17px] h-[17px]" />
+          </span>
+          {!collapsed && <span className="font-semibold truncate flex-1">Back Home</span>}
+          {!collapsed && isRouteActive("/") && <span className="admin-sidebar-active-dot" />}
         </NavLink>
 
         {/* ========== COLLAPSE BUTTON ========== */}
@@ -430,16 +443,16 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
 
         {/* ========== BOTTOM USER STRIP ========== */}
         {!collapsed && (
-          <div className="px-3 py-4 border-t border-white/20 shrink-0">
-            <div className="flex items-center gap-3 px-3 py-3 rounded-xl bg-white/15 border border-white/15 shadow-inner">
-              <div className="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-[#FF5A00] text-sm font-bold shrink-0">
+          <div className="px-3 py-4 border-t border-white/10 bg-black/10 shrink-0">
+            <div className="flex items-center gap-3 px-3 py-3 rounded-xl bg-white/[0.07] backdrop-blur-sm border border-white/12 shadow-inner">
+              <div className="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-[#0A4731] text-sm font-bold shrink-0 shadow-sm">
                 {(userProfile?.displayName?.[0] || "A").toUpperCase()}
               </div>
               <div className="overflow-hidden">
                 <p className="text-xs font-semibold text-white truncate">
                   {userProfile?.displayName || "Administrator"}
                 </p>
-                <p className="text-[10px] text-white truncate">
+                <p className="text-[10px] text-emerald-100/75 truncate">
                   {userProfile?.role || "Super Admin"}
                 </p>
               </div>

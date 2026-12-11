@@ -163,6 +163,7 @@ const ChefSidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
       {/* ========== SIDEBAR ========== */}
       <aside
         data-sidebar="admin-sidebar"
+        data-collapsed={collapsed ? "true" : "false"}
         className={`
           fixed top-0 left-0 z-50 h-full flex flex-col
           bg-brand-bg
@@ -175,7 +176,7 @@ const ChefSidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
         `}
       >
         {/* ========== LOGO ========== */}
-        <div className={`flex items-center gap-3 border-b border-white/25 shrink-0 ${collapsed ? "px-3 py-5 justify-center" : "px-5 py-5"}`}>
+        <div className={`flex items-center gap-3 border-b border-white/10 bg-white/[0.03] shrink-0 ${collapsed ? "px-3 py-5 justify-center" : "px-5 py-5"}`}>
           <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 p-1 border border-[#d4a843]/30 bg-white">
             <img src={Logo} alt="Buy Foods restaurant logo" className="w-full h-full object-contain drop-shadow-lg" />
           </div>
@@ -219,20 +220,25 @@ const ChefSidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                     onClick={() => toggleMenu(item.label)}
                     title={collapsed ? item.label : ""}
                     className={`
-                      w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm
-                      transition-all duration-200 group
+                      admin-sidebar-link group w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm
                       ${isAnyChildActive
-                        ? "admin-sidebar-link-active bg-white text-[#FF5A00] border-l-2 border-white"
-                        : "text-white hover:text-white hover:bg-[#1f3228]/70"
+                        ? "admin-sidebar-parent-active"
+                        : "text-white"
                       }
+                      ${collapsed ? "justify-center" : ""}
                     `}
                   >
-                    <Icon className={`w-[17px] h-[17px] shrink-0 ${isAnyChildActive ? "text-[#FF5A00]" : "text-white"}`} />
+                    <span className="admin-sidebar-icon-wrap flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 group-hover:bg-white/10">
+                      <Icon className="w-[17px] h-[17px] text-white" />
+                    </span>
                     {!collapsed && (
                       <>
-                        <span className={`flex-1 text-left font-semibold truncate ${isAnyChildActive ? "text-[#FF5A00]" : "text-white"}`}>{item.label}</span>
+                        <span className="flex-1 text-left font-semibold truncate text-white">{item.label}</span>
+                        {isAnyChildActive && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.9)]" />
+                        )}
                         <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-200 ${isMenuOpen ? "rotate-180" : ""} ${isAnyChildActive ? "text-[#FF5A00]" : ""}`}
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${isMenuOpen ? "rotate-180" : ""}`}
                         />
                       </>
                     )}
@@ -241,7 +247,7 @@ const ChefSidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                   {/* ===== SUB MENU ===== */}
                   {!collapsed && (
                     <div
-                      className={`ml-8 mt-1.5 space-y-1 overflow-hidden transition-all duration-200 ${isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                      className={`ml-6 pl-3 mt-1.5 space-y-1 border-l border-white/15 overflow-hidden transition-all duration-200 ${isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                         }`}
                     >
                       {item.children.map((sub) => {
@@ -262,17 +268,17 @@ const ChefSidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                             to={sub.path}
                             onClick={() => isOpen && onClose()}
                             className={`
-                              flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold
-                              transition-all duration-200
+                              admin-sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold
                               ${isActive
-                                ? "admin-sidebar-link-active bg-white text-[#FF5A00] font-semibold"
-                                : "text-white hover:text-white hover:bg-[#1f3228]"
+                                ? "admin-sidebar-link-active font-bold"
+                                : "text-white/85 hover:text-white"
                               }
                             `}
                             title={collapsed && sub.badge ? `${sub.label} (${pendingCount})` : ''}
                           >
-                            <SubIcon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[#FF5A00]" : "text-white"}`} />
-                            <span className={`truncate flex-1 ${isActive ? "text-[#FF5A00]" : "text-white"}`}>{sub.label}</span>
+                            <SubIcon className="w-3.5 h-3.5 shrink-0" />
+                            <span className="truncate flex-1">{sub.label}</span>
+                            {isActive && <span className="admin-sidebar-active-dot" />}
                             {sub.badge === 'pending' && pendingCount > 0 && !collapsed && (
                               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 ml-2 shrink-0">
                                 {pendingCount}
@@ -297,17 +303,19 @@ const ChefSidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
                 title={collapsed ? item.label : ""}
                 onClick={() => isOpen && onClose()}
                 className={`
-                  flex items-center gap-3 px-3 py-3 rounded-xl text-sm
-                  transition-all duration-200
+                  admin-sidebar-link group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm
                   ${isActive
-                    ? "admin-sidebar-link-active bg-white text-[#FF5A00] font-bold shadow-md"
-                    : "text-white hover:text-white hover:bg-[#1f3228]/70 font-semibold"
+                    ? "admin-sidebar-link-active font-bold"
+                    : "text-white font-semibold"
                   }
                   ${collapsed ? "justify-center" : ""}
                 `}
               >
-                <Icon className={`w-[17px] h-[17px] shrink-0 ${isActive ? "text-[#FF5A00]" : "text-white"}`} />
-                {!collapsed && <span className={`font-semibold truncate ${isActive ? "text-[#FF5A00]" : "text-white"}`}>{item.label}</span>}
+                <span className="admin-sidebar-icon-wrap flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 group-hover:bg-white/10">
+                  <Icon className="w-[17px] h-[17px]" />
+                </span>
+                {!collapsed && <span className="font-semibold truncate flex-1">{item.label}</span>}
+                {!collapsed && isActive && <span className="admin-sidebar-active-dot" />}
               </NavLink>
             );
           })}
@@ -319,17 +327,19 @@ const ChefSidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
           title={collapsed ? "Back Home" : ""}
           onClick={() => isOpen && onClose()}
           className={`
-            mx-3 mb-3 flex items-center gap-3 px-3 py-3 rounded-xl text-sm
-            transition-all duration-200
+            admin-sidebar-link group mx-3 mb-3 flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm
             ${isRouteActive("/")
-              ? "admin-sidebar-link-active bg-white text-[#FF5A00] font-bold shadow-md"
-              : "text-white hover:text-white hover:bg-[#1f3228]/70 font-semibold"
+              ? "admin-sidebar-link-active font-bold"
+              : "text-white font-semibold"
             }
             ${collapsed ? "justify-center" : ""}
           `}
         >
-          <Home className={`w-[17px] h-[17px] shrink-0 ${isRouteActive("/") ? "text-[#FF5A00]" : "text-white"}`} />
-          {!collapsed && <span className={`font-medium truncate ${isRouteActive("/") ? "text-[#FF5A00]" : "text-white"}`}>Back Home</span>}
+          <span className="admin-sidebar-icon-wrap flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 group-hover:bg-white/10">
+            <Home className="w-[17px] h-[17px]" />
+          </span>
+          {!collapsed && <span className="font-semibold truncate flex-1">Back Home</span>}
+          {!collapsed && isRouteActive("/") && <span className="admin-sidebar-active-dot" />}
         </NavLink>
 
         {/* ========== COLLAPSE BUTTON ========== */}
@@ -352,16 +362,16 @@ const ChefSidebar = ({ isOpen, onClose, collapsed, onToggleCollapse }) => {
 
         {/* ========== BOTTOM USER STRIP ========== */}
         {!collapsed && (
-          <div className="shrink-0 border-t border-white/25 px-3 py-4">
-            <div className="flex min-w-0 select-none items-center gap-3 rounded-xl border border-white/20 bg-white/15 px-3 py-3 shadow-inner">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-bold text-[#FF5A00] shadow-sm">
+          <div className="shrink-0 border-t border-white/10 bg-black/10 px-3 py-4">
+            <div className="flex min-w-0 select-none items-center gap-3 rounded-xl border border-white/12 bg-white/[0.07] backdrop-blur-sm px-3 py-3 shadow-inner">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-bold text-[#0A4731] shadow-sm">
                 {(userProfile?.displayName?.[0] || "A").toUpperCase()}
               </div>
               <div className="min-w-0 overflow-hidden">
                 <p className="truncate text-xs font-semibold text-white">
                   {userProfile?.displayName || "Chef"}
                 </p>
-                <p className="truncate text-[9px] font-medium text-white/70" title={userProfile?.email || email || "Email not provided"}>
+                <p className="truncate text-[9px] font-medium text-emerald-100/75" title={userProfile?.email || email || "Email not provided"}>
                   {userProfile?.email || email || "Email not provided"}
                 </p>
               </div>

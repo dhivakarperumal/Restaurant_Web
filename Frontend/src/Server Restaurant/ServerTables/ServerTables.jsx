@@ -31,8 +31,18 @@ import {
   X,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import { QRCodeSVG } from "qrcode.react";
 import api from "../../api";
 import { useAuth } from "../../PrivateRouter/AuthContext";
+
+const escapeHtmlForPrint = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
 
 const statusConfig = {
   Available: {
@@ -139,6 +149,9 @@ export default function ServerTables() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [editingTable, setEditingTable] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [qrCodesOpen, setQrCodesOpen] = useState(false);
+  const [qrTable, setQrTable] = useState(null);
+  const qrPrintRef = useRef(null);
 
   // Form input state
   const [formData, setFormData] = useState({
@@ -841,6 +854,71 @@ export default function ServerTables() {
     });
   }, [filteredTables, sortOrder, kitchenOrders, activeBills, isAdminTablesPage]);
 
+  const getTableMenuUrl = (table) => {
+    const menuUrl = new URL(window.location.href);
+    const tableNumber = String(table.table_number || table.table_id || table.id || "");
+    menuUrl.hash = `/menu?${new URLSearchParams({ table: tableNumber }).toString()}`;
+    return menuUrl.toString();
+  };
+
+  const handlePrintTableQrs = () => {
+    const tablesToPrint = qrTable ? [qrTable] : baseTables;
+    const qrCodes = qrPrintRef.current?.querySelectorAll("svg");
+    if (!qrCodes || qrCodes.length !== tablesToPrint.length) {
+      toast.error("Table QR codes are not ready to print. Please try again.");
+      return;
+    }
+
+    const printWindow = window.open("", "_blank", "width=900,height=700");
+    if (!printWindow) {
+      toast.error("Allow pop-ups to print the table QR codes.");
+      return;
+    }
+
+    const qrCards = tablesToPrint.map((table, index) => {
+      const tableNumber = escapeHtmlForPrint(table.table_number || table.table_id || table.id || "");
+      return `
+        <article class="qr-card">
+          ${qrCodes[index].outerHTML}
+          <h2>Table ${tableNumber}</h2>
+          <p>Scan to view our menu</p>
+        </article>
+      `;
+    }).join("");
+
+    printWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="utf-8" />
+          <title>Restaurant Table QR Codes</title>
+          <style>
+            * { box-sizing: border-box; }
+            body { margin: 0; padding: 20px; font-family: Arial, sans-serif; color: #1f3228; }
+            h1 { margin: 0 0 18px; text-align: center; font-size: 22px; }
+            .qr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+            .qr-card { display: flex; min-height: 230px; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #d5ddd7; border-radius: 12px; padding: 16px; text-align: center; break-inside: avoid; }
+            .qr-card svg { width: 140px; height: 140px; }
+            .qr-card h2 { margin: 10px 0 3px; font-size: 17px; }
+            .qr-card p { margin: 0; color: #66736a; font-size: 12px; }
+            @page { margin: 12mm; }
+            @media print { body { padding: 0; } }
+          </style>
+        </head>
+        <body>
+          <h1>Scan to View Our Menu</h1>
+          <main class="qr-grid">${qrCards}</main>
+        </body>
+      </html>
+    `);
+    printWindow.document.close();
+    printWindow.focus();
+    setTimeout(() => {
+      printWindow.print();
+      printWindow.close();
+    }, 250);
+  };
+
   // Statistics
   const stats = useMemo(() => {
     const total = baseTables.length;
@@ -878,13 +956,29 @@ export default function ServerTables() {
 
         <div className="flex items-center gap-3 w-full sm:w-auto">
           {isAdminTablesPage && (
-            <button
-              onClick={fetchTables}
-              title="Refresh tables"
-              className="flex h-[46px] w-[46px] cursor-pointer items-center justify-center rounded-xl border border-[#dfe2e5] bg-white text-gray-600 transition hover:bg-[#faf9f8]"
-            >
-              <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setQrTable(null);
+                  setQrCodesOpen(true);
+                }}
+                disabled={loading || baseTables.length === 0}
+                title="Generate QR codes for all tables"
+                className="inline-flex h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#dfe2e5] bg-white px-3 text-sm font-semibold text-[#1a3c36] transition hover:bg-[#faf9f8] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <QrCode className="h-4 w-4" />
+                <span>Table QR Codes</span>
+              </button>
+              <button
+                type="button"
+                onClick={fetchTables}
+                title="Refresh tables"
+                className="flex h-[46px] w-[46px] cursor-pointer items-center justify-center rounded-xl border border-[#dfe2e5] bg-white text-gray-600 transition hover:bg-[#faf9f8]"
+              >
+                <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+              </button>
+            </>
           )}
         </div>
       </div>
@@ -1432,6 +1526,19 @@ export default function ServerTables() {
                   {isAdminTablesPage && (
                     <div className="flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
                       <button
+                        type="button"
+                        onClick={() => {
+                          setQrTable(table);
+                          setQrCodesOpen(true);
+                        }}
+                        className="rounded-lg border border-emerald-200 p-1.5 text-emerald-800 transition hover:bg-emerald-50"
+                        title={`Show QR code for Table ${table.table_number}`}
+                        aria-label={`Show QR code for Table ${table.table_number}`}
+                      >
+                        <QrCode className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => handleOpenEditModal(table)}
                         className="p-1.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition cursor-pointer"
                         title="Edit Table"
@@ -1606,6 +1713,19 @@ export default function ServerTables() {
                           <td className="py-3 px-4 text-right">
                             <div className="flex items-center justify-end gap-1.5">
                               <button
+                                type="button"
+                                onClick={() => {
+                                  setQrTable(table);
+                                  setQrCodesOpen(true);
+                                }}
+                                className="rounded-lg border border-emerald-200 p-1.5 text-emerald-800 transition hover:bg-emerald-50"
+                                title={`Show QR code for Table ${table.table_number}`}
+                                aria-label={`Show QR code for Table ${table.table_number}`}
+                              >
+                                <QrCode className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                type="button"
                                 onClick={() => handleOpenEditModal(table)}
                                 className="p-1.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-100 transition cursor-pointer"
                                 title="Edit Table"
@@ -2410,6 +2530,76 @@ export default function ServerTables() {
         </div>
       )}
       </div>
+      {isAdminTablesPage && qrCodesOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setQrCodesOpen(false);
+              setQrTable(null);
+            }
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="table-qr-title"
+            className={`flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ${qrTable ? "max-w-xl" : "max-w-3xl"}`}
+          >
+            <header className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+              <div>
+                <h2 id="table-qr-title" className="text-lg font-bold text-[#1f3228]">
+                  {qrTable ? `Table ${qrTable.table_number} QR Code` : "Table QR Codes"}
+                </h2>
+                <p className="mt-1 text-sm text-slate-500">
+                  {qrTable ? "Scan this code to open the restaurant menu for this table." : "Scan a code to open the restaurant menu for that table."}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setQrCodesOpen(false);
+                  setQrTable(null);
+                }}
+                aria-label="Close table QR codes"
+                className="grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </header>
+            <div
+              ref={qrPrintRef}
+              className={qrTable
+                ? "flex flex-1 items-center justify-center overflow-y-auto p-5"
+                : "grid flex-1 grid-cols-2 gap-4 overflow-y-auto p-5 sm:grid-cols-3 lg:grid-cols-4"}
+            >
+              {(qrTable ? [qrTable] : baseTables).map((table) => {
+                const tableNumber = table.table_number || table.table_id || table.id;
+                return (
+                  <article
+                    key={table.table_id || table.id}
+                    className={`flex flex-col items-center rounded-xl border border-slate-200 p-4 text-center ${qrTable ? "w-full max-w-3xl" : ""}`}
+                  >
+                    <QRCodeSVG value={getTableMenuUrl(table)} size={qrTable ? 192 : 152} level="M" includeMargin />
+                    <h3 className="mt-3 font-bold text-[#1f3228]">Table {tableNumber}</h3>
+                    <p className="mt-1 text-xs text-slate-500">Scan to view menu</p>
+                  </article>
+                );
+              })}
+            </div>
+            <footer className="flex justify-end border-t border-slate-200 px-5 py-4">
+              <button
+                type="button"
+                onClick={handlePrintTableQrs}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#1a3c36] px-4 text-sm font-semibold text-white transition hover:bg-[#214a42]"
+              >
+                <Printer className="h-4 w-4" />
+                {qrTable ? "Print This QR Code" : "Print All QR Codes"}
+              </button>
+            </footer>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
