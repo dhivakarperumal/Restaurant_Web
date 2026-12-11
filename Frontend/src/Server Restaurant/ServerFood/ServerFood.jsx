@@ -844,7 +844,7 @@ export default function ServerFood() {
       <div className={`${isAdminBillingOrderPage ? "grid h-full min-h-0 min-w-0 gap-3 xl:grid-cols-[160px_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)]" : isServerFoodsPage ? "grid h-full min-h-0 min-w-0 flex-1 gap-3 xl:grid-cols-[160px_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)]" : ""} ${hasOrderContext ? `min-w-0 ${isAdminBillingOrderPage ? "xl:min-h-0" : isServerFoodsPage ? "xl:max-h-none xl:min-h-0 xl:overflow-hidden" : "xl:max-h-[calc(100vh-12rem)] xl:overflow-y-auto xl:overscroll-contain xl:pr-2 scrollbar-hide"}` : "min-w-0"}`}>
       {isCompactFoodPage && (
         <aside aria-label="Filter dishes by category" className={`min-h-0 min-w-0 rounded-xl bg-slate-100 p-2 ${isCompactFoodPage ? "xl:h-full" : ""}`}>
-          <div className="flex gap-1.5 overflow-x-auto pb-1 xl:h-full xl:flex-col xl:overflow-y-auto xl:overflow-x-hidden xl:pb-0">
+          <div className={`flex gap-1.5 overflow-x-auto pb-1 xl:h-full xl:flex-col xl:overflow-y-auto xl:overflow-x-hidden xl:pb-0 ${isServerFoodsPage ? "scrollbar-hide" : ""}`}>
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
@@ -889,7 +889,7 @@ export default function ServerFood() {
         </aside>
       )}
       {/* Main Content Area */}
-      <div className={isCompactFoodPage ? "h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain pr-1" : ""}>
+      <div className={`${isCompactFoodPage ? "h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain pr-1" : ""} ${isServerFoodsPage ? "scrollbar-hide" : ""}`}>
       {loading ? (
         <div className="bg-white p-14 rounded-2xl border border-gray-100 flex flex-col items-center justify-center gap-3">
           <Loader2 className="w-8 h-8 animate-spin text-[#d4a843]" />
@@ -1108,7 +1108,7 @@ export default function ServerFood() {
       ) : (
         /* TABLE (LIST) VIEW */
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className={`overflow-x-auto ${isServerFoodsPage ? "scrollbar-hide" : ""}`}>
             <table className="w-full text-left text-sm">
               <thead className="bg-orange-50 border-b border-orange-100 text-xs text-orange-700 uppercase tracking-wider font-semibold">
                 <tr>
@@ -1463,7 +1463,7 @@ export default function ServerFood() {
               </button>
             </header>
 
-            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5">
+            <div className={`min-h-0 flex-1 space-y-5 overflow-y-auto p-5 ${isServerFoodsPage ? "scrollbar-hide" : ""}`}>
               {activeBill?.consolidated_items?.length > 0 && (
                 <section>
                   <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Previously ordered</h3>
@@ -1529,7 +1529,7 @@ export default function ServerFood() {
       {/* VIEW-ONLY FOOD DETAILS MODAL */}
       {viewingFood && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-gray-100 relative">
+          <div className={`bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-gray-100 relative ${isServerFoodsPage ? "scrollbar-hide" : ""}`}>
             {/* Close Button */}
             <button
               onClick={() => setViewingFood(null)}
@@ -1592,7 +1592,7 @@ export default function ServerFood() {
                   />
                 </div>
                 {viewingFood.food_images.length > 1 && (
-                  <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                  <div className={`flex items-center gap-2 overflow-x-auto pb-1 ${isServerFoodsPage ? "scrollbar-hide" : ""}`}>
                     {viewingFood.food_images.map((img, idx) => (
                       <button
                         key={idx}

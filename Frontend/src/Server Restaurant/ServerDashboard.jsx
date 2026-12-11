@@ -179,37 +179,56 @@ export default function ServerDashboard() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f8faf8] p-2 md:p-2 lg:p-2">
+    <main className="space-y-6 pb-8">
       <div className="mx-auto max-w-[1400px] space-y-6">
-        <section className="group relative isolate overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-shadow duration-300 hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.1)]">
-          <div className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-orange-400/15 blur-3xl transition-transform duration-500 group-hover:scale-110" />
-          <div className="pointer-events-none absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400" />
-          <div className="relative z-10 p-5 md:p-7">
-            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-orange-100 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">
-                  <Sparkles className="h-3.5 w-3.5 text-orange-500" /> Server Station Dashboard
+        <section className="group relative isolate overflow-hidden rounded-2xl border border-emerald-900/20 bg-white shadow-[0_14px_34px_-12px_rgba(6,78,59,0.28)]">
+          <div
+            className="relative overflow-hidden px-5 py-6 text-white md:px-7 md:py-7"
+            style={{ background: "linear-gradient(135deg, #0C3F2E 0%, #07271D 58%, #041611 100%)" }}
+          >
+            <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-emerald-400/20 blur-3xl transition-transform duration-500 group-hover:scale-110" />
+            <div className="pointer-events-none absolute -bottom-14 left-1/3 h-44 w-44 rounded-full bg-teal-400/15 blur-3xl" />
+
+            <div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-200 backdrop-blur-sm">
+                  <Sparkles className="h-3.5 w-3.5 text-emerald-300" /> Server Station Dashboard
                 </div>
-                <h1 className="mt-2 font-serif text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+                <h1 className="mt-3 font-serif text-2xl font-bold tracking-tight text-white md:text-3xl">
                   Welcome back, {userProfile?.username || "Server"}!
                 </h1>
-                <p className="mt-1 text-xs text-slate-500 md:text-sm">
+                <p className="mt-1.5 text-xs text-white/75 md:text-sm">
                   Manage your dining tables, monitor kitchen orders in real-time, and serve hot meals to guests.
                 </p>
               </div>
 
-              
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  to="/server/foods"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#0A4731] shadow-sm transition hover:bg-emerald-50"
+                >
+                  <Utensils className="h-3.5 w-3.5" />
+                  <span>Take Order</span>
+                </Link>
+                <Link
+                  to="/server/tables"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+                >
+                  <Table2 className="h-3.5 w-3.5" />
+                  <span>My Tables</span>
+                </Link>
+              </div>
             </div>
           </div>
 
-          <div className="relative z-10 border-t border-slate-100 bg-gradient-to-r from-slate-50/70 to-emerald-50/40">
+          <div className="relative z-10 border-t border-slate-100 bg-gradient-to-r from-slate-50/80 to-emerald-50/40">
             <AttendanceWidget variant="dashboard" embedded />
           </div>
         </section>
 
         {/* READY TO SERVE ALERT BANNER */}
         {readyOrders.length > 0 && (
-          <div className="rounded-2xl border-2 border-emerald-400 bg-emerald-50/90 p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pulse">
+          <div className="rounded-2xl border-2 border-emerald-400 bg-emerald-50/95 p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pulse">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
                 <Bell className="h-6 w-6 animate-bounce" />
@@ -217,7 +236,7 @@ export default function ServerDashboard() {
               <div>
                 <h3 className="font-serif text-base font-bold text-emerald-950 flex items-center gap-2">
                   <span>Food Ready to Serve!</span>
-                  <span className="rounded-full bg-emerald-200 px-2 py-0.2 text-xs font-extrabold text-emerald-900">
+                  <span className="rounded-full bg-emerald-200 px-2 py-0.5 text-xs font-extrabold text-emerald-900">
                     {readyOrders.length} {readyOrders.length === 1 ? "Order" : "Orders"}
                   </span>
                 </h3>
@@ -239,101 +258,103 @@ export default function ServerDashboard() {
         )}
 
         {/* Stats Grid */}
-        {/* Stats Grid */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
               title: "My Tables",
               value: tables.length,
               hint: "Total station tables",
+              badge: "Station",
               icon: Table2,
-              tone: "bg-gradient-to-tr from-orange-500 to-amber-400 text-white shadow-orange-500/25",
-              accentColor: "#f97316",
-              glowColor: "#fb923c",
+              gradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)",
+              glow: "#60A5FA",
             },
             {
               title: "Available Tables",
               value: availableTables.length,
               hint: "Ready for guest seating",
+              badge: "Open",
               icon: CheckCircle2,
-              tone: "bg-gradient-to-tr from-emerald-600 to-teal-400 text-white shadow-emerald-500/25",
-              accentColor: "#10b981",
-              glowColor: "#34d399",
+              gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)",
+              glow: "#34D399",
             },
             {
               title: "Kitchen Cooking",
               value: preparingOrders.length,
               hint: "Orders currently in kitchen",
+              badge: "Active",
               icon: Flame,
-              tone: "bg-gradient-to-tr from-blue-600 to-cyan-400 text-white shadow-blue-500/25",
-              accentColor: "#3b82f6",
-              glowColor: "#60a5fa",
+              gradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)",
+              glow: "#FBBF24",
             },
             {
               title: "Ready to Serve",
               value: readyOrders.length,
               hint: "Waiting at pickup counter",
+              badge: "Pickup",
               icon: Bell,
-              tone: "bg-gradient-to-tr from-pink-600 to-rose-400 text-white shadow-pink-500/25",
-              accentColor: "#ec4899",
-              glowColor: "#f472b6",
+              gradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)",
+              glow: "#A78BFA",
             },
           ].map((stat) => {
             const Icon = stat.icon;
             return (
               <article
                 key={stat.title}
-                className="group relative flex min-h-[140px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.1)] sm:p-5"
+                className="relative flex min-h-[144px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-5 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)]"
+                style={{ background: stat.gradient }}
               >
-                <div
-                  className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:opacity-35"
-                  style={{ backgroundColor: stat.glowColor }}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-35 blur-2xl"
+                  style={{ backgroundColor: stat.glow }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-10 left-6 h-24 w-24 rounded-full opacity-20 blur-2xl"
+                  style={{ backgroundColor: stat.glow }}
                 />
                 <div className="relative z-10 flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-[11px] font-bold uppercase tracking-wider text-slate-500">{stat.title}</h3>
-                    <div className="mt-2.5 truncate text-[23px] font-black tracking-tight text-slate-800 sm:text-[27px]">{stat.value}</div>
+                    <h3 className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-white/80">{stat.title}</h3>
+                    <div className="mt-2.5 truncate text-3xl font-black leading-none tracking-tight text-white">{stat.value}</div>
                   </div>
-                  <div className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-110 ${stat.tone}`}>
-                    <Icon size={24} strokeWidth={2.3} />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm">
+                    <Icon size={22} strokeWidth={2.2} />
                   </div>
                 </div>
-                <div className="relative z-10 mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <span className="inline-flex shrink-0 items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-600 ring-1 ring-inset ring-emerald-500/20">
-                      Live
-                    </span>
-                    <span className="truncate font-medium text-slate-500">{stat.hint}</span>
-                  </div>
-                  <span className="h-2 w-2 shrink-0 rounded-full shadow-sm" style={{ backgroundColor: stat.accentColor }} />
+                <div className="relative z-10 mt-4 flex items-center gap-2 rounded-xl border border-white/20 bg-black/20 px-3 py-1.5 text-xs backdrop-blur-sm">
+                  <span className="inline-flex shrink-0 items-center rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                    {stat.badge}
+                  </span>
+                  <span className="truncate font-medium text-white/85">{stat.hint}</span>
                 </div>
-                <div
-                  className="absolute bottom-0 left-0 h-[3px] w-0 transition-all duration-300 group-hover:w-full"
-                  style={{ backgroundColor: stat.accentColor }}
-                />
               </article>
             );
           })}
         </div>
 
         {/* LIVE KITCHEN ORDERS TRACKER */}
-        <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm md:p-6">
-          <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-gray-100 pb-4">
+        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] md:p-6">
+          <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
             <div>
-              <h2 className="font-serif text-lg font-bold text-gray-900 flex items-center gap-2">
-                <UtensilsCrossed className="h-5 w-5 text-[#1a3c36]" /> Live Kitchen Orders Status
+              <h2 className="font-serif text-lg font-bold text-slate-900 flex items-center gap-2.5">
+                <span className="grid h-9 w-9 place-items-center rounded-xl border border-emerald-200 bg-emerald-50 text-[#0A4731]">
+                  <UtensilsCrossed className="h-4 w-4" />
+                </span>
+                Live Kitchen Orders Status
                 {activeOrders.length > 0 && (
-                  <span className="rounded-full bg-blue-50 border border-blue-200 px-2 py-0.2 text-xs font-bold text-blue-800">
+                  <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-[#0A4731]">
                     {activeOrders.length} Active
                   </span>
                 )}
               </h2>
-              <p className="text-xs text-gray-500">
+              <p className="mt-1 text-xs text-slate-500">
                 Track food progress from kitchen acceptance to pickup.
               </p>
             </div>
-            <span className="text-[11px] text-gray-400 flex items-center gap-1">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" /> Auto-updates live
+            <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" /> Auto-updates live
             </span>
           </div>
 
@@ -353,13 +374,13 @@ export default function ServerDashboard() {
                       isReady
                         ? "border-emerald-400 bg-emerald-50/40 ring-2 ring-emerald-500/20 shadow-sm"
                         : order.status === "Preparing"
-                        ? "border-blue-200 bg-[#f8fbff]"
-                        : "border-gray-200 bg-[#fafbfa]"
+                        ? "border-blue-200 bg-blue-50/30"
+                        : "border-slate-200 bg-slate-50/60"
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
-                        <span className="font-serif text-base font-bold text-gray-900">
+                      <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                        <span className="font-serif text-base font-bold text-slate-900">
                           Table {order.table_number}
                         </span>
                         <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold ${cfg.bg}`}>
@@ -369,32 +390,32 @@ export default function ServerDashboard() {
                       </div>
 
                       <div className="my-2.5 space-y-1 text-xs">
-                        <p className="text-gray-500 flex items-center justify-between">
+                        <p className="text-slate-500 flex items-center justify-between">
                           <span>Items ({itemCount})</span>
-                          <span className="font-mono text-[11px] text-gray-400">
+                          <span className="font-mono text-[11px] text-slate-400">
                             {formatTimeAgo(order.created_at)}
                           </span>
                         </p>
-                        <p className="font-medium text-gray-800 line-clamp-2">
+                        <p className="font-medium text-slate-800 line-clamp-2">
                           {(order.items || []).map((it) => `${it.quantity}× ${it.food_name}`).join(", ")}
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
                       {isReady ? (
                         <button
                           type="button"
                           onClick={() => handleMarkServed(order.order_id)}
                           disabled={isUpdating}
-                          className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-50"
+                          className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0A4731] px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#083A28] disabled:opacity-50"
                         >
                           <Check className="h-3.5 w-3.5" />
                           <span>{isUpdating ? "Updating..." : "Mark as Served ✓"}</span>
                         </button>
                       ) : (
-                        <div className="text-[11px] text-gray-500 italic flex items-center gap-1">
-                          <StatusIcon className="h-3 w-3 text-gray-400" />
+                        <div className="text-[11px] text-slate-500 italic flex items-center gap-1">
+                          <StatusIcon className="h-3 w-3 text-slate-400" />
                           <span>{cfg.label}</span>
                         </div>
                       )}
@@ -404,10 +425,10 @@ export default function ServerDashboard() {
               })}
             </div>
           ) : (
-            <div className="py-8 text-center bg-gray-50/60 rounded-xl border border-dashed border-gray-200">
+            <div className="py-8 text-center bg-slate-50/70 rounded-xl border border-dashed border-slate-200">
               <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-500 mb-1" />
-              <p className="text-xs font-bold text-gray-700">All kitchen orders are served!</p>
-              <p className="text-[11px] text-gray-400 mt-0.5">
+              <p className="text-xs font-bold text-slate-700">All kitchen orders are served!</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">
                 New orders placed from dining tables will appear here live.
               </p>
             </div>
@@ -415,11 +436,11 @@ export default function ServerDashboard() {
         </section>
 
         {/* Assigned Tables Section */}
-        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] md:p-6">
+        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] md:p-6">
           <div className="mb-5 flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-orange-50 text-orange-600">
+              <h2 className="flex items-center gap-2.5 text-lg font-bold text-slate-900">
+                <span className="grid h-9 w-9 place-items-center rounded-xl border border-emerald-200 bg-emerald-50 text-[#0A4731]">
                   <Table2 className="h-5 w-5" />
                 </span>
                 Assigned Station Tables
@@ -430,7 +451,7 @@ export default function ServerDashboard() {
             </div>
             <Link
               to="/server/tables"
-              className="inline-flex items-center gap-1 self-start rounded-lg border border-orange-100 bg-orange-50 px-3 py-2 text-xs font-semibold text-orange-700 transition hover:border-orange-200 hover:bg-orange-100 sm:self-auto"
+              className="inline-flex items-center gap-1.5 self-start rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-[#0A4731] transition hover:bg-emerald-100 sm:self-auto"
             >
               <span>See full station layout</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -438,8 +459,8 @@ export default function ServerDashboard() {
           </div>
 
           {loading ? (
-            <div className="py-12 text-center text-sm text-gray-500">
-              <RefreshCw className="mx-auto mb-2 h-6 w-6 animate-spin text-orange-500" />
+            <div className="py-12 text-center text-sm text-slate-500">
+              <RefreshCw className="mx-auto mb-2 h-6 w-6 animate-spin text-[#0A4731]" />
               Loading tables...
             </div>
           ) : tables.length > 0 ? (
@@ -453,17 +474,17 @@ export default function ServerDashboard() {
                 return (
                   <div
                     key={table.table_id || table.id}
-                    className={`group relative flex min-h-[172px] flex-col justify-between overflow-hidden rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+                    className={`group relative flex min-h-[172px] flex-col justify-between overflow-hidden rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
                       tableOrder?.status === "Ready to Serve"
-                        ? "border-emerald-200 bg-gradient-to-br from-white to-emerald-50/70 hover:border-emerald-300"
-                        : "border-slate-200 bg-white hover:border-orange-200"
+                        ? "border-emerald-300 bg-gradient-to-br from-white to-emerald-50/70"
+                        : "border-slate-200 bg-white hover:border-emerald-200"
                     }`}
                   >
-                    <div className={`absolute inset-x-0 top-0 h-1 ${tableOrder?.status === "Ready to Serve" ? "bg-emerald-500" : isAvailable ? "bg-orange-400" : "bg-amber-400"}`} />
+                    <div className={`absolute inset-x-0 top-0 h-1 ${tableOrder?.status === "Ready to Serve" ? "bg-emerald-500" : isAvailable ? "bg-[#0A4731]" : "bg-amber-500"}`} />
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <div className="flex min-w-0 items-center gap-2">
-                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-600 transition group-hover:bg-orange-100">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-emerald-200 bg-emerald-50 text-[#0A4731] transition group-hover:bg-emerald-100">
                             <Table2 className="h-5 w-5" />
                           </span>
                           <div className="min-w-0">
@@ -503,7 +524,7 @@ export default function ServerDashboard() {
                       <button
                         type="button"
                         onClick={() => startOrderForTable(table)}
-                        className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-400 px-3 py-2 text-xs font-bold text-white shadow-sm shadow-orange-500/15 transition hover:from-orange-600 hover:to-amber-500"
+                        className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0A4731] px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#083A28]"
                       >
                         <Utensils className="h-3.5 w-3.5" />
                         <span>{tableOrder ? "Add Food" : "Take Order"}</span>
@@ -514,7 +535,7 @@ export default function ServerDashboard() {
                           type="button"
                           onClick={() => handleMarkServed(tableOrder.order_id)}
                           title="Mark as Served"
-                          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emerald-600 text-white shadow-sm transition hover:bg-emerald-700"
+                          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-600 text-white shadow-sm transition hover:bg-emerald-700"
                         >
                           <Check className="h-3.5 w-3.5" />
                         </button>
@@ -526,9 +547,9 @@ export default function ServerDashboard() {
             </div>
           ) : (
             <div className="py-12 text-center">
-              <Table2 className="mx-auto h-10 w-10 text-gray-300 mb-2" />
-              <p className="text-sm font-semibold text-gray-700">No tables assigned yet</p>
-              <p className="text-xs text-gray-400 mt-1 max-w-sm mx-auto">
+              <Table2 className="mx-auto h-10 w-10 text-slate-300 mb-2" />
+              <p className="text-sm font-semibold text-slate-700">No tables assigned yet</p>
+              <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
                 Ask your administrator to allocate dining tables to your server station.
               </p>
             </div>

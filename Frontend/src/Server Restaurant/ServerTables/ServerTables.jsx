@@ -1031,108 +1031,91 @@ export default function ServerTables() {
             title: isAdminTablesPage ? "Total Tables" : "My Assigned Tables",
             value: stats.total,
             icon: Layers,
-            bg: "bg-[#22c55e]",
-            tone: "bg-gradient-to-tr from-orange-500 to-amber-400 text-white shadow-orange-500/25",
-            accentColor: "#f97316",
-            glowColor: "#fb923c",
+            badge: "Station",
+            gradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)",
+            glow: "#60A5FA",
             hint: isAdminTablesPage ? "Dining tables" : "Assigned to station",
           },
           {
             title: "Available",
             value: stats.available,
             icon: CheckCircle2,
-            bg: "bg-[#3b82f6]",
-            tone: "bg-gradient-to-tr from-emerald-600 to-teal-400 text-white shadow-emerald-500/25",
-            accentColor: "#10b981",
-            glowColor: "#34d399",
+            badge: "Open",
+            gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)",
+            glow: "#34D399",
             hint: "Ready for guests",
           },
           {
             title: "Occupied",
             value: stats.occupied,
             icon: Clock,
-            bg: "bg-[#f59e0b]",
-            tone: "bg-gradient-to-tr from-blue-600 to-cyan-400 text-white shadow-blue-500/25",
-            accentColor: "#3b82f6",
-            glowColor: "#60a5fa",
+            badge: "Active",
+            gradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)",
+            glow: "#FBBF24",
             hint: "Currently in use",
           },
           {
             title: "Total Seats",
             value: stats.totalSeats,
             icon: Armchair,
-            bg: "bg-[#8b5cf6]",
-            tone: "bg-gradient-to-tr from-violet-600 to-purple-400 text-white shadow-purple-500/25",
-            accentColor: "#8b5cf6",
-            glowColor: "#a78bfa",
+            badge: "Seats",
+            gradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)",
+            glow: "#A78BFA",
             hint: "Dining capacity",
           },
-        ].map(({ title, value, icon: Icon, bg, tone, accentColor, glowColor, hint }) => (
+        ].map(({ title, value, icon: Icon, badge, gradient, glow, hint }) => (
           <article
             key={title}
-            className={isAdminTablesPage
-              ? `relative flex min-h-[140px] min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-transparent ${bg} p-4 text-white shadow-[0_2px_10px_rgba(20,56,34,0.08)] sm:p-5`
-              : "group relative flex min-h-[140px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.1)] sm:p-5"}
+            className="relative flex min-h-[144px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-5 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)]"
+            style={{ background: gradient }}
           >
-            {!isAdminTablesPage && (
-              <div
-                className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:opacity-35"
-                style={{ backgroundColor: glowColor }}
-              />
-            )}
-            <div className={`relative z-10 flex items-start ${isAdminTablesPage ? "gap-3" : "justify-between gap-3"}`}>
-              {isAdminTablesPage && (
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/20 shadow-sm">
-                  <Icon size={24} strokeWidth={2.2} className="text-white" />
-                </div>
-              )}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-35 blur-2xl"
+              style={{ backgroundColor: glow }}
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-10 left-6 h-24 w-24 rounded-full opacity-20 blur-2xl"
+              style={{ backgroundColor: glow }}
+            />
+            <div className="relative z-10 flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <h3 className={isAdminTablesPage ? "mb-1 truncate text-[12px] font-semibold opacity-90" : "truncate text-[11px] font-bold uppercase tracking-wider text-slate-500"}>{title}</h3>
-                <div className={isAdminTablesPage ? "text-[26px] font-extrabold leading-none tracking-tight" : "mt-2.5 truncate text-[23px] font-black tracking-tight text-slate-800 sm:text-[27px]"}>{value}</div>
+                <h3 className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-white/80">{title}</h3>
+                <div className="mt-2.5 truncate text-3xl font-black leading-none tracking-tight text-white">{value}</div>
               </div>
-              {!isAdminTablesPage && (
-                <div className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-110 ${tone}`}>
-                  <Icon size={24} strokeWidth={2.3} />
-                </div>
-              )}
-            </div>
-            <div className={isAdminTablesPage ? "relative z-10 mt-5 flex items-center gap-2" : "relative z-10 mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs"}>
-              <div className={isAdminTablesPage ? "contents" : "flex min-w-0 items-center gap-1.5"}>
-                <span className={isAdminTablesPage ? "inline-flex items-center gap-1 rounded-md bg-white/25 px-1.5 py-0.5 text-[11px] font-bold" : "inline-flex shrink-0 items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-600 ring-1 ring-inset ring-emerald-500/20"}>
-                  Live
-                </span>
-                <span className={isAdminTablesPage ? "truncate text-[11px] font-medium opacity-75" : "truncate font-medium text-slate-500"}>{hint}</span>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm">
+                <Icon size={22} strokeWidth={2.2} />
               </div>
-              {!isAdminTablesPage && <span className="h-2 w-2 shrink-0 rounded-full shadow-sm" style={{ backgroundColor: accentColor }} />}
             </div>
-            {!isAdminTablesPage && (
-              <div
-                className="absolute bottom-0 left-0 h-[3px] w-0 transition-all duration-300 group-hover:w-full"
-                style={{ backgroundColor: accentColor }}
-              />
-            )}
+            <div className="relative z-10 mt-4 flex items-center gap-2 rounded-xl border border-white/20 bg-black/20 px-3 py-1.5 text-xs backdrop-blur-sm">
+              <span className="inline-flex shrink-0 items-center rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                {badge}
+              </span>
+              <span className="truncate font-medium text-white/85">{hint}</span>
+            </div>
           </article>
         ))}
       </div>
 
       {/* Filter and Search Bar */}
-      <div className={isAdminTablesPage ? "flex flex-col gap-3 rounded-[18px] border border-[#e7e0d8] bg-white p-4 shadow-[0_1px_0_rgba(16,24,40,0.02)] lg:flex-row lg:items-center lg:justify-between" : "flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-gray-100 shadow-sm"}>
-        <div className={isAdminTablesPage ? "flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center" : "contents"}>
-          <div className={`relative flex-1 ${isAdminTablesPage ? "max-w-md" : "min-w-0 sm:max-w-[480px]"}`}>
-            <Search className={`absolute top-1/2 -translate-y-1/2 text-gray-400 ${isAdminTablesPage ? "left-3 w-4 h-4" : "left-4 w-5 h-5"}`} />
+      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center">
+          <div className={`relative flex-1 ${isAdminTablesPage ? "max-w-md" : "min-w-0 sm:max-w-[380px]"}`}>
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               placeholder={isAdminTablesPage ? "Search by table number or server..." : "Search table, ticket, food..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={isAdminTablesPage ? "h-[46px] w-full rounded-xl border border-[#dfe2e5] bg-[#faf9f8] pl-10 pr-3 text-[14px] text-[#2d2d2d] outline-none placeholder:text-[#8a8a8a] focus:border-[#d2bc8a]" : "h-[58px] w-full rounded-2xl border border-[#dfe2e5] bg-[#faf9f8] pl-12 pr-4 text-[15px] text-[#2d2d2d] outline-none placeholder:text-[#8a8a8a] focus:border-[#FF5A00]"}
+              className="h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm font-medium text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#0A4731] focus:bg-white focus:ring-2 focus:ring-[#0A4731]/15"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
           {!isAdminTablesPage && (
-            <span className="mr-2 whitespace-nowrap text-sm font-medium text-[#51605c]" aria-live="polite">
-              {filteredTables.length} of {baseTables.length}
+            <span className="inline-flex shrink-0 items-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600" aria-live="polite">
+              {filteredTables.length} of {baseTables.length} tables
             </span>
           )}
           {/* Status filter tabs */}
@@ -1140,7 +1123,7 @@ export default function ServerTables() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-[46px] rounded-xl border border-[#dfe2e5] bg-[#faf9f8] px-3 text-[14px] font-medium text-[#2d2d2d] outline-none focus:border-[#d2bc8a]"
+              className="h-[42px] cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white focus:ring-2 focus:ring-[#0A4731]/15"
             >
               <option value="all">All Statuses ({baseTables.length})</option>
               <option value="Available">Available ({stats.available})</option>
@@ -1155,7 +1138,7 @@ export default function ServerTables() {
             <select
               value={assignmentFilter}
               onChange={(e) => setAssignmentFilter(e.target.value)}
-              className="h-[46px] rounded-xl border border-[#dfe2e5] bg-[#faf9f8] px-3 text-[14px] font-medium text-[#2d2d2d] outline-none focus:border-[#d2bc8a]"
+              className="h-[42px] cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white focus:ring-2 focus:ring-[#0A4731]/15"
             >
               <option value="all">All Assignments ({tables.length})</option>
               <option value="assigned">Assigned ({stats.assigned || 0})</option>
@@ -1167,7 +1150,7 @@ export default function ServerTables() {
             <select
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value)}
-              className="h-[58px] min-w-[170px] rounded-2xl border border-[#dfe2e5] bg-white px-4 text-[15px] font-medium text-[#2d2d2d] outline-none focus:border-[#d2bc8a]"
+              className="h-[42px] min-w-[160px] cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs font-semibold text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white focus:ring-2 focus:ring-[#0A4731]/15"
               aria-label="Sort tables"
             >
               <option value="latest">Sort by: Latest</option>
@@ -1179,7 +1162,7 @@ export default function ServerTables() {
             <button
               type="button"
               onClick={openMergeTables}
-              className="inline-flex h-[58px] items-center justify-center gap-2 rounded-2xl border border-orange-200 bg-orange-50 px-4 text-sm font-bold text-orange-800 transition hover:bg-orange-100"
+              className="inline-flex h-[42px] items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-xs font-bold text-[#0A4731] transition hover:bg-emerald-100"
             >
               <Merge className="h-4 w-4" />
               Merge Tables
@@ -1187,30 +1170,26 @@ export default function ServerTables() {
           )}
 
           {/* Server view mode toggle */}
-          {!isAdminTablesPage && <div className="flex h-[58px] items-center overflow-hidden rounded-2xl border border-[#dfe2e5] bg-white">
+          {!isAdminTablesPage && <div className="flex h-[42px] items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
             <button
               type="button"
-              onClick={() => setViewMode(isAdminTablesPage ? "grid" : "table")}
-              className={isAdminTablesPage
-                ? `flex h-[46px] w-[46px] cursor-pointer items-center justify-center transition ${viewMode === "grid" ? "bg-[#1a3c36] text-white" : "text-[#4d4d4d] hover:bg-white"}`
-                : `h-full w-[54px] cursor-pointer transition ${viewMode === "table" ? "bg-[#FF5A00] text-white" : "text-[#4d4d4d] hover:bg-orange-50"}`}
-              aria-label={isAdminTablesPage ? "Card view" : "List view"}
-              aria-pressed={isAdminTablesPage ? viewMode === "grid" : viewMode === "table"}
-              title={isAdminTablesPage ? "Card view" : "List view"}
+              onClick={() => setViewMode("table")}
+              className={`rounded-lg p-2 transition-all ${viewMode === "table" ? "bg-[#0A4731] text-white shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
+              aria-label="List view"
+              aria-pressed={viewMode === "table"}
+              title="List view"
             >
-              {isAdminTablesPage ? <LayoutGrid className="w-4 h-4" /> : <List className="mx-auto w-5 h-5" />}
+              <List className="h-4 w-4" />
             </button>
             <button
               type="button"
-              onClick={() => setViewMode(isAdminTablesPage ? "table" : "grid")}
-              className={isAdminTablesPage
-                ? `flex h-[46px] w-[46px] cursor-pointer items-center justify-center border-l border-[#dfe2e5] transition ${viewMode === "table" ? "bg-[#1a3c36] text-white" : "text-[#4d4d4d] hover:bg-white"}`
-                : `h-full w-[54px] border-l border-[#dfe2e5] cursor-pointer transition ${viewMode === "grid" ? "bg-[#FF5A00] text-white" : "text-[#4d4d4d] hover:bg-orange-50"}`}
-              aria-label={isAdminTablesPage ? "Table view" : "Grid view"}
-              aria-pressed={isAdminTablesPage ? viewMode === "table" : viewMode === "grid"}
-              title={isAdminTablesPage ? "Table view" : "Grid view"}
+              onClick={() => setViewMode("grid")}
+              className={`rounded-lg p-2 transition-all ${viewMode === "grid" ? "bg-[#0A4731] text-white shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
+              aria-label="Grid view"
+              aria-pressed={viewMode === "grid"}
+              title="Grid view"
             >
-              {isAdminTablesPage ? <Table2 className="w-4 h-4" /> : <LayoutGrid className="mx-auto w-5 h-5" />}
+              <LayoutGrid className="h-4 w-4" />
             </button>
           </div>}
           </div>
@@ -1221,16 +1200,16 @@ export default function ServerTables() {
             <button
               type="button"
               onClick={handleOpenAddModal}
-              className="inline-flex h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1a3c36] px-4 text-[15px] font-semibold text-white shadow-[0_6px_14px_rgba(26,60,54,0.18)] transition hover:bg-[#214a42]"
+              className="inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0A4731] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#083A28]"
             >
               <Plus className="h-4 w-4" />
               <span>Add Table</span>
             </button>
-            <div className="flex h-[46px] items-center overflow-hidden rounded-xl border border-[#dfe2e5] bg-[#faf9f8]">
+            <div className="flex h-[42px] items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
-                className={`flex h-[46px] w-[46px] cursor-pointer items-center justify-center transition ${viewMode === "grid" ? "bg-[#1a3c36] text-white" : "text-[#4d4d4d] hover:bg-white"}`}
+                className={`rounded-lg p-2 transition-all ${viewMode === "grid" ? "bg-[#0A4731] text-white shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
                 aria-label="Card view"
                 aria-pressed={viewMode === "grid"}
                 title="Card view"
@@ -1240,7 +1219,7 @@ export default function ServerTables() {
               <button
                 type="button"
                 onClick={() => setViewMode("table")}
-                className={`flex h-[46px] w-[46px] cursor-pointer items-center justify-center border-l border-[#dfe2e5] transition ${viewMode === "table" ? "bg-[#1a3c36] text-white" : "text-[#4d4d4d] hover:bg-white"}`}
+                className={`rounded-lg p-2 transition-all ${viewMode === "table" ? "bg-[#0A4731] text-white shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
                 aria-label="Table view"
                 aria-pressed={viewMode === "table"}
                 title="Table view"
