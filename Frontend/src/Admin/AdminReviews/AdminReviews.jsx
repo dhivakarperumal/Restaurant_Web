@@ -478,68 +478,121 @@ const AdminReviews = () => {
   });
 
   // Top Stats Cards Configuration
+  const fiveStarPct = stats.total_reviews > 0 ? Math.round((stats.five_star_count / stats.total_reviews) * 100) : 0;
   const statCardsData = [
-    { title: "Total Reviews", value: String(stats.total_reviews), inc: "18.6%", sub: "from last month", icon: MessageSquare, accent: "#f97316", iconBg: "bg-orange-500" },
-    { title: "Average Rating", value: `${stats.avg_rating || "0.0"} / 5.0`, inc: "22.4%", sub: "positive score", icon: Star, accent: "#10b981", iconBg: "bg-emerald-500" },
-    { title: "5 Star Reviews", value: String(stats.five_star_count), inc: stats.total_reviews > 0 ? `${Math.round((stats.five_star_count / stats.total_reviews) * 100)}%` : "0%", sub: "of total reviews", icon: ThumbsUp, accent: "#3b82f6", iconBg: "bg-blue-500" },
-    { title: "Photo Reviews", value: String(stats.photo_reviews_count), inc: "10.7%", sub: "with customer photos", icon: Camera, accent: "#ec4899", iconBg: "bg-pink-500" },
-    { title: "Published Reviews", value: String(stats.published_count), inc: "12.5%", sub: "live in storefront", icon: CheckCircle2, accent: "#8b5cf6", iconBg: "bg-violet-500" },
+    {
+      title: "Total Reviews",
+      value: String(stats.total_reviews),
+      badge: "All",
+      sub: "Customer feedback",
+      icon: MessageSquare,
+      gradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)",
+      glow: "#60A5FA",
+    },
+    {
+      title: "Average Rating",
+      value: `${stats.avg_rating || "0.0"} / 5.0`,
+      badge: "Score",
+      sub: "Overall satisfaction",
+      icon: Star,
+      gradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)",
+      glow: "#FBBF24",
+    },
+    {
+      title: "5 Star Reviews",
+      value: String(stats.five_star_count),
+      badge: `${fiveStarPct}%`,
+      sub: "Of total reviews",
+      icon: ThumbsUp,
+      gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)",
+      glow: "#34D399",
+    },
+    {
+      title: "Photo Reviews",
+      value: String(stats.photo_reviews_count),
+      badge: "Media",
+      sub: "With customer photos",
+      icon: Camera,
+      gradient: "linear-gradient(135deg, #0F766E 0%, #134E4A 100%)",
+      glow: "#2DD4BF",
+    },
+    {
+      title: "Published Reviews",
+      value: String(stats.published_count),
+      badge: "Live",
+      sub: "Visible on storefront",
+      icon: CheckCircle2,
+      gradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)",
+      glow: "#A78BFA",
+    },
   ];
 
   return (
-    <div className="min-h-screen bg-[#f3f4f6] p-3 md:p-2 text-gray-800 font-sans">
-      <div className="mx-auto max-w-[1540px]">
-     
-
-        {/* ================= TOP STATS CARDS (DASHBOARD DESIGN WITH BOTTOM WAVES) ================= */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
-          {statCardsData.map(({ title, value, icon: Icon, accent, iconBg, sub, inc }) => (
-            <article key={title} className="relative flex min-h-[194px] min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-5 shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)] sm:p-6" style={{ background: `linear-gradient(135deg, #ffffff 48%, ${accent}12 100%)` }}>
+    <div className="space-y-6 pb-8 font-sans text-slate-900">
+      <div className="mx-auto max-w-[1540px] space-y-6">
+        {/* ================= TOP STATS CARDS ================= */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          {statCardsData.map(({ title, value, icon: Icon, gradient, glow, sub, badge }) => (
+            <article
+              key={title}
+              className="relative flex min-h-[144px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-5 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)]"
+              style={{ background: gradient }}
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-35 blur-2xl"
+                style={{ backgroundColor: glow }}
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 left-6 h-24 w-24 rounded-full opacity-20 blur-2xl"
+                style={{ backgroundColor: glow }}
+              />
               <div className="relative z-10 flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1 pt-1">
-                  <h3 className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{title}</h3>
-                  <div className="mt-4 truncate text-[30px] font-black leading-none tracking-tight text-slate-900">{value}</div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-white/80">{title}</h3>
+                  <div className="mt-2.5 truncate text-3xl font-black leading-none tracking-tight text-white">{value}</div>
                 </div>
-                <span className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[18px] text-white shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)] ${iconBg}`}><Icon size={27} strokeWidth={2.2} /></span>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm">
+                  <Icon size={21} strokeWidth={2.2} />
+                </span>
               </div>
-              <div className="relative z-10 mt-5 flex items-center gap-2 border-t border-slate-100/90 pt-3.5 text-xs">
-                <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 text-[11px] font-bold text-emerald-600">↑ {inc}</span>
-                <span className="truncate font-medium text-slate-500">{sub}</span>
-                <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} />
+              <div className="relative z-10 mt-4 flex items-center gap-2 rounded-xl border border-white/20 bg-black/20 px-3 py-1.5 text-xs backdrop-blur-sm">
+                <span className="inline-flex shrink-0 items-center rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  {badge}
+                </span>
+                <span className="truncate font-medium text-white/85">{sub}</span>
               </div>
-              <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: accent }} />
             </article>
           ))}
         </div>
 
-       
-
-        {/* ================= STEP 2: REVIEWS TABLE & FILTER SECTION ================= */}
-        <div className="rounded-[22px] border border-[#e7e0d8] bg-white p-4 shadow-sm md:p-5">
-          {/* SEARCH AND FILTER BAR */}
-          <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex w-full items-center lg:max-w-md lg:flex-1">
-              {/* SEARCH */}
-              <div className="relative w-full">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a7a7a]" />
+        {/* ================= TOOLBAR ================= */}
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-1 flex-wrap items-center gap-3">
+              <div className="relative w-full lg:max-w-[340px]">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Search reviews by name, text, user ID or product..."
-                  className="h-11 w-full rounded-xl border border-[#dfe2e5] bg-[#faf9f8] pl-10 pr-3 text-xs text-[#2d2d2d] outline-none placeholder:text-[#8a8a8a] focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]"
+                  placeholder="Search reviews by name, text, ID or food..."
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm font-medium text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#0A4731] focus:bg-white focus:ring-2 focus:ring-[#0A4731]/15"
                 />
               </div>
-
+              <span className="inline-flex shrink-0 items-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600">
+                {filteredReviews.length} of {reviewsList.length} reviews
+              </span>
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-3">
+            <div className="flex flex-wrap items-center justify-end gap-2.5">
               <div className="relative">
                 <select
                   value={selectedProductId}
                   onChange={(event) => setSelectedProductId(event.target.value)}
                   aria-label="Filter reviews by food"
-                  className="h-11 max-w-56 appearance-none rounded-xl border border-[#dfe2e5] bg-[#faf9f8] pl-3 pr-8 text-xs font-medium text-[#2d2d2d] outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]"
+                  className="h-10 max-w-52 cursor-pointer appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-3.5 pr-8 text-xs font-semibold text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white focus:ring-2 focus:ring-[#0A4731]/15"
                 >
                   <option value="all">All Foods</option>
                   {productsList.map((product) => (
@@ -548,14 +601,14 @@ const AdminReviews = () => {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#777]" />
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               </div>
-              {/* RATING FILTER */}
+
               <div className="relative">
                 <select
                   value={filterRating}
                   onChange={(e) => setFilterRating(e.target.value)}
-                  className="h-11 appearance-none rounded-xl border border-[#dfe2e5] bg-[#faf9f8] pl-3 pr-8 text-xs font-medium text-[#2d2d2d] outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]"
+                  className="h-10 cursor-pointer appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-3.5 pr-8 text-xs font-semibold text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white focus:ring-2 focus:ring-[#0A4731]/15"
                 >
                   <option value="all">All Ratings</option>
                   <option value="5">5 Stars ★★★★★</option>
@@ -564,115 +617,232 @@ const AdminReviews = () => {
                   <option value="2">2 Stars ★★</option>
                   <option value="1">1 Star ★</option>
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#777]" />
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               </div>
 
-              {/* STATUS FILTER */}
               <div className="relative">
                 <select
                   value={filterStatus}
                   onChange={(e) => setFilterStatus(e.target.value)}
-                  className="h-11 appearance-none rounded-xl border border-[#dfe2e5] bg-[#faf9f8] pl-3 pr-8 text-xs font-medium text-[#2d2d2d] outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]"
+                  className="h-10 cursor-pointer appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-3.5 pr-8 text-xs font-semibold text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white focus:ring-2 focus:ring-[#0A4731]/15"
                 >
                   <option value="all">All Status</option>
                   <option value="Published">Published</option>
                   <option value="Pending">Pending</option>
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#777]" />
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               </div>
 
-              <div className="flex overflow-hidden rounded-xl border border-[#dfe2e5] bg-[#faf9f8]">
-                <button type="button" onClick={() => setViewMode("table")} title="Table view" aria-pressed={viewMode === "table"} className={`flex h-11 w-11 items-center justify-center border-r border-[#dfe2e5] ${viewMode === "table" ? "bg-[#FF5A00] text-white" : "text-[#666] transition hover:bg-orange-50 hover:text-[#FF5A00]"}`}><List className="h-4 w-4" /></button>
-                <button type="button" onClick={() => setViewMode("card")} title="Card view" aria-pressed={viewMode === "card"} className={`flex h-11 w-11 items-center justify-center ${viewMode === "card" ? "bg-[#FF5A00] text-white" : "text-[#666] transition hover:bg-orange-50 hover:text-[#FF5A00]"}`}><LayoutGrid className="h-4 w-4" /></button>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => handleOpenCreateModal()}
-              className="inline-flex items-center gap-2 rounded-md bg-[#FF5A00] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_14px_rgba(255,90,0,0.18)] transition hover:bg-[#E94B00]"
-            >
-              <Plus className="h-6 w-6" />
-              Add Review
-            </button>
-          </div>
-            </div>
-          </div>
-
-          {/* REVIEWS TABLE */}
-          {reviewsError ? (
-            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-sm text-red-800">
-              <p>{reviewsError}</p>
-              <button type="button" onClick={fetchReviewsAndStats} className="mt-3 font-semibold underline">Retry</button>
-            </div>
-          ) : loading ? (
-            <div className="py-16 text-center text-sm text-[#777]">
-              Loading product reviews...
-            </div>
-          ) : filteredReviews.length === 0 ? (
-            <div className="rounded-2xl border-2 border-dashed border-[#e6ddd1] bg-[#faf9f8] py-16 text-center">
-              <div className="mb-3 text-5xl">💬</div>
-              <h3 className="text-base font-bold text-[#333]">No Reviews Found</h3>
-              <p className="mx-auto mt-1 max-w-sm text-xs text-[#888]">
-                {hasActiveFilters
-                  ? "No reviews match the selected filters. Adjust or clear the filters to see more reviews."
-                  : "No product reviews exist yet. Click 'Add Review' to post customer feedback."}
-              </p>
-              {hasActiveFilters ? (
-                <button type="button" onClick={() => { setSearchTerm(""); setSelectedProductId("all"); setFilterRating("all"); setFilterStatus("all"); }} className="mt-5 rounded-xl border border-[#dfe2e5] bg-white px-5 py-2.5 text-xs font-bold text-[#34443b] hover:bg-[#faf9f8]">
-                  Clear filters
-                </button>
-              ) : (
+              <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
                 <button
                   type="button"
-                  onClick={() => handleOpenCreateModal()}
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#FF5A00] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#E94B00]"
+                  onClick={() => setViewMode("table")}
+                  title="Table view"
+                  aria-pressed={viewMode === "table"}
+                  className={`rounded-lg p-2 transition-all ${
+                    viewMode === "table"
+                      ? "bg-[#0A4731] text-white shadow-sm"
+                      : "text-slate-500 hover:text-slate-800"
+                  }`}
                 >
-                  <Plus className="h-4 w-4" />
-                  Add Review
+                  <List className="h-4 w-4" />
                 </button>
-              )}
+                <button
+                  type="button"
+                  onClick={() => setViewMode("card")}
+                  title="Card view"
+                  aria-pressed={viewMode === "card"}
+                  className={`rounded-lg p-2 transition-all ${
+                    viewMode === "card"
+                      ? "bg-[#0A4731] text-white shadow-sm"
+                      : "text-slate-500 hover:text-slate-800"
+                  }`}
+                >
+                  <LayoutGrid className="h-4 w-4" />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleOpenCreateModal()}
+                className="admin-primary-button inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-bold text-white shadow-sm transition active:scale-95"
+              >
+                <Plus className="h-4 w-4" />
+                Add Review
+              </button>
             </div>
-          ) : viewMode === "card" ? (
-            <div className="grid gap-4 p-1 sm:grid-cols-2 xl:grid-cols-3">
-              {filteredReviews.map((rev) => (
-                <article key={rev.id} className="rounded-2xl border border-[#e7e0d8] bg-[#fffdfa] p-4 shadow-sm">
-                  <div className="flex items-start justify-between gap-3"><div><p className="font-mono text-[10px] font-bold text-[#FF5A00]">{rev.review_id}</p><h3 className="mt-1 text-sm font-bold text-[#222]">{rev.product_name}</h3></div><span className={`rounded-full px-2 py-1 text-[10px] font-semibold ${rev.status === "Published" ? "bg-[#eef5f1] text-[#2d7b5a]" : "bg-[#fff6e6] text-[#b87840]"}`}>{rev.status}</span></div>
-                  <div className="mt-4 flex items-center gap-2"><div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF5A00] text-xs font-bold text-white">{(rev.reviewer_name?.[0] || "U").toUpperCase()}</div><div><p className="text-xs font-bold text-[#333]">{rev.reviewer_name}</p><div className="flex items-center">{[1, 2, 3, 4, 5].map((star) => <Star key={star} className={`h-3 w-3 ${star <= rev.rating ? "fill-amber-400 text-amber-400" : "text-gray-300"}`} />)}</div></div></div>
-                  <p className="mt-4 line-clamp-3 text-xs leading-5 text-[#555]">{rev.comment}</p>
-                  <div className="mt-4 flex items-center justify-end gap-2 border-t border-[#f0ebe6] pt-3"><button type="button" onClick={() => handleOpenEditModal(rev)} className="rounded-lg border border-orange-200 bg-white p-2 text-[#FF5A00] transition hover:bg-orange-50" title="Edit review"><Pencil className="h-3.5 w-3.5" /></button><button type="button" onClick={() => setViewingReview(rev)} className="rounded-lg border border-orange-200 bg-white p-2 text-[#FF5A00] transition hover:bg-orange-50" title="View details"><Eye className="h-3.5 w-3.5" /></button><button type="button" onClick={() => handleDeleteReview(rev.id, rev.review_id)} className="rounded-lg border border-[#f3d7d7] bg-[#fff8f8] p-2 text-[#d04d4d]" title="Delete review"><Trash2 className="h-3.5 w-3.5" /></button></div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#e8e4df]">
+          </div>
+        </div>
+
+        {/* ================= MAIN CONTENT AREA ================= */}
+        {reviewsError ? (
+          <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-sm font-medium text-rose-800 shadow-sm">
+            <p>{reviewsError}</p>
+            <button type="button" onClick={fetchReviewsAndStats} className="mt-3 font-bold underline">Retry</button>
+          </div>
+        ) : loading ? (
+          <div className="rounded-2xl border border-slate-200/90 bg-white py-16 text-center text-sm font-semibold text-slate-500 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+            Loading product reviews...
+          </div>
+        ) : filteredReviews.length === 0 ? (
+          <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-white py-16 text-center shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+            <MessageSquare className="mx-auto mb-3 h-10 w-10 text-slate-300" />
+            <h3 className="text-base font-bold text-slate-800">No Reviews Found</h3>
+            <p className="mx-auto mt-1 max-w-sm text-xs text-slate-500">
+              {hasActiveFilters
+                ? "No reviews match the selected filters. Adjust or clear the filters to see more reviews."
+                : "No product reviews exist yet. Click 'Add Review' to post customer feedback."}
+            </p>
+            {hasActiveFilters ? (
+              <button
+                type="button"
+                onClick={() => { setSearchTerm(""); setSelectedProductId("all"); setFilterRating("all"); setFilterStatus("all"); }}
+                className="mt-5 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100"
+              >
+                Clear filters
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => handleOpenCreateModal()}
+                className="admin-primary-button mt-5 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold text-white shadow-sm transition"
+              >
+                <Plus className="h-4 w-4" />
+                Add Review
+              </button>
+            )}
+          </div>
+        ) : viewMode === "card" ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {filteredReviews.map((rev) => (
+              <article
+                key={rev.id}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_6px_20px_-8px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-10px_rgba(15,23,42,0.14)]"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <span className="inline-flex rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0A4731]">
+                        {rev.review_id}
+                      </span>
+                      <h3 className="mt-2 truncate text-sm font-bold text-slate-900">{rev.product_name}</h3>
+                    </div>
+                    <span
+                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                        rev.status === "Published"
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                          : "border-amber-200 bg-amber-50 text-amber-700"
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          rev.status === "Published" ? "bg-emerald-600" : "bg-amber-600"
+                        }`}
+                      />
+                      {rev.status}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-slate-100 bg-slate-50/80 p-2.5">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0A4731] text-xs font-bold text-white shadow-xs">
+                      {(rev.reviewer_name?.[0] || "U").toUpperCase()}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-bold text-slate-800">{rev.reviewer_name}</p>
+                      <div className="mt-0.5 flex items-center gap-0.5">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <Star
+                            key={star}
+                            className={`h-3 w-3 ${star <= rev.rating ? "fill-amber-400 text-amber-400" : "text-slate-300"}`}
+                          />
+                        ))}
+                        <span className="ml-1 text-[11px] font-bold text-slate-600">{rev.rating}.0</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="mt-3.5 line-clamp-3 min-h-[54px] text-xs leading-relaxed text-slate-600">
+                    {rev.comment}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                  {rev.review_photo ? (
+                    <button
+                      type="button"
+                      onClick={() => setViewingPhotoModal(rev.review_photo)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100"
+                    >
+                      <Camera className="h-3.5 w-3.5 text-[#0A4731]" /> View Photo
+                    </button>
+                  ) : (
+                    <span className="text-[11px] text-slate-400">{formatDate(rev.created_at)}</span>
+                  )}
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenEditModal(rev)}
+                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100"
+                      title="Edit review"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setViewingReview(rev)}
+                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100"
+                      title="View details"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteReview(rev.id, rev.review_id)}
+                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-rose-200 bg-rose-50/70 text-rose-600 transition hover:bg-rose-100"
+                      title="Delete review"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+            <div className="overflow-x-auto">
               <table className="min-w-full border-separate border-spacing-0">
-                <thead className="bg-orange-50 text-orange-700 border-b border-orange-100">
-                  <tr className="text-left text-xs font-bold capitalize tracking-wider">
-                    <th className="rounded-tl-md px-4 py-4">S.No</th>
-                    <th className="px-4 py-4">ID & Product</th>
-                    <th className="px-4 py-4">Reviewer</th>
-                    <th className="px-4 py-4">Rating</th>
-                    <th className="px-4 py-4">Review Comment</th>
-                    <th className="px-4 py-4">Customer Photo</th>
-                    <th className="px-4 py-4">Status</th>
-                    <th className="rounded-tr-md px-4 py-4">Actions</th>
+                <thead className="border-b border-slate-200 bg-slate-50/90 text-slate-600">
+                  <tr className="text-left text-[11px] font-bold uppercase tracking-wider">
+                    <th className="px-4 py-3.5">S.No</th>
+                    <th className="px-4 py-3.5">ID & Product</th>
+                    <th className="px-4 py-3.5">Reviewer</th>
+                    <th className="px-4 py-3.5">Rating</th>
+                    <th className="px-4 py-3.5">Review Comment</th>
+                    <th className="px-4 py-3.5">Customer Photo</th>
+                    <th className="px-4 py-3.5">Status</th>
+                    <th className="px-4 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
 
-                <tbody>
+                <tbody className="divide-y divide-slate-100">
                   {filteredReviews.map((rev, index) => {
                     return (
                       <tr
                         key={rev.id}
-                        className="border-t border-[#f0ebe6] transition hover:bg-[#fffdfa]"
+                        className="transition hover:bg-slate-50/80"
                       >
-                        <td className="px-4 py-4 align-middle text-[#777]">{index + 1}</td>
+                        <td className="border-t border-slate-100 px-4 py-4 align-middle">
+                          <span className="inline-flex h-7 min-w-[28px] items-center justify-center rounded-lg bg-slate-100 px-2 text-xs font-bold text-slate-600">
+                            {index + 1}
+                          </span>
+                        </td>
 
                         {/* ID & PRODUCT */}
-                        <td className="px-4 py-4 align-middle">
+                        <td className="border-t border-slate-100 px-4 py-4 align-middle">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e8dfd2] bg-white p-0.5 shadow-xs">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white p-0.5 shadow-xs">
                               {rev.product_image ? (
                                 <img
                                   src={rev.product_image}
@@ -680,17 +850,17 @@ const AdminReviews = () => {
                                   className="h-full w-full object-contain"
                                 />
                               ) : (
-                                <Package className="h-5 w-5 text-[#999]" />
+                                <Package className="h-5 w-5 text-slate-400" />
                               )}
                             </div>
                             <div>
-                              <span className="rounded bg-[#eef5f1] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#1a3c36]">
+                              <span className="rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0A4731]">
                                 {rev.review_id}
                               </span>
-                              <p className="mt-0.5 text-xs font-bold text-[#222]">
+                              <p className="mt-1 text-xs font-bold text-slate-900">
                                 {rev.product_name}
                               </p>
-                              <p className="font-mono text-[10px] text-[#777]">
+                              <p className="font-mono text-[10px] text-slate-500">
                                 {rev.product_code}
                               </p>
                             </div>
@@ -698,17 +868,17 @@ const AdminReviews = () => {
                         </td>
 
                         {/* REVIEWER */}
-                        <td className="px-4 py-4 align-middle">
-                          <div className="flex items-center gap-2">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF5A00] text-xs font-bold text-white shadow-xs">
+                        <td className="border-t border-slate-100 px-4 py-4 align-middle">
+                          <div className="flex items-center gap-2.5">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0A4731] text-xs font-bold text-white shadow-xs">
                               {(rev.reviewer_name?.[0] || "U").toUpperCase()}
                             </div>
                             <div>
-                              <p className="text-xs font-bold text-[#222]">
+                              <p className="text-xs font-bold text-slate-900">
                                 {rev.reviewer_name}
                               </p>
                               {rev.reviewer_email && (
-                                <p className="text-[10px] text-[#777]">
+                                <p className="text-[11px] text-slate-500">
                                   {rev.reviewer_email}
                                 </p>
                               )}
@@ -717,7 +887,7 @@ const AdminReviews = () => {
                         </td>
 
                         {/* RATING */}
-                        <td className="px-4 py-4 align-middle">
+                        <td className="border-t border-slate-100 px-4 py-4 align-middle">
                           <div className="flex items-center gap-1">
                             {[1, 2, 3, 4, 5].map((star) => (
                               <Star
@@ -725,35 +895,35 @@ const AdminReviews = () => {
                                 className={`h-3.5 w-3.5 ${
                                   star <= rev.rating
                                     ? "fill-amber-400 text-amber-400"
-                                    : "text-gray-300"
+                                    : "text-slate-300"
                                 }`}
                               />
                             ))}
-                            <span className="ml-1 text-xs font-bold text-[#333]">
+                            <span className="ml-1 text-xs font-bold text-slate-700">
                               {rev.rating}.0
                             </span>
                           </div>
                         </td>
 
                         {/* COMMENT */}
-                        <td className="px-4 py-4 align-middle max-w-xs">
+                        <td className="max-w-xs border-t border-slate-100 px-4 py-4 align-middle">
                           {rev.title && (
-                            <p className="text-xs font-bold text-[#1f1f1f]">
+                            <p className="text-xs font-bold text-slate-900">
                               {rev.title}
                             </p>
                           )}
-                          <p className="line-clamp-2 text-xs text-[#555]">
+                          <p className="line-clamp-2 text-xs text-slate-600">
                             {rev.comment}
                           </p>
                         </td>
 
                         {/* CUSTOMER PHOTO */}
-                        <td className="px-4 py-4 align-middle">
+                        <td className="border-t border-slate-100 px-4 py-4 align-middle">
                           {rev.review_photo ? (
                             <button
                               type="button"
                               onClick={() => setViewingPhotoModal(rev.review_photo)}
-                              className="group relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-lg border border-[#e2dacd] shadow-xs"
+                              className="group relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-slate-200 shadow-xs"
                             >
                               <img
                                 src={rev.review_photo}
@@ -765,24 +935,24 @@ const AdminReviews = () => {
                               </div>
                             </button>
                           ) : (
-                            <span className="text-[10px] text-[#aaa]">No photo</span>
+                            <span className="text-xs text-slate-400">No photo</span>
                           )}
                         </td>
 
                         {/* STATUS */}
-                        <td className="px-4 py-4 align-middle">
+                        <td className="border-t border-slate-100 px-4 py-4 align-middle">
                           <span
-                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold ${
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${
                               rev.status === "Published"
-                                ? "bg-[#eaf7ee] text-[#2d7b5a]"
-                                : "bg-[#fff6e6] text-[#b87840]"
+                                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                                : "border-amber-200 bg-amber-50 text-amber-700"
                             }`}
                           >
                             <span
                               className={`h-1.5 w-1.5 rounded-full ${
                                 rev.status === "Published"
-                                  ? "bg-[#2d7b5a]"
-                                  : "bg-[#b87840]"
+                                  ? "bg-emerald-600"
+                                  : "bg-amber-600"
                               }`}
                             />
                             {rev.status}
@@ -790,12 +960,12 @@ const AdminReviews = () => {
                         </td>
 
                         {/* ACTIONS */}
-                        <td className="px-4 py-4 align-middle">
-                          <div className="flex items-center gap-1.5">
+                        <td className="border-t border-slate-100 px-4 py-4 text-right align-middle">
+                          <div className="flex items-center justify-end gap-1.5">
                             <button
                               type="button"
                               onClick={() => handleOpenEditModal(rev)}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg border border-orange-200 bg-white text-[#FF5A00] transition hover:bg-orange-50"
+                              className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100"
                               title="Edit review"
                             >
                               <Pencil className="h-3.5 w-3.5" />
@@ -804,7 +974,7 @@ const AdminReviews = () => {
                             <button
                               type="button"
                               onClick={() => setViewingReview(rev)}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg border border-orange-200 bg-white text-[#FF5A00] transition hover:bg-orange-50"
+                              className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100"
                               title="View details"
                             >
                               <Eye className="h-3.5 w-3.5" />
@@ -813,7 +983,7 @@ const AdminReviews = () => {
                             <button
                               type="button"
                               onClick={() => handleDeleteReview(rev.id, rev.review_id)}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#f3d7d7] bg-[#fff8f8] text-[#d04d4d] transition hover:bg-[#fff0f0]"
+                              className="flex h-8 w-8 items-center justify-center rounded-xl border border-rose-200 bg-rose-50/70 text-rose-600 transition hover:bg-rose-100"
                               title="Delete review"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -826,8 +996,8 @@ const AdminReviews = () => {
                 </tbody>
               </table>
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* ================= ADD / EDIT REVIEW MODAL ================= */}
         {isModalOpen && (

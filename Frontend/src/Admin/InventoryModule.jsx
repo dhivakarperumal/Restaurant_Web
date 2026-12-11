@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { Route, Routes, NavLink, useNavigate } from 'react-router-dom';
-import { AlertTriangle, ArrowRightLeft, BarChart3, Boxes, CalendarClock, CircleDollarSign, ClipboardList, Eye, Filter, Gauge, LayoutGrid, MapPinned, NotebookPen, Package, PackagePlus, Pencil, Plus, PlusCircle, Search, ShoppingCart, Table2, Tag, Tags, Trash2, TrendingDown, TrendingUp, Truck, UtensilsCrossed, Warehouse, Wrench } from 'lucide-react';
+import { AlertTriangle, ArrowRightLeft, BarChart3, Boxes, CalendarClock, CircleDollarSign, ClipboardList, Eye, Filter, Gauge, LayoutGrid, MapPinned, NotebookPen, Package, PackagePlus, Pencil, Plus, PlusCircle, Search, ShoppingCart, Table2, Tag, Tags, Trash2, TrendingDown, TrendingUp, Truck, UtensilsCrossed, Warehouse, Wrench, X } from 'lucide-react';
 import api, { BACKEND_BASE_URL } from '../api';
 import toast, { Toaster } from 'react-hot-toast';
 import InventoryUnitField from '../CommonComponents/InventoryUnitField';
@@ -801,15 +801,15 @@ function ProductsPage({ readOnly = false }) {
       </div>
 
       {readOnly && isUsageCalculatorOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4" role="presentation" onMouseDown={(event) => {
+        <div className="admin-theme fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget && !isSavingUsage) setIsUsageCalculatorOpen(false);
         }}>
-          <section className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="stock-usage-calculator-title">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 id="stock-usage-calculator-title" className="text-xl font-bold text-slate-900">Today’s Stock Usage</h2>
-              <button type="button" onClick={() => setIsUsageCalculatorOpen(false)} aria-label="Close stock usage calculator" className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-600">×</button>
-            </div>
-            <div className="space-y-4">
+          <section className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="stock-usage-calculator-title">
+            <header className="flex shrink-0 items-center justify-between gap-3 px-5 py-4 text-white" style={{ background: "var(--admin-sidebar-bg)" }}>
+              <h2 id="stock-usage-calculator-title" className="text-lg font-bold text-white">Today’s Stock Usage</h2>
+              <button type="button" onClick={() => setIsUsageCalculatorOpen(false)} aria-label="Close stock usage calculator" disabled={isSavingUsage} className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white/85 transition hover:bg-white/20 hover:text-white disabled:opacity-50"><X size={18} /></button>
+            </header>
+            <div className="hide-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto p-4 md:p-5">
               <FormField label="Select product" required>
                 <select
                   value={calculatorProductId}
@@ -850,18 +850,18 @@ function ProductsPage({ readOnly = false }) {
                 )}
               </div>
               <p className="text-xs text-slate-500">Saving records today’s usage and deducts it from inventory stock.</p>
-              <div className="flex justify-end gap-3">
-                <button type="button" onClick={() => setIsUsageCalculatorOpen(false)} className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700" disabled={isSavingUsage}>Cancel</button>
-                <button
-                  type="button"
-                  onClick={saveTodayUsage}
-                  disabled={isSavingUsage || !calculatorProduct || usedQuantity <= 0 || usedQuantity > calculatorStock}
-                  className="rounded-xl bg-[#1a3c36] px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {isSavingUsage ? 'Saving...' : 'Save Usage'}
-                </button>
-              </div>
             </div>
+            <footer className="flex shrink-0 justify-end gap-3 border-t border-white/10 px-4 py-4" style={{ background: "var(--admin-sidebar-bg)" }}>
+              <button type="button" onClick={() => setIsUsageCalculatorOpen(false)} className="rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20" disabled={isSavingUsage}>Cancel</button>
+              <button
+                type="button"
+                onClick={saveTodayUsage}
+                disabled={isSavingUsage || !calculatorProduct || usedQuantity <= 0 || usedQuantity > calculatorStock}
+                className="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-[#0C3F2E] transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isSavingUsage ? 'Saving...' : 'Save Usage'}
+              </button>
+            </footer>
           </section>
         </div>
       )}

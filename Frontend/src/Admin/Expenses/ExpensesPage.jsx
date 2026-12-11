@@ -4,19 +4,16 @@ import Select from 'react-select';
 const customSelectStyles = {
   control: (provided, state) => ({
     ...provided,
-    backgroundColor: '#ffffff',
-    border: `1px solid ${state.isFocused
-      ? '#FF5A00'
-      : '#e7e0d8'
-      }`,
-    boxShadow: 'none',
+    backgroundColor: state.isFocused ? '#ffffff' : '#f8fafc',
+    border: `1px solid ${state.isFocused ? '#0A4731' : '#e2e8f0'}`,
+    boxShadow: state.isFocused ? '0 0 0 2px rgba(10, 71, 49, 0.14)' : 'none',
     outline: 'none',
     minHeight: '42px',
     height: '42px',
     borderRadius: '12px',
 
     '&:hover': {
-      border: '1px solid #FF5A00',
+      border: '1px solid #0A4731',
     },
   }),
 
@@ -28,19 +25,20 @@ const customSelectStyles = {
 
   singleValue: (provided) => ({
     ...provided,
-    color: '#1f3228',
+    color: '#0f172a',
     fontSize: '13px',
+    fontWeight: '500',
   }),
 
   placeholder: (provided) => ({
     ...provided,
-    color: '#748078',
+    color: '#94a3b8',
     fontSize: '13px',
   }),
 
   input: (provided) => ({
     ...provided,
-    color: '#1f3228',
+    color: '#0f172a',
     fontSize: '13px',
     margin: 0,
     padding: 0,
@@ -49,9 +47,10 @@ const customSelectStyles = {
   menu: (provided) => ({
     ...provided,
     background: '#ffffff',
-    border: '1px solid #e7e0d8',
+    border: '1px solid #e2e8f0',
     borderRadius: '12px',
     overflow: 'hidden',
+    boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.12)',
     zIndex: 99999,
   }),
 
@@ -62,23 +61,24 @@ const customSelectStyles = {
 
   menuList: (provided) => ({
     ...provided,
-    padding: 0,
+    padding: '4px',
     fontSize: '13px',
   }),
 
   option: (provided, state) => ({
     ...provided,
-    fontSize: '13px',      // dropdown font size
-    padding: '8px 14px',   // reduce option height
+    fontSize: '13px',
+    padding: '8px 12px',
+    borderRadius: '8px',
     backgroundColor: state.isSelected
-      ? '#FF5A00'
+      ? '#0A4731'
       : state.isFocused
-        ? 'rgba(255,90,0,.10)'
+        ? 'rgba(10, 71, 49, 0.08)'
         : '#ffffff',
-    color: state.isSelected ? '#ffffff' : '#1f3228',
+    color: state.isSelected ? '#ffffff' : '#0f172a',
     cursor: 'pointer',
     ':active': {
-      backgroundColor: '#E94B00',
+      backgroundColor: '#083A28',
     },
   }),
 
@@ -88,7 +88,7 @@ const customSelectStyles = {
 
   dropdownIndicator: (provided) => ({
     ...provided,
-    color: '#748078',
+    color: '#64748b',
     padding: '6px',
   }),
 };
@@ -105,7 +105,7 @@ function Modal({ open, onClose, title, children, footer }) {
         className="admin-theme fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
-        <div role="dialog" aria-modal="true" aria-labelledby="expense-modal-title" className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#e7e0d8] bg-white shadow-2xl">
+        <div role="dialog" aria-modal="true" aria-labelledby="expense-modal-title" className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
           <header className="flex shrink-0 items-start justify-between gap-4 px-6 py-4 text-white" style={{ background: "var(--admin-sidebar-bg)" }}>
             <h2 id="expense-modal-title" className="text-xl font-semibold text-white">{title}</h2>
             <button
@@ -613,7 +613,7 @@ const ExpensesPage = () => {
     .map(([name, value]) => ({ name, value }))
     .sort((a, b) => b.value - a.value);
 
-  const chartColors = ["#1f3228", "#d4a843", "#66836d", "#b8873b", "#879b7e", "#a67646"];
+  const chartColors = ["#0A4731", "#1D4ED8", "#D97706", "#6D28D9", "#0F766E", "#E11D48"];
   const pieSegments = categoryBreakdown.length > 0
     ? categoryBreakdown.map((item, index) => {
       return `${chartColors[index % chartColors.length]} ${index === 0 ? 0 : categoryBreakdown.slice(0, index).reduce((sum, entry) => sum + (entry.value / totalSpent) * 100, 0)}% ${index === categoryBreakdown.length - 1 ? 100 : categoryBreakdown.slice(0, index + 1).reduce((sum, entry) => sum + (entry.value / totalSpent) * 100, 0)}%`;
@@ -633,27 +633,27 @@ const ExpensesPage = () => {
   const maxMonthlyValue = Math.max(...monthlyTrend.map((item) => item.monthValue), 1);
 
   return (
-    <div className="-m-4 min-h-screen space-y-5 bg-[#f2f3f0] p-4 pb-10 text-[#1f3228] sm:-m-5 sm:px-5 sm:py-5 sm:pb-10 lg:-m-6 lg:px-6 lg:py-6 lg:pb-10">
+    <div className="space-y-6 pb-10 text-slate-900">
       <Toaster position="top-right" />
 
-      {/* â”€â”€ Page Header â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-orange-100 flex items-center justify-center">
-            <Receipt size={22} className="text-[#FF5A00]" />
+      {/* Page Header */}
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-[#0A4731]">
+            <Receipt size={21} />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-[#1f3228] tracking-tight">All Expenses</h1>
-            <p className="text-[#748078] text-xs mt-0.5">
+            <h1 className="text-2xl font-black tracking-tight text-slate-900">All Expenses</h1>
+            <p className="mt-0.5 text-xs font-medium text-slate-500">
               Track restaurant spending, supplier payments, and operating costs
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={() => setShowExpenseForm(!showExpenseForm)}
-            className="inline-flex items-center gap-2 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-lg shadow-orange-900/20 hover:opacity-90"
-            style={{ background: 'linear-gradient(135deg,#FF5A00,#E94B00)' }}
+            className="admin-primary-button inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold text-white shadow-sm transition active:scale-95"
           >
             {showExpenseForm ? <X size={15} /> : <PlusCircle size={15} />}
             {showExpenseForm ? "Cancel" : "Add Expense"}
@@ -661,111 +661,126 @@ const ExpensesPage = () => {
         </div>
       </div>
 
-      {/* â”€â”€ Stats Overview â”€â”€ */}
+      {/* Stats Overview */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           {
             title: "Available Fund",
             value: parseFloat(fund) < 0 ? `- ₹${Math.abs(parseFloat(fund)).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : `₹${parseFloat(fund).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
             hint: "Current restaurant balance",
+            badge: parseFloat(fund) < 0 ? "Low" : "Balance",
             icon: DollarSign,
-            accent: parseFloat(fund) < 0 ? "#ef4444" : "#f97316",
-            iconBg: parseFloat(fund) < 0 ? "bg-red-500" : "bg-orange-500",
+            gradient: parseFloat(fund) < 0
+              ? "linear-gradient(135deg, #BE123C 0%, #881337 100%)"
+              : "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)",
+            glow: parseFloat(fund) < 0 ? "#FB7185" : "#60A5FA",
             isFund: true,
           },
           {
             title: "Total Spent",
             value: `₹${totalSpent.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
             hint: "Total outflow recorded",
+            badge: "Outflow",
             icon: Receipt,
-            accent: "#10b981",
-            iconBg: "bg-emerald-500",
+            gradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)",
+            glow: "#FBBF24",
           },
           {
             title: "Transactions",
             value: filteredExpenses.length,
             hint: `${expenses.length} total entries`,
+            badge: "Logs",
             icon: CheckCircle2,
-            accent: "#3b82f6",
-            iconBg: "bg-blue-500",
+            gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)",
+            glow: "#34D399",
           },
           {
             title: "Expense Categories",
             value: categoryBreakdown.length,
             hint: "Active spending types",
+            badge: "Types",
             icon: AlertCircle,
-            accent: "#ec4899",
-            iconBg: "bg-pink-500",
+            gradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)",
+            glow: "#A78BFA",
           },
         ].map((stat) => {
           const Icon = stat.icon;
           return (
             <article
               key={stat.title}
-              className="relative flex min-h-[194px] min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-5 shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)] sm:p-6"
-              style={{ background: `linear-gradient(135deg, #ffffff 48%, ${stat.accent}12 100%)` }}
+              className="relative flex min-h-[144px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-5 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)]"
+              style={{ background: stat.gradient }}
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-35 blur-2xl"
+                style={{ backgroundColor: stat.glow }}
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 left-6 h-24 w-24 rounded-full opacity-20 blur-2xl"
+                style={{ backgroundColor: stat.glow }}
+              />
               <div className="relative z-10 flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1 pt-1">
-                  <div className="flex items-center justify-between gap-1">
-                    <h3 className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{stat.title}</h3>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <h3 className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-white/80">
+                      {stat.title}
+                    </h3>
                     {stat.isFund && !showFundForm && (
                       <button
                         type="button"
                         onClick={() => setShowFundForm(true)}
-                        className="shrink-0 rounded-lg bg-orange-50 px-2 py-1 text-[10px] font-bold text-orange-700 transition hover:bg-orange-100"
+                        className="shrink-0 rounded-lg border border-white/25 bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white transition hover:bg-white/25"
                       >
                         Edit
                       </button>
                     )}
                   </div>
-                  <div className="mt-4 truncate text-[26px] font-black leading-tight tracking-tight text-slate-900 sm:text-[30px]">
+                  <div className="mt-2.5 truncate text-2xl font-black leading-tight tracking-tight text-white sm:text-[28px]">
                     {stat.value}
                   </div>
                 </div>
-                <span className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[18px] text-white shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)] ${stat.iconBg}`}>
-                  <Icon size={27} strokeWidth={2.2} />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm">
+                  <Icon size={22} strokeWidth={2.2} />
                 </span>
               </div>
 
               {stat.isFund && showFundForm ? (
-                <div className="mt-3 relative z-20">
+                <div className="relative z-20 mt-3">
                   <form onSubmit={handleUpdateFund} className="flex gap-1.5">
                     <input
                       type="number"
                       step="0.01"
                       value={fundAmount}
                       onChange={(e) => setFundAmount(e.target.value)}
-                      className="w-full min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-orange-400 focus:outline-none"
+                      className="w-full min-w-0 rounded-lg border border-white/30 bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none"
                       placeholder="Amount"
                       required
                     />
                     <button
                       type="submit"
-                      className="rounded-lg bg-orange-500 px-2.5 py-1 text-xs font-bold text-white transition hover:bg-orange-600"
+                      className="rounded-lg bg-white px-3 py-1 text-xs font-bold text-[#0A4731] transition hover:bg-emerald-50"
                     >
                       Save
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowFundForm(false)}
-                      className="rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-600 transition hover:bg-slate-200"
+                      className="rounded-lg border border-white/25 bg-white/15 px-2 py-1 text-xs text-white transition hover:bg-white/25"
                     >
                       ×
                     </button>
                   </form>
                 </div>
               ) : (
-                <div className="relative z-10 mt-5 flex items-center gap-2 border-t border-slate-100/90 pt-3.5 text-xs">
-                  <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 text-[11px] font-bold text-emerald-600">
-                    Live
+                <div className="relative z-10 mt-4 flex items-center gap-2 rounded-xl border border-white/20 bg-black/20 px-3 py-1.5 text-xs backdrop-blur-sm">
+                  <span className="inline-flex shrink-0 items-center rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                    {stat.badge}
                   </span>
-                  <span className="truncate font-medium text-slate-500">{stat.hint}</span>
-                  <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: stat.accent }} />
+                  <span className="truncate font-medium text-white/85">{stat.hint}</span>
                 </div>
               )}
-
-              <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: stat.accent }} />
             </article>
           );
         })}
@@ -782,7 +797,7 @@ const ExpensesPage = () => {
               Cancel
             </button>
             <button form="add-expense-form" type="submit"
-              className="rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-[#0C3F2E] transition hover:bg-emerald-50">
+              className="rounded-xl bg-white px-6 py-2.5 text-sm font-bold text-[#0C3F2E] transition hover:bg-emerald-50">
               Submit Expense
             </button>
           </footer>
@@ -790,7 +805,7 @@ const ExpensesPage = () => {
       >
         <form id="add-expense-form" onSubmit={handleAddExpense} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Restaurant Expense Category</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Restaurant Expense Category</label>
             <Select
               options={[
                 ...expenseFormTypeOptions.map(option => ({ value: option, label: option }))
@@ -814,11 +829,11 @@ const ExpensesPage = () => {
             />
             {isOtherExpenseType && (
               <div className="mt-2">
-                <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Custom Restaurant Expense</label>
+                <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Custom Restaurant Expense</label>
                 <input
                   type="text"
                   required
-                  className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
                   placeholder="e.g. Refrigerator servicing"
                   value={customExpenseType}
                   onChange={(e) => setCustomExpenseType(e.target.value)}
@@ -827,34 +842,34 @@ const ExpensesPage = () => {
             )}
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Supplier / Paid To</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Supplier / Paid To</label>
             <input type="text" required
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
               placeholder="e.g. Fresh produce supplier or gas distributor"
               value={expenseData.paid_to} onChange={(e) => setExpenseData({ ...expenseData, paid_to: e.target.value })} />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Business</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Business</label>
             <input type="text" disabled
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#647067] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+              className="w-full bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-500"
               value="Restaurant Operations" />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Payment Date</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Payment Date</label>
             <input type="date" required
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition scheme-light"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition scheme-light"
               value={expenseData.date_of_payment} onChange={(e) => setExpenseData({ ...expenseData, date_of_payment: e.target.value })} />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Expense Amount (₹)</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Expense Amount (₹)</label>
             <input type="number" step="0.01" required
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
               placeholder="Enter amount in ₹"
               value={expenseData.amount} onChange={(e) => setExpenseData({ ...expenseData, amount: e.target.value })} />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">
-              Payment Method <span className="text-[#FF5A00] font-bold">*</span>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">
+              Payment Method <span className="text-rose-500 font-bold">*</span>
             </label>
             <Select
               options={[
@@ -874,29 +889,29 @@ const ExpensesPage = () => {
             />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Receipt / Invoice Number</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Receipt / Invoice Number</label>
             <input type="text"
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
               placeholder="Enter receipt or invoice number (optional)"
               value={expenseData.invoice_number} onChange={(e) => setExpenseData({ ...expenseData, invoice_number: e.target.value })} />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Expense Notes</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Expense Notes</label>
             <textarea rows="2"
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
               placeholder="Add details such as items purchased, quantity, or the reason for this expense"
               value={expenseData.description} onChange={(e) => setExpenseData({ ...expenseData, description: e.target.value })}></textarea>
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Upload Supplier Bill / Receipt (Optional)</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Upload Supplier Bill / Receipt (Optional)</label>
             <input type="file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2 text-sm text-[#56645b] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-orange-100 file:text-[#FF5A00] hover:file:bg-orange-200 transition cursor-pointer"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-[#0A4731] hover:file:bg-emerald-100 transition cursor-pointer"
               onChange={(e) => setBillFile(e.target.files[0])} />
           </div>
         </form>
       </Modal>
 
-      {/* â”€â”€ Edit Expense Modal â”€â”€ */}
+      {/* Edit Expense Modal */}
       <Modal
         open={showEditModal}
         onClose={() => setShowEditModal(false)}
@@ -908,7 +923,7 @@ const ExpensesPage = () => {
               Cancel
             </button>
             <button form="edit-expense-form" type="submit" disabled={savingEdit}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-[#0C3F2E] transition hover:bg-emerald-50 disabled:opacity-60">
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-2.5 text-sm font-bold text-[#0C3F2E] transition hover:bg-emerald-50 disabled:opacity-60">
               {savingEdit ? <Loader2 size={15} className="animate-spin" /> : null}
               {savingEdit ? "Updating..." : "Update Expense"}
             </button>
@@ -917,7 +932,7 @@ const ExpensesPage = () => {
       >
         <form id="edit-expense-form" onSubmit={handleUpdateExpense} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Restaurant Expense Category</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Restaurant Expense Category</label>
             <Select
               options={[
                 ...expenseFormTypeOptions.map(option => ({ value: option, label: option }))
@@ -937,11 +952,11 @@ const ExpensesPage = () => {
             />
             {editExpenseData.expense_type === "Other" && (
               <div className="mt-2">
-                <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Custom Restaurant Expense</label>
+                <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Custom Restaurant Expense</label>
                 <input
                   type="text"
                   required
-                  className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
                   placeholder="e.g. Refrigerator servicing"
                   value={editCustomExpenseType}
                   onChange={(e) => setEditCustomExpenseType(e.target.value)}
@@ -950,50 +965,50 @@ const ExpensesPage = () => {
             )}
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Supplier / Paid To</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Supplier / Paid To</label>
             <input
               type="text"
               required
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
               placeholder="e.g. Fresh produce supplier or gas distributor"
               value={editExpenseData.paid_to}
               onChange={(e) => setEditExpenseData({ ...editExpenseData, paid_to: e.target.value })}
             />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Business</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Business</label>
             <input
               type="text"
               disabled
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#647067] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+              className="w-full bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-500"
               value={editingExpense?.from_name || "Restaurant Operations"}
             />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Payment Date</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Payment Date</label>
             <input
               type="date"
               required
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition scheme-light"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition scheme-light"
               value={editExpenseData.date_of_payment}
               onChange={(e) => setEditExpenseData({ ...editExpenseData, date_of_payment: e.target.value })}
             />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Expense Amount (₹)</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Expense Amount (₹)</label>
             <input
               type="number"
               step="0.01"
               required
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
               placeholder="Enter amount in ₹"
               value={editExpenseData.amount}
               onChange={(e) => setEditExpenseData({ ...editExpenseData, amount: e.target.value })}
             />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">
-              Payment Method <span className="text-[#FF5A00] font-bold">*</span>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">
+              Payment Method <span className="text-rose-500 font-bold">*</span>
             </label>
             <Select
               options={[
@@ -1013,37 +1028,37 @@ const ExpensesPage = () => {
             />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Receipt / Invoice Number</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Receipt / Invoice Number</label>
             <input
               type="text"
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
               placeholder="Enter receipt or invoice number (optional)"
               value={editExpenseData.invoice_number}
               onChange={(e) => setEditExpenseData({ ...editExpenseData, invoice_number: e.target.value })}
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Expense Notes</label>
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">Expense Notes</label>
             <textarea
               rows="2"
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
               placeholder="Add items purchased, quantity, or reason for this expense"
               value={editExpenseData.description}
               onChange={(e) => setEditExpenseData({ ...editExpenseData, description: e.target.value })}
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">
+            <label className="block text-[11px] text-slate-600 uppercase tracking-wider font-bold mb-1.5">
               Upload Updated Supplier Bill / Receipt (Optional)
             </label>
             {editingExpense?.upload_bill && (
-              <div className="flex items-center gap-2 mb-2 p-2 rounded-xl bg-[#f8f7f4] border border-[#e7e0d8] text-xs text-[#44534a]">
-                <span className="text-[#748078]">Current bill:</span>
+              <div className="flex items-center gap-2 mb-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                <span className="text-slate-500">Current bill:</span>
                 <a
                   href={`${BACKEND_BASE_URL}/uploads/expenses/${editingExpense.upload_bill}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#1f3228] hover:underline font-medium truncate max-w-xs"
+                  className="text-[#0A4731] hover:underline font-semibold truncate max-w-xs"
                 >
                   {editingExpense.upload_bill}
                 </a>
@@ -1052,14 +1067,14 @@ const ExpensesPage = () => {
             <input
               type="file"
               accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
-              className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2 text-sm text-[#56645b] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-orange-100 file:text-[#FF5A00] hover:file:bg-orange-200 transition cursor-pointer"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-[#0A4731] hover:file:bg-emerald-100 transition cursor-pointer"
               onChange={(e) => setEditBillFile(e.target.files[0])}
             />
           </div>
         </form>
       </Modal>
 
-      {/* â”€â”€ Delete Confirmation Modal â”€â”€ */}
+      {/* Delete Confirmation Modal */}
       {deleteTarget && (
         <Modal
           open={Boolean(deleteTarget)}
@@ -1088,31 +1103,33 @@ const ExpensesPage = () => {
           }
         >
           <div className="space-y-4">
-            <p className="text-[#44534a] text-sm">
+            <p className="text-slate-700 text-sm">
               Are you sure you want to delete this expense of <span className="text-rose-700 font-bold">₹ {parseFloat(deleteTarget.amount || 0).toFixed(2)}</span> ({deleteTarget.expense_type})?
             </p>
-            <p className="text-[#748078] text-xs">
+            <p className="text-slate-500 text-xs">
               Deleting this expense will automatically restore the spent amount back to your Available Fund.
             </p>
           </div>
         </Modal>
       )}
 
-      <div className="bg-white border border-[#e7e0d8] rounded-2xl p-4">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-          <div className="w-full xl:w-auto">
-          
+      {/* Filter & View Toolbar */}
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+          <div className="flex w-full flex-wrap items-center gap-3 xl:w-auto">
             <input
               type="text"
               value={filters.search}
               onChange={(e) => setFilters((prev) => ({ ...prev, search: e.target.value }))}
               placeholder="Search category, supplier, receipt..."
-              className="w-full xl:w-64 bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-3 py-3.5 text-xs text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]"
+              className="w-full xl:w-64 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
             />
+            <span className="inline-flex shrink-0 items-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600">
+              {filteredExpenses.length} of {expenses.length} entries
+            </span>
           </div>
-          <div className="flex flex-wrap items-end justify-start gap-3 xl:justify-end">
+          <div className="flex flex-wrap items-center justify-start gap-3 xl:justify-end">
             <div>
-              
               <Select
                 options={[
                   { value: '', label: 'All Types' },
@@ -1126,7 +1143,6 @@ const ExpensesPage = () => {
               />
             </div>
             <div>
-              
               <Select
                 options={[
                   { value: '', label: 'All Methods' },
@@ -1140,11 +1156,10 @@ const ExpensesPage = () => {
               />
             </div>
             <div>
-              
               <select
                 value={filters.datePreset}
                 onChange={(e) => setFilters((prev) => ({ ...prev, datePreset: e.target.value }))}
-                className="w-48 rounded-xl border border-[#e7e0d8] bg-[#f8f7f4] px-3 py-3.5 text-xs text-[#1f3228] outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]"
+                className="h-[42px] w-48 cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs font-semibold text-slate-700 outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15 transition"
               >
                 {datePresetOptions.map((preset) => (
                   <option key={preset.value} value={preset.value}>{preset.label}</option>
@@ -1155,25 +1170,25 @@ const ExpensesPage = () => {
               <div className="flex flex-wrap gap-2">
                 <input
                   type="date"
-                  className="bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-3 py-2 text-sm text-[#1f3228] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]"
+                  className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15"
                   value={filters.dateFrom}
                   onChange={(e) => setFilters((prev) => ({ ...prev, dateFrom: e.target.value }))}
                 />
                 <input
                   type="date"
-                  className="bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-3 py-2 text-sm text-[#1f3228] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]"
+                  className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border-[#0A4731] focus:ring-2 focus:ring-[#0A4731]/15"
                   value={filters.dateTo}
                   onChange={(e) => setFilters((prev) => ({ ...prev, dateTo: e.target.value }))}
                 />
               </div>
             )}
-            <div className="flex h-[42px] items-center rounded-xl border border-[#e7e0d8] bg-[#f8f7f4] p-1" role="group" aria-label="Expense view mode">
+            <div className="flex h-[42px] items-center rounded-xl border border-slate-200 bg-slate-50 p-1" role="group" aria-label="Expense view mode">
               <button
                 type="button"
                 onClick={() => setViewMode("table")}
                 aria-pressed={viewMode === "table"}
                 className={`flex h-full items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition ${
-                  viewMode === "table" ? "bg-[#FF5A00] text-white shadow-sm" : "text-[#56645b] hover:text-[#FF5A00]"
+                  viewMode === "table" ? "bg-[#0A4731] text-white shadow-sm" : "text-slate-500 hover:text-slate-800"
                 }`}
               >
                 <List size={14} />
@@ -1184,7 +1199,7 @@ const ExpensesPage = () => {
                 onClick={() => setViewMode("card")}
                 aria-pressed={viewMode === "card"}
                 className={`flex h-full items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition ${
-                  viewMode === "card" ? "bg-[#FF5A00] text-white shadow-sm" : "text-[#56645b] hover:text-[#FF5A00]"
+                  viewMode === "card" ? "bg-[#0A4731] text-white shadow-sm" : "text-slate-500 hover:text-slate-800"
                 }`}
               >
                 <LayoutGrid size={14} />
@@ -1195,40 +1210,40 @@ const ExpensesPage = () => {
         </div>
       </div>
 
-      {/* â”€â”€ Table Mode â”€â”€ */}
-      <div className="bg-white border border-[#e7e0d8] rounded-2xl overflow-hidden">
-        {loading ? (
-          <div className="flex flex-col items-center justify-center py-20 gap-3">
-            <Loader2 size={30} className="animate-spin text-[#1f3228]/70" />
-            <p className="text-sm text-[#748078]">Loading expenses…</p>
+      {/* Main View: Loading / Empty / Table / Card */}
+      {loading ? (
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white py-20 gap-3 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+          <Loader2 size={30} className="animate-spin text-[#0A4731]" />
+          <p className="text-sm font-semibold text-slate-500">Loading expenses…</p>
+        </div>
+      ) : expenses.length === 0 ? (
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white py-20 text-slate-400 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+          <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
+            <Receipt size={30} className="text-slate-400" />
           </div>
-        ) : expenses.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-[#8a938c]">
-            <div className="w-16 h-16 rounded-2xl bg-[#f8f7f4] flex items-center justify-center mb-4">
-              <Receipt size={30} className="opacity-40" />
-            </div>
-            <p className="text-base font-semibold text-[#748078]">No expenses recorded</p>
-            <p className="text-xs mt-1">Add your first expense to track spending.</p>
-          </div>
-        ) : viewMode === "table" ? (
+          <p className="text-base font-bold text-slate-600">No expenses recorded</p>
+          <p className="text-xs text-slate-400 mt-1">Add your first expense to track spending.</p>
+        </div>
+      ) : viewMode === "table" ? (
+        <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
           <div className="overflow-x-auto">
             <table className="w-full min-w-175 text-sm">
               <thead>
-                <tr className="border-b border-orange-100 bg-orange-50">
-                  <th className="px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest text-orange-700">S.No</th>
-                  <th className="px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest text-orange-700">Date</th>
-                  <th className="px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest text-orange-700">Expense Details</th>
-                  <th className="px-4 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest text-orange-700">Payment Mode</th>
-                  <th className="px-4 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest text-orange-700">Amount</th>
-                  <th className="px-4 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest text-orange-700">Bill</th>
-                  <th className="px-5 py-3.5 text-right text-[10px] font-bold uppercase tracking-widest text-orange-700">Actions</th>
+                <tr className="border-b border-slate-200 bg-slate-50/90">
+                  <th className="px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">S.No</th>
+                  <th className="px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Date</th>
+                  <th className="px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Expense Details</th>
+                  <th className="px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Payment Mode</th>
+                  <th className="px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Amount</th>
+                  <th className="px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">Bill</th>
+                  <th className="px-5 py-3.5 text-right text-[11px] font-bold uppercase tracking-wider text-slate-600">Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-100">
                 {paginatedExpenses.map((exp, i) => (
                   <tr
                     key={exp.expense_id || exp.id}
-                    className={`border-b border-[#f0ede7] hover:bg-[#f8f7f4] transition-colors ${
+                    className={`hover:bg-slate-50/80 transition-colors ${
                       isEditableExpense(exp) ? "cursor-pointer" : ""
                     }`}
                     onDoubleClick={() => {
@@ -1236,40 +1251,44 @@ const ExpensesPage = () => {
                     }}
                     title={isEditableExpense(exp) ? "Double click to edit expense" : undefined}
                   >
-                    <td className="px-5 py-4 text-[#56645b]">{(currentPage - 1) * itemsPerPage + i + 1}</td>
                     <td className="px-5 py-4">
-                      <p className="text-[#33443a] font-medium text-sm">
+                      <span className="inline-flex h-7 min-w-[28px] items-center justify-center rounded-lg bg-slate-100 px-2 text-xs font-bold text-slate-600">
+                        {(currentPage - 1) * itemsPerPage + i + 1}
+                      </span>
+                    </td>
+                    <td className="px-5 py-4">
+                      <p className="text-slate-700 font-semibold text-xs">
                         {new Date(exp.date_of_payment).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                       </p>
                     </td>
                     <td className="px-5 py-4">
-                      <p className="text-[#1f3228] font-semibold text-sm leading-tight">{exp.expense_type}</p>
-                      <p className="text-[#748078] text-xs mt-0.5">
-                        <span className="text-[#8a938c]">Paid to:</span>{" "}
-                        <span className="text-[#33443a] font-medium">
+                      <p className="text-slate-900 font-bold text-sm leading-tight">{exp.expense_type}</p>
+                      <p className="text-slate-500 text-xs mt-1">
+                        <span className="text-slate-400">Paid to:</span>{" "}
+                        <span className="text-slate-700 font-medium">
                           {isCreditEntry(exp) ? "Restaurant Operations" : (exp.paid_to || "—")}
                         </span>
                       </p>
-                      <p className="text-[#748078] text-xs mt-0.5">
-                        <span className="text-[#8a938c]">From:</span>{" "}
-                        <span className="text-[#33443a] font-medium">
+                      <p className="text-slate-500 text-xs mt-0.5">
+                        <span className="text-slate-400">From:</span>{" "}
+                        <span className="text-slate-700 font-medium">
                           {exp.from_name || (isCreditEntry(exp) ? (exp.expense_type === "Project Payment" ? "Client" : "Restaurant Income") : "Restaurant Operations")}
                         </span>
                       </p>
                     </td>
                     <td className="px-5 py-4">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold bg-[#f8f7f4] text-[#56645b] border border-[#e7e0d8]">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
                         {exp.payment_type}
                       </span>
                       {exp.invoice_number && (
-                        <p className="text-[10px] text-[#8a938c] mt-1">Inv: {exp.invoice_number}</p>
+                        <p className="text-[11px] text-slate-400 mt-1">Inv: {exp.invoice_number}</p>
                       )}
                     </td>
                     <td className="px-5 py-4">
                       <p className={`${isCreditEntry(exp) ? "text-emerald-700" : "text-rose-700"} font-bold text-sm`}>
                         {isCreditEntry(exp) ? "+" : "-"} ₹ {parseFloat(exp.amount).toFixed(2)}
                       </p>
-                      <p className="text-[10px] text-[#8a938c] mt-1">{isCreditEntry(exp) ? "Added" : "Spent"}</p>
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-0.5">{isCreditEntry(exp) ? "Added" : "Spent"}</p>
                     </td>
                     <td className="px-4 py-4">
                       {exp.upload_bill ? (
@@ -1277,43 +1296,45 @@ const ExpensesPage = () => {
                           href={exp.upload_bill.startsWith("http") ? exp.upload_bill : `${BACKEND_BASE_URL}/uploads/expenses/${exp.upload_bill}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#f8f7f4] hover:bg-[#f2f3f0] text-[#44534a] hover:text-[#1f3228] transition text-xs"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition text-xs font-semibold"
                           title="View Bill"
                         >
                           <Download size={13} /> Bill
                         </a>
                       ) : (
-                        <span className="text-[10px] text-[#a8afa9] italic">No bill</span>
+                        <span className="text-xs text-slate-400 italic">No bill</span>
                       )}
                     </td>
                     <td className="px-5 py-4 text-right">
                       {isEditableExpense(exp) ? (
                         <div className="flex items-center justify-end gap-1.5">
                           <button
+                            type="button"
                             onClick={() => openEditModal(exp)}
-                            className="w-8 h-8 rounded-lg bg-orange-50 hover:bg-orange-100 text-[#FF5A00] border border-transparent hover:border-orange-200 flex items-center justify-center transition"
+                            className="w-8 h-8 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 flex items-center justify-center transition"
                             title="Edit Expense"
                           >
                             <Edit2 size={13} />
                           </button>
                           <button
+                            type="button"
                             onClick={() => setDeleteTarget(exp)}
-                            className="w-8 h-8 rounded-lg bg-[#f8f7f4] hover:bg-rose-50 text-[#8a938c] hover:text-rose-700 border border-transparent hover:border-rose-200 flex items-center justify-center transition"
+                            className="w-8 h-8 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition"
                             title="Delete Expense"
                           >
                             <Trash2 size={13} />
                           </button>
                         </div>
                       ) : (
-                        <span className="text-[#a8afa9] text-xs">—</span>
+                        <span className="text-slate-400 text-xs">—</span>
                       )}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-4 bg-white border-t border-[#e7e0d8] text-[#44534a] text-sm">
-              <p className="text-xs text-[#647067]">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 bg-white border-t border-slate-100 text-slate-600 text-sm">
+              <p className="text-xs font-medium text-slate-500">
                 Showing {filteredExpenses.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1} to{" "}
                 {Math.min(currentPage * itemsPerPage, filteredExpenses.length)} of {filteredExpenses.length} entries (10 per page)
               </p>
@@ -1325,8 +1346,8 @@ const ExpensesPage = () => {
                     onClick={() => setCurrentPage(1)}
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${
                       currentPage === 1
-                        ? "border-[#eee9e1] text-[#a8afa9] bg-[#f8f7f4] cursor-not-allowed"
-                        : "border-[#e7e0d8] text-[#44534a] bg-[#f8f7f4] hover:bg-[#f2f3f0] hover:text-[#1f3228]"
+                        ? "border-slate-200 text-slate-400 bg-slate-50 cursor-not-allowed"
+                        : "border-slate-200 text-slate-700 bg-white hover:bg-slate-50"
                     } transition`}
                     title="First Page"
                   >
@@ -1338,8 +1359,8 @@ const ExpensesPage = () => {
                     onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
                       currentPage === 1
-                        ? "border-[#eee9e1] text-[#a8afa9] bg-[#f8f7f4] cursor-not-allowed"
-                        : "border-[#e7e0d8] text-[#44534a] bg-[#f8f7f4] hover:bg-[#f2f3f0] hover:text-[#1f3228]"
+                        ? "border-slate-200 text-slate-400 bg-slate-50 cursor-not-allowed"
+                        : "border-slate-200 text-slate-700 bg-white hover:bg-slate-50"
                     } transition`}
                   >
                     Prev
@@ -1357,14 +1378,14 @@ const ExpensesPage = () => {
                         const showEllipsis = idx > 0 && page - arr[idx - 1] > 1;
                         return (
                           <React.Fragment key={page}>
-                            {showEllipsis && <span className="px-1 text-[#8a938c] text-xs">...</span>}
+                            {showEllipsis && <span className="px-1 text-slate-400 text-xs">...</span>}
                             <button
                               type="button"
                               onClick={() => setCurrentPage(page)}
                               className={`w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center ${
                                 currentPage === page
-                                  ? "bg-[#FF5A00] text-white shadow-md shadow-orange-500/30"
-                                  : "bg-[#f8f7f4] text-[#56645b] hover:bg-[#f2f3f0] hover:text-[#1f3228] border border-[#e7e0d8]"
+                                  ? "bg-[#0A4731] text-white shadow-sm"
+                                  : "bg-white text-slate-600 hover:bg-slate-50 border border-slate-200"
                               }`}
                             >
                               {page}
@@ -1379,8 +1400,8 @@ const ExpensesPage = () => {
                     onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
                       currentPage === totalPages
-                        ? "border-[#eee9e1] text-[#a8afa9] bg-[#f8f7f4] cursor-not-allowed"
-                        : "border-[#e7e0d8] text-[#44534a] bg-[#f8f7f4] hover:bg-[#f2f3f0] hover:text-[#1f3228]"
+                        ? "border-slate-200 text-slate-400 bg-slate-50 cursor-not-allowed"
+                        : "border-slate-200 text-slate-700 bg-white hover:bg-slate-50"
                     } transition`}
                   >
                     Next
@@ -1391,8 +1412,8 @@ const ExpensesPage = () => {
                     onClick={() => setCurrentPage(totalPages)}
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${
                       currentPage === totalPages
-                        ? "border-[#eee9e1] text-[#a8afa9] bg-[#f8f7f4] cursor-not-allowed"
-                        : "border-[#e7e0d8] text-[#44534a] bg-[#f8f7f4] hover:bg-[#f2f3f0] hover:text-[#1f3228]"
+                        ? "border-slate-200 text-slate-400 bg-slate-50 cursor-not-allowed"
+                        : "border-slate-200 text-slate-700 bg-white hover:bg-slate-50"
                     } transition`}
                     title="Last Page"
                   >
@@ -1402,202 +1423,204 @@ const ExpensesPage = () => {
               )}
             </div>
           </div>
-        ) : (
-          <>
-            <div className="grid grid-cols-1 gap-4 p-4 md:grid-cols-2 2xl:grid-cols-3">
-              {paginatedExpenses.map((exp) => (
-                <article key={exp.expense_id || exp.id} className="rounded-xl border border-[#e7e0d8] bg-white p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-sm font-semibold text-[#1f3228]">{exp.expense_type}</p>
-                      <p className="mt-1 text-xs text-[#748078]">
-                        {new Date(exp.date_of_payment).toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                        })}
-                      </p>
-                    </div>
-                    <p className={`shrink-0 text-sm font-bold ${isCreditEntry(exp) ? "text-emerald-700" : "text-rose-700"}`}>
-                      {isCreditEntry(exp) ? "+" : "-"} ₹ {parseFloat(exp.amount || 0).toFixed(2)}
+        </div>
+      ) : (
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
+            {paginatedExpenses.map((exp) => (
+              <article
+                key={exp.expense_id || exp.id}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_6px_20px_-8px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-10px_rgba(15,23,42,0.14)]"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">{exp.expense_type}</p>
+                    <p className="mt-1 text-xs font-medium text-slate-500">
+                      {new Date(exp.date_of_payment).toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                      })}
                     </p>
                   </div>
-                  <div className="mt-4 space-y-2 border-t border-[#f0ede7] pt-3 text-xs">
-                    <p className="text-[#56645b]">
-                      <span className="text-[#8a938c]">Paid to: </span>
-                      {isCreditEntry(exp) ? "Restaurant Operations" : (exp.paid_to || "—")}
-                    </p>
-                    <p className="text-[#56645b]">
-                      <span className="text-[#8a938c]">Payment: </span>{exp.payment_type}
-                    </p>
-                    {exp.invoice_number && (
-                      <p className="text-[#56645b]">
-                        <span className="text-[#8a938c]">Receipt: </span>{exp.invoice_number}
-                      </p>
-                    )}
-                  </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-[#f0ede7] pt-3">
-                    {exp.upload_bill ? (
-                      <a
-                        href={exp.upload_bill.startsWith("http") ? exp.upload_bill : `${BACKEND_BASE_URL}/uploads/expenses/${exp.upload_bill}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#f8f7f4] px-2.5 py-1.5 text-xs text-[#44534a] transition hover:bg-[#f2f3f0] hover:text-[#1f3228]"
-                      >
-                        <Download size={13} /> View Bill
-                      </a>
-                    ) : (
-                      <span className="text-[10px] italic text-[#a8afa9]">No bill</span>
-                    )}
-                    {isEditableExpense(exp) && (
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(exp)}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-[#FF5A00] transition hover:bg-orange-100"
-                          title="Edit Expense"
-                          aria-label="Edit expense"
-                        >
-                          <Edit2 size={13} />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeleteTarget(exp)}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f8f7f4] text-[#8a938c] transition hover:bg-rose-50 hover:text-rose-700"
-                          title="Delete Expense"
-                          aria-label="Delete expense"
-                        >
-                          <Trash2 size={13} />
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="flex flex-col items-center justify-between gap-3 border-t border-[#e7e0d8] px-5 py-4 text-sm text-[#44534a] sm:flex-row">
-              <p className="text-xs text-[#647067]">
-                Showing {filteredExpenses.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1} to{" "}
-                {Math.min(currentPage * itemsPerPage, filteredExpenses.length)} of {filteredExpenses.length} entries
-              </p>
-              {totalPages > 1 && (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={currentPage === 1}
-                    onClick={() => setCurrentPage((page) => Math.max(page - 1, 1))}
-                    className="rounded-lg border border-[#e7e0d8] bg-[#f8f7f4] px-3 py-1.5 text-xs font-semibold text-[#44534a] transition hover:bg-[#f2f3f0] disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    Previous
-                  </button>
-                  <span className="text-xs">Page {currentPage} of {totalPages}</span>
-                  <button
-                    type="button"
-                    disabled={currentPage === totalPages}
-                    onClick={() => setCurrentPage((page) => Math.min(page + 1, totalPages))}
-                    className="rounded-lg border border-[#e7e0d8] bg-[#f8f7f4] px-3 py-1.5 text-xs font-semibold text-[#44534a] transition hover:bg-[#f2f3f0] disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    Next
-                  </button>
+                  <p className={`shrink-0 rounded-lg border px-2.5 py-1 text-xs font-black ${isCreditEntry(exp) ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-rose-200 bg-rose-50 text-rose-700"}`}>
+                    {isCreditEntry(exp) ? "+" : "-"} ₹ {parseFloat(exp.amount || 0).toFixed(2)}
+                  </p>
                 </div>
-              )}
-            </div>
-          </>
-        )}
-      </div>
+                <div className="mt-4 space-y-2 rounded-xl border border-slate-100 bg-slate-50/80 p-3.5 text-xs">
+                  <p className="text-slate-600">
+                    <span className="font-semibold text-slate-400">Paid to: </span>
+                    <span className="font-semibold text-slate-800">{isCreditEntry(exp) ? "Restaurant Operations" : (exp.paid_to || "—")}</span>
+                  </p>
+                  <p className="text-slate-600">
+                    <span className="font-semibold text-slate-400">Payment: </span>
+                    <span className="font-semibold text-slate-800">{exp.payment_type}</span>
+                  </p>
+                  {exp.invoice_number && (
+                    <p className="text-slate-600">
+                      <span className="font-semibold text-slate-400">Receipt: </span>
+                      <span className="font-semibold text-slate-800">{exp.invoice_number}</span>
+                    </p>
+                  )}
+                </div>
+                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                  {exp.upload_bill ? (
+                    <a
+                      href={exp.upload_bill.startsWith("http") ? exp.upload_bill : `${BACKEND_BASE_URL}/uploads/expenses/${exp.upload_bill}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+                    >
+                      <Download size={13} /> View Bill
+                    </a>
+                  ) : (
+                    <span className="text-xs italic text-slate-400">No bill</span>
+                  )}
+                  {isEditableExpense(exp) && (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => openEditModal(exp)}
+                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100"
+                        title="Edit Expense"
+                        aria-label="Edit expense"
+                      >
+                        <Edit2 size={13} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(exp)}
+                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-rose-200 bg-rose-50/70 text-rose-600 transition hover:bg-rose-100"
+                        title="Delete Expense"
+                        aria-label="Delete expense"
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white px-5 py-3.5 text-sm text-slate-600 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] sm:flex-row">
+            <p className="text-xs font-medium text-slate-500">
+              Showing {filteredExpenses.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1} to{" "}
+              {Math.min(currentPage * itemsPerPage, filteredExpenses.length)} of {filteredExpenses.length} entries
+            </p>
+            {totalPages > 1 && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={currentPage === 1}
+                  onClick={() => setCurrentPage((page) => Math.max(page - 1, 1))}
+                  className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Previous
+                </button>
+                <span className="text-xs font-semibold text-slate-600">Page {currentPage} of {totalPages}</span>
+                <button
+                  type="button"
+                  disabled={currentPage === totalPages}
+                  onClick={() => setCurrentPage((page) => Math.min(page + 1, totalPages))}
+                  className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Next
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
-        <div className="bg-white border border-[#e7e0d8] rounded-2xl p-5">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-lg font-semibold text-[#1f3228]">Monthly Summary</h3>
-              <p className="text-xs text-[#748078]">Current view total and category breakdown.</p>
+              <h3 className="text-base font-bold text-slate-900">Monthly Summary</h3>
+              <p className="text-xs text-slate-500">Current view total and category breakdown.</p>
             </div>
             <div className="text-right">
-              <p className="text-[10px] uppercase tracking-wider text-[#818a83]">Total</p>
-              <p className="text-xl font-bold text-rose-700">₹ {totalSpent.toFixed(2)}</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total</p>
+              <p className="text-xl font-black text-rose-700">₹ {totalSpent.toFixed(2)}</p>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl border border-[#e7e0d8] bg-[#f8f7f4] p-3">
-              <p className="text-[10px] uppercase tracking-wider text-[#818a83]">Entries</p>
-              <p className="text-lg font-semibold text-[#1f3228]">{filteredExpenses.length}</p>
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Entries</p>
+              <p className="text-lg font-bold text-slate-900">{filteredExpenses.length}</p>
             </div>
-            <div className="rounded-xl border border-[#e7e0d8] bg-[#f8f7f4] p-3">
-              <p className="text-[10px] uppercase tracking-wider text-[#818a83]">Top Category</p>
-              <p className="text-lg font-semibold text-[#1f3228]">{categoryBreakdown[0]?.name || "None"}</p>
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Top Category</p>
+              <p className="truncate text-lg font-bold text-slate-900">{categoryBreakdown[0]?.name || "None"}</p>
             </div>
           </div>
           <div className="mt-4 space-y-2">
             {categoryBreakdown.slice(0, 6).map((item) => (
-              <div key={item.name} className="flex items-center justify-between text-sm text-[#44534a]">
+              <div key={item.name} className="flex items-center justify-between rounded-lg bg-slate-50/60 px-3 py-1.5 text-sm text-slate-600">
                 <span>{item.name}</span>
-                <span className="font-semibold text-[#1f3228]">₹ {item.value.toFixed(2)}</span>
+                <span className="font-bold text-slate-900">₹ {item.value.toFixed(2)}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-white border border-[#e7e0d8] rounded-2xl p-5">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-lg font-semibold text-[#1f3228]">Expense Distribution</h3>
-              <p className="text-xs text-[#748078]">Category share by percentage.</p>
+              <h3 className="text-base font-bold text-slate-900">Expense Distribution</h3>
+              <p className="text-xs text-slate-500">Category share by percentage.</p>
             </div>
           </div>
           <div className="flex flex-col md:flex-row gap-5 items-center">
             <div
-              className="w-44 h-44 rounded-full shrink-0"
+              className="w-44 h-44 rounded-full shrink-0 shadow-inner"
               style={{ background: `conic-gradient(${pieSegments.join(", ")})` }}
             />
             <div className="flex-1 w-full space-y-2">
               {categoryBreakdown.length > 0 ? categoryBreakdown.map((item, index) => {
                 const percent = totalSpent > 0 ? ((item.value / totalSpent) * 100).toFixed(1) : 0;
                 return (
-                  <div key={item.name} className="flex items-center justify-between rounded-lg bg-[#f8f7f4] px-3 py-2 text-sm">
+                  <div key={item.name} className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/80 px-3 py-2 text-sm">
                     <div className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: chartColors[index % chartColors.length] }} />
-                      <span className="text-[#44534a]">{item.name}</span>
+                      <span className="font-medium text-slate-700">{item.name}</span>
                     </div>
-                    <span className="font-semibold text-[#1f3228]">{percent}%</span>
+                    <span className="font-bold text-slate-900">{percent}%</span>
                   </div>
                 );
               }) : (
-                <div className="rounded-lg bg-[#f8f7f4] px-3 py-2 text-sm text-[#44534a]">No expense data for the current filters.</div>
+                <div className="rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-500">No expense data for the current filters.</div>
               )}
             </div>
           </div>
         </div>
       </div>
 
-      <div className="bg-white border border-[#e7e0d8] rounded-2xl p-5">
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-lg font-semibold text-[#1f3228]">Monthly Expense Trend</h3>
-            <p className="text-xs text-[#748078]">Full year comparison.</p>
+            <h3 className="text-base font-bold text-slate-900">Monthly Expense Trend</h3>
+            <p className="text-xs text-slate-500">Full year comparison.</p>
           </div>
         </div>
         <div className="flex items-end gap-2 h-56 mt-3 overflow-x-auto">
           {monthlyTrend.map((item) => (
             <div key={item.monthName} className="min-w-11 flex-1 flex flex-col items-center gap-2">
-              <div className="w-full flex items-end justify-center h-44 rounded-2xl bg-[#f8f7f4] p-2">
+              <div className="w-full flex items-end justify-center h-44 rounded-2xl bg-slate-50 p-2 border border-slate-100">
                 <div
-                  className="w-full rounded-xl bg-linear-to-t from-[#FF5A00] to-[#E94B00]"
+                  className="w-full rounded-xl bg-gradient-to-t from-[#0A4731] to-[#10B981]"
                   style={{ height: `${Math.max((item.monthValue / maxMonthlyValue) * 100, 6)}%` }}
                 />
               </div>
               <div className="text-center">
-                <p className="text-[11px] text-[#748078]">{item.monthName}</p>
-                <p className="text-sm font-semibold text-[#1f3228]">₹ {item.monthValue.toFixed(0)}</p>
+                <p className="text-[11px] font-medium text-slate-500">{item.monthName}</p>
+                <p className="text-xs font-bold text-slate-900">₹ {item.monthValue.toFixed(0)}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
-
-
     </div>
-    
   );
 };
 
