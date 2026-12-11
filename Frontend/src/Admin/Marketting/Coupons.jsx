@@ -419,22 +419,34 @@ const Coupons = () => {
       )}
 
       {isModalOpen && createPortal(
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
-          <div className="bg-white rounded-[3rem] w-full max-w-[95vw] md:max-w-[90vw] lg:max-w-6xl max-h-[95vh] overflow-hidden flex flex-col shadow-2xl relative z-[10000] animate-in zoom-in-95 slide-in-from-bottom-8 duration-500">
-            <div className="bg-[#FF5A00] p-8 text-white relative flex-shrink-0">
-              <div className="absolute right-0 top-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl" />
-              <div className="relative flex items-center justify-between">
-                <div>
-                  <h3 className="text-2xl font-[900] tracking-tight uppercase">{currentCoupon ? 'Edit Coupon' : 'Create New Coupon'}</h3>
-                  <p className="text-[10px] font-black opacity-80 uppercase tracking-widest mt-1">Manage discount settings and limits</p>
-                </div>
-                <button type="button" onClick={handleCloseModal} className="p-3 bg-black/10 hover:bg-black/20 rounded-2xl transition-all text-xl font-bold">
-                  &times;
-                </button>
+        <div
+          className="admin-theme fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
+          onClick={(event) => event.target === event.currentTarget && handleCloseModal()}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="coupon-dialog-title"
+            className="flex max-h-[90vh] w-full max-w-[900px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+          >
+            <header className="flex shrink-0 items-start justify-between gap-4 px-6 py-4 text-white" style={{ background: "var(--admin-sidebar-bg)" }}>
+              <div>
+                <h2 id="coupon-dialog-title" className="text-xl font-bold tracking-tight">
+                  {currentCoupon ? 'Edit Coupon' : 'Create New Coupon'}
+                </h2>
+                <p className="mt-1 text-sm text-white/75">Manage discount settings and limits</p>
               </div>
-            </div>
+              <button
+                type="button"
+                onClick={handleCloseModal}
+                aria-label="Close coupon dialog"
+                className="rounded-full border border-white/25 bg-white/10 p-2 text-white/85 transition hover:bg-white/20 hover:text-white"
+              >
+                  &times;
+              </button>
+            </header>
             
-            <div className="p-8 overflow-y-auto flex-1 bg-white">
+            <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto bg-white p-4 md:p-6">
               <form id="couponForm" onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
@@ -553,10 +565,22 @@ const Coupons = () => {
               </form>
             </div>
             
-            <div className="p-8 flex justify-end gap-3 bg-white">
-              <button type="button" onClick={handleCloseModal} className="px-8 py-3.5 rounded-2xl font-[900] text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all uppercase tracking-widest text-xs">Cancel</button>
-              <button form="couponForm" type="submit" className="px-8 py-3.5 rounded-2xl font-[900] text-white bg-[#FF5A00] hover:bg-[#E94B00] shadow-xl shadow-orange-900/20 transition-all uppercase tracking-widest text-xs flex items-center gap-2">Save Coupon</button>
-            </div>
+            <footer className="flex shrink-0 justify-end gap-3 border-t border-white/10 px-4 py-4" style={{ background: "var(--admin-sidebar-bg)" }}>
+              <button
+                type="button"
+                onClick={handleCloseModal}
+                className="rounded-xl border border-white/25 bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+              >
+                Cancel
+              </button>
+              <button
+                form="couponForm"
+                type="submit"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-2.5 text-sm font-bold text-[#0C3F2E] transition hover:bg-emerald-50"
+              >
+                Save Coupon
+              </button>
+            </footer>
           </div>
         </div>,
         document.body

@@ -97,28 +97,28 @@ import { Receipt, DollarSign, PlusCircle, CheckCircle2, AlertCircle, Loader2, X,
 import api, { BACKEND_BASE_URL } from "../../api";
 import ModalPortal from "../../CommonComponents/ModalPortal";
 
-function Modal({ open, onClose, title, children }) {
+function Modal({ open, onClose, title, children, footer }) {
   if (!open) return null;
   return (
     <ModalPortal>
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+        className="admin-theme fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
-        <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[#e7e0d8] bg-white p-6 shadow-2xl">
-          <div className="flex items-start justify-between gap-4 mb-6">
-            <div>
-              <h2 className="text-xl font-semibold text-[#1f3228]">{title}</h2>
-            </div>
+        <div role="dialog" aria-modal="true" aria-labelledby="expense-modal-title" className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#e7e0d8] bg-white shadow-2xl">
+          <header className="flex shrink-0 items-start justify-between gap-4 px-6 py-4 text-white" style={{ background: "var(--admin-sidebar-bg)" }}>
+            <h2 id="expense-modal-title" className="text-xl font-semibold text-white">{title}</h2>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-[#e7e0d8] bg-[#f8f7f4] p-2 text-[#44534a] hover:bg-[#f2f3f0] hover:text-[#1f3228] transition"
+              aria-label="Close dialog"
+              className="rounded-full border border-white/25 bg-white/10 p-2 text-white/85 transition hover:bg-white/20 hover:text-white"
             >
               <X size={20} />
             </button>
-          </div>
-          {children}
+          </header>
+          <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto p-4 md:p-6">{children}</div>
+          {footer}
         </div>
       </div>
     </ModalPortal>
@@ -666,7 +666,7 @@ const ExpensesPage = () => {
         {[
           {
             title: "Available Fund",
-            value: parseFloat(fund) < 0 ? `- â‚¹${Math.abs(parseFloat(fund)).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : `â‚¹${parseFloat(fund).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+            value: parseFloat(fund) < 0 ? `- ₹${Math.abs(parseFloat(fund)).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : `₹${parseFloat(fund).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
             hint: "Current restaurant balance",
             icon: DollarSign,
             accent: parseFloat(fund) < 0 ? "#ef4444" : "#f97316",
@@ -675,7 +675,7 @@ const ExpensesPage = () => {
           },
           {
             title: "Total Spent",
-            value: `â‚¹${totalSpent.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+            value: `₹${totalSpent.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
             hint: "Total outflow recorded",
             icon: Receipt,
             accent: "#10b981",
@@ -751,7 +751,7 @@ const ExpensesPage = () => {
                       onClick={() => setShowFundForm(false)}
                       className="rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-600 transition hover:bg-slate-200"
                     >
-                      âœ•
+                      ×
                     </button>
                   </form>
                 </div>
@@ -771,8 +771,24 @@ const ExpensesPage = () => {
         })}
       </div>
 
-      <Modal open={showExpenseForm} onClose={() => setShowExpenseForm(false)} title="Record Restaurant Expense">
-        <form onSubmit={handleAddExpense} className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <Modal
+        open={showExpenseForm}
+        onClose={() => setShowExpenseForm(false)}
+        title="Record Restaurant Expense"
+        footer={
+          <footer className="flex shrink-0 justify-end gap-3 border-t border-white/10 px-4 py-4" style={{ background: "var(--admin-sidebar-bg)" }}>
+            <button type="button" onClick={() => setShowExpenseForm(false)}
+              className="rounded-xl border border-white/25 bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20">
+              Cancel
+            </button>
+            <button form="add-expense-form" type="submit"
+              className="rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-[#0C3F2E] transition hover:bg-emerald-50">
+              Submit Expense
+            </button>
+          </footer>
+        }
+      >
+        <form id="add-expense-form" onSubmit={handleAddExpense} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Restaurant Expense Category</label>
             <Select
@@ -830,10 +846,10 @@ const ExpensesPage = () => {
               value={expenseData.date_of_payment} onChange={(e) => setExpenseData({ ...expenseData, date_of_payment: e.target.value })} />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Expense Amount (â‚¹)</label>
+            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Expense Amount (₹)</label>
             <input type="number" step="0.01" required
               className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
-              placeholder="Enter amount in â‚¹"
+              placeholder="Enter amount in ₹"
               value={expenseData.amount} onChange={(e) => setExpenseData({ ...expenseData, amount: e.target.value })} />
           </div>
           <div>
@@ -877,23 +893,29 @@ const ExpensesPage = () => {
               className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2 text-sm text-[#56645b] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-orange-100 file:text-[#FF5A00] hover:file:bg-orange-200 transition cursor-pointer"
               onChange={(e) => setBillFile(e.target.files[0])} />
           </div>
-          <div className="sm:col-span-2 flex justify-end gap-3 mt-2 border-t border-[#eee9e1] pt-5">
-            <button type="button" onClick={() => setShowExpenseForm(false)}
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#f8f7f4] border border-[#e7e0d8] text-[#44534a] hover:text-[#1f3228] hover:bg-[#f2f3f0] transition">
-              Cancel
-            </button>
-            <button type="submit"
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white shadow-lg shadow-orange-900/20 hover:opacity-90 transition"
-              style={{ background: 'linear-gradient(135deg,#FF5A00,#E94B00)' }}>
-              Submit Expense
-            </button>
-          </div>
         </form>
       </Modal>
 
       {/* â”€â”€ Edit Expense Modal â”€â”€ */}
-      <Modal open={showEditModal} onClose={() => setShowEditModal(false)} title="Edit Restaurant Expense">
-        <form onSubmit={handleUpdateExpense} className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <Modal
+        open={showEditModal}
+        onClose={() => setShowEditModal(false)}
+        title="Edit Restaurant Expense"
+        footer={
+          <footer className="flex shrink-0 justify-end gap-3 border-t border-white/10 px-4 py-4" style={{ background: "var(--admin-sidebar-bg)" }}>
+            <button type="button" onClick={() => setShowEditModal(false)} disabled={savingEdit}
+              className="rounded-xl border border-white/25 bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20 disabled:opacity-60">
+              Cancel
+            </button>
+            <button form="edit-expense-form" type="submit" disabled={savingEdit}
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-[#0C3F2E] transition hover:bg-emerald-50 disabled:opacity-60">
+              {savingEdit ? <Loader2 size={15} className="animate-spin" /> : null}
+              {savingEdit ? "Updating..." : "Update Expense"}
+            </button>
+          </footer>
+        }
+      >
+        <form id="edit-expense-form" onSubmit={handleUpdateExpense} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Restaurant Expense Category</label>
             <Select
@@ -958,13 +980,13 @@ const ExpensesPage = () => {
             />
           </div>
           <div>
-            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Expense Amount (â‚¹)</label>
+            <label className="block text-[11px] text-[#748078] uppercase tracking-wider font-semibold mb-1">Expense Amount (₹)</label>
             <input
               type="number"
               step="0.01"
               required
               className="w-full bg-[#f8f7f4] border border-[#e7e0d8] rounded-xl px-4 py-2.5 text-sm text-[#1f3228] placeholder:text-[#929b94] focus:outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00] transition"
-              placeholder="Enter amount in â‚¹"
+              placeholder="Enter amount in ₹"
               value={editExpenseData.amount}
               onChange={(e) => setEditExpenseData({ ...editExpenseData, amount: e.target.value })}
             />
@@ -1034,44 +1056,22 @@ const ExpensesPage = () => {
               onChange={(e) => setEditBillFile(e.target.files[0])}
             />
           </div>
-          <div className="sm:col-span-2 flex justify-end gap-3 mt-2 border-t border-[#eee9e1] pt-5">
-            <button
-              type="button"
-              onClick={() => setShowEditModal(false)}
-              disabled={savingEdit}
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#f8f7f4] border border-[#e7e0d8] text-[#44534a] hover:text-[#1f3228] hover:bg-[#f2f3f0] transition"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={savingEdit}
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white shadow-lg shadow-orange-900/20 hover:opacity-90 transition flex items-center gap-2"
-              style={{ background: 'linear-gradient(135deg,#FF5A00,#E94B00)' }}
-            >
-              {savingEdit ? <Loader2 size={15} className="animate-spin" /> : null}
-              {savingEdit ? "Updating..." : "Update Expense"}
-            </button>
-          </div>
         </form>
       </Modal>
 
       {/* â”€â”€ Delete Confirmation Modal â”€â”€ */}
       {deleteTarget && (
-        <Modal open={Boolean(deleteTarget)} onClose={() => setDeleteTarget(null)} title="Delete Expense">
-          <div className="space-y-4">
-            <p className="text-[#44534a] text-sm">
-              Are you sure you want to delete this expense of <span className="text-rose-700 font-bold">â‚¹ {parseFloat(deleteTarget.amount || 0).toFixed(2)}</span> ({deleteTarget.expense_type})?
-            </p>
-            <p className="text-[#748078] text-xs">
-              Deleting this expense will automatically restore the spent amount back to your Available Fund.
-            </p>
-            <div className="flex justify-end gap-3 pt-4 border-t border-[#e7e0d8]">
+        <Modal
+          open={Boolean(deleteTarget)}
+          onClose={() => setDeleteTarget(null)}
+          title="Delete Expense"
+          footer={
+            <footer className="flex shrink-0 justify-end gap-3 border-t border-white/10 px-4 py-4" style={{ background: "var(--admin-sidebar-bg)" }}>
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
                 disabled={deleting}
-                className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#f8f7f4] border border-[#e7e0d8] text-[#44534a] hover:text-[#1f3228] hover:bg-[#f2f3f0] transition"
+                className="rounded-xl border border-white/25 bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20 disabled:opacity-60"
               >
                 Cancel
               </button>
@@ -1079,12 +1079,21 @@ const ExpensesPage = () => {
                 type="button"
                 onClick={handleDeleteExpense}
                 disabled={deleting}
-                className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition flex items-center gap-2"
+                className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700 disabled:opacity-60"
               >
                 {deleting ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />}
                 {deleting ? "Deleting..." : "Confirm Delete"}
               </button>
-            </div>
+            </footer>
+          }
+        >
+          <div className="space-y-4">
+            <p className="text-[#44534a] text-sm">
+              Are you sure you want to delete this expense of <span className="text-rose-700 font-bold">₹ {parseFloat(deleteTarget.amount || 0).toFixed(2)}</span> ({deleteTarget.expense_type})?
+            </p>
+            <p className="text-[#748078] text-xs">
+              Deleting this expense will automatically restore the spent amount back to your Available Fund.
+            </p>
           </div>
         </Modal>
       )}
@@ -1191,7 +1200,7 @@ const ExpensesPage = () => {
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-3">
             <Loader2 size={30} className="animate-spin text-[#1f3228]/70" />
-            <p className="text-sm text-[#748078]">Loading expensesâ€¦</p>
+            <p className="text-sm text-[#748078]">Loading expenses…</p>
           </div>
         ) : expenses.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-[#8a938c]">
@@ -1238,7 +1247,7 @@ const ExpensesPage = () => {
                       <p className="text-[#748078] text-xs mt-0.5">
                         <span className="text-[#8a938c]">Paid to:</span>{" "}
                         <span className="text-[#33443a] font-medium">
-                          {isCreditEntry(exp) ? "Restaurant Operations" : (exp.paid_to || "â€”")}
+                          {isCreditEntry(exp) ? "Restaurant Operations" : (exp.paid_to || "—")}
                         </span>
                       </p>
                       <p className="text-[#748078] text-xs mt-0.5">
@@ -1258,7 +1267,7 @@ const ExpensesPage = () => {
                     </td>
                     <td className="px-5 py-4">
                       <p className={`${isCreditEntry(exp) ? "text-emerald-700" : "text-rose-700"} font-bold text-sm`}>
-                        {isCreditEntry(exp) ? "+" : "-"} â‚¹ {parseFloat(exp.amount).toFixed(2)}
+                        {isCreditEntry(exp) ? "+" : "-"} ₹ {parseFloat(exp.amount).toFixed(2)}
                       </p>
                       <p className="text-[10px] text-[#8a938c] mt-1">{isCreditEntry(exp) ? "Added" : "Spent"}</p>
                     </td>
@@ -1296,7 +1305,7 @@ const ExpensesPage = () => {
                           </button>
                         </div>
                       ) : (
-                        <span className="text-[#a8afa9] text-xs">â€”</span>
+                        <span className="text-[#a8afa9] text-xs">—</span>
                       )}
                     </td>
                   </tr>
@@ -1410,13 +1419,13 @@ const ExpensesPage = () => {
                       </p>
                     </div>
                     <p className={`shrink-0 text-sm font-bold ${isCreditEntry(exp) ? "text-emerald-700" : "text-rose-700"}`}>
-                      {isCreditEntry(exp) ? "+" : "-"} â‚¹ {parseFloat(exp.amount || 0).toFixed(2)}
+                      {isCreditEntry(exp) ? "+" : "-"} ₹ {parseFloat(exp.amount || 0).toFixed(2)}
                     </p>
                   </div>
                   <div className="mt-4 space-y-2 border-t border-[#f0ede7] pt-3 text-xs">
                     <p className="text-[#56645b]">
                       <span className="text-[#8a938c]">Paid to: </span>
-                      {isCreditEntry(exp) ? "Restaurant Operations" : (exp.paid_to || "â€”")}
+                      {isCreditEntry(exp) ? "Restaurant Operations" : (exp.paid_to || "—")}
                     </p>
                     <p className="text-[#56645b]">
                       <span className="text-[#8a938c]">Payment: </span>{exp.payment_type}
@@ -1506,7 +1515,7 @@ const ExpensesPage = () => {
             </div>
             <div className="text-right">
               <p className="text-[10px] uppercase tracking-wider text-[#818a83]">Total</p>
-              <p className="text-xl font-bold text-rose-700">â‚¹ {totalSpent.toFixed(2)}</p>
+              <p className="text-xl font-bold text-rose-700">₹ {totalSpent.toFixed(2)}</p>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -1523,7 +1532,7 @@ const ExpensesPage = () => {
             {categoryBreakdown.slice(0, 6).map((item) => (
               <div key={item.name} className="flex items-center justify-between text-sm text-[#44534a]">
                 <span>{item.name}</span>
-                <span className="font-semibold text-[#1f3228]">â‚¹ {item.value.toFixed(2)}</span>
+                <span className="font-semibold text-[#1f3228]">₹ {item.value.toFixed(2)}</span>
               </div>
             ))}
           </div>
@@ -1579,7 +1588,7 @@ const ExpensesPage = () => {
               </div>
               <div className="text-center">
                 <p className="text-[11px] text-[#748078]">{item.monthName}</p>
-                <p className="text-sm font-semibold text-[#1f3228]">â‚¹ {item.monthValue.toFixed(0)}</p>
+                <p className="text-sm font-semibold text-[#1f3228]">₹ {item.monthValue.toFixed(0)}</p>
               </div>
             </div>
           ))}

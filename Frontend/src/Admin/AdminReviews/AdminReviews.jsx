@@ -831,33 +831,36 @@ const AdminReviews = () => {
 
         {/* ================= ADD / EDIT REVIEW MODAL ================= */}
         {isModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-[24px] border border-[#e8dfd2] bg-white p-6 shadow-2xl hide-scrollbar">
+          <div className="admin-theme fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md">
+            <section role="dialog" aria-modal="true" aria-labelledby="review-form-title" className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#e8dfd2] bg-white shadow-2xl">
+              <header className="flex shrink-0 items-center justify-between gap-4 px-5 py-4 text-white md:px-6" style={{ background: "var(--admin-sidebar-bg)" }}>
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10">
+                    <MessageSquare className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 id="review-form-title" className="text-lg font-bold text-white">
+                      {editingReview
+                        ? `Edit Review (${formReviewId})`
+                        : "Add Customer Review & Rating"}
+                    </h2>
+                    <p className="text-xs text-white/70">
+                      Review photos are stored in the dedicated 'review' uploads folder
+                    </p>
+                  </div>
+                </div>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#f4f0eb] text-[#444] hover:bg-[#e8e2d8]"
+                aria-label="Close dialog"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white/85 transition hover:bg-white/20 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
+              </header>
 
-              <div className="mb-5 flex items-center gap-3 border-b border-[#f0ebe3] pb-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#FF5A00]">
-                  <MessageSquare className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-[#202020]">
-                    {editingReview
-                      ? `Edit Review (${formReviewId})`
-                      : "Add Customer Review & Rating"}
-                  </h2>
-                  <p className="text-xs text-[#8a8a8a]">
-                    Review photos are stored in the dedicated 'review' uploads folder
-                  </p>
-                </div>
-              </div>
-
-              <form onSubmit={handleSubmitReview} className="space-y-4">
+              <div className="hide-scrollbar min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
+              <form id="review-form" onSubmit={handleSubmitReview} className="space-y-4">
                 {/* UNIQUE ID & PRODUCT SELECTOR */}
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
@@ -1068,58 +1071,61 @@ const AdminReviews = () => {
                   </div>
                 </div>
 
-                {/* MODAL FOOTER BUTTONS */}
-                <div className="flex justify-end gap-3 border-t border-[#f0ebe3] pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setIsModalOpen(false)}
-                    className="rounded-xl border border-[#ddd3c8] bg-[#faf8f5] px-5 py-2 text-xs font-semibold text-[#333] hover:bg-[#f2ece5]"
-                  >
-                    Cancel
-                  </button>
-
-                  <button
-                    type="submit"
-                    disabled={submitting || isUploadingPhoto || Boolean(formPhoto && !formPhoto.url)}
-                    className="rounded-xl bg-[#FF5A00] px-6 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#E94B00] disabled:opacity-60"
-                  >
-                    {submitting
-                      ? "Saving..."
-                      : editingReview
-                      ? "Update Review"
-                      : "Save Review"}
-                  </button>
-                </div>
               </form>
-            </div>
+              </div>
+              <footer className="flex shrink-0 justify-end gap-3 border-t border-white/10 px-4 py-4" style={{ background: "var(--admin-sidebar-bg)" }}>
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
+                >
+                  Cancel
+                </button>
+                <button
+                  form="review-form"
+                  type="submit"
+                  disabled={submitting || isUploadingPhoto || Boolean(formPhoto && !formPhoto.url)}
+                  className="rounded-xl bg-white px-6 py-2.5 text-xs font-bold text-[#0C3F2E] transition hover:bg-emerald-50 disabled:opacity-60"
+                >
+                  {submitting
+                    ? "Saving..."
+                    : editingReview
+                    ? "Update Review"
+                    : "Save Review"}
+                </button>
+              </footer>
+            </section>
           </div>
         )}
 
         {/* ================= VIEW REVIEW DETAIL MODAL ================= */}
         {viewingReview && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[24px] border border-[#e8dfd2] bg-white p-6 shadow-2xl hide-scrollbar">
-              <button
-                type="button"
-                onClick={() => setViewingReview(null)}
-                className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#f4f0eb] text-[#444] hover:bg-[#e8e2d8]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-
-              <div className="flex items-center gap-3 border-b border-[#f0ebe3] pb-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#FF5A00]">
+          <div className="admin-theme fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md">
+            <section role="dialog" aria-modal="true" aria-labelledby="review-detail-title" className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#e8dfd2] bg-white shadow-2xl">
+              <header className="flex shrink-0 items-center justify-between gap-4 px-5 py-4 text-white" style={{ background: "var(--admin-sidebar-bg)" }}>
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10">
                   <MessageSquare className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 id="review-detail-title" className="text-base font-bold text-white">
+                      Review Details: {viewingReview.review_id}
+                    </h2>
+                    <p className="truncate text-xs text-white/70">{viewingReview.product_name}</p>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="text-base font-bold text-[#202020]">
-                    Review Details: {viewingReview.review_id}
-                  </h2>
-                  <p className="text-xs text-[#888]">{viewingReview.product_name}</p>
-                </div>
-              </div>
+                <button
+                  type="button"
+                  onClick={() => setViewingReview(null)}
+                  aria-label="Close dialog"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white/85 transition hover:bg-white/20 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </header>
 
-              <div className="my-4 space-y-3 text-xs">
+              <div className="hide-scrollbar min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
+              <div className="space-y-3 text-xs">
                 <div className="flex items-center justify-between rounded-xl bg-[#faf8f5] p-3">
                   <div>
                     <p className="font-bold text-[#222]">{viewingReview.reviewer_name}</p>
@@ -1206,17 +1212,17 @@ const AdminReviews = () => {
                   </div>
                 </div>
               </div>
-
-              <div className="mt-5 flex justify-end">
+              </div>
+              <footer className="flex shrink-0 justify-end border-t border-white/10 px-4 py-4" style={{ background: "var(--admin-sidebar-bg)" }}>
                 <button
                   type="button"
                   onClick={() => setViewingReview(null)}
-                  className="rounded-xl bg-[#FF5A00] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#E94B00]"
+                  className="rounded-xl bg-white px-6 py-2.5 text-xs font-bold text-[#0C3F2E] transition hover:bg-emerald-50"
                 >
                   Close
                 </button>
-              </div>
-            </div>
+              </footer>
+            </section>
           </div>
         )}
 
