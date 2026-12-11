@@ -553,50 +553,72 @@ const AdminDashboardOverview = () => {
         ))}
       </section>
 
-      <section aria-label="Menu categories" className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-        {loading ? [0, 1, 2, 3, 4, 5].map((item) => (
-          <div key={item} className="h-36 animate-pulse rounded-2xl border border-slate-200 bg-white shadow-sm" />
-        )) : categoryTiles.length ? categoryTiles.map((category) => (
+      <section aria-label="Menu categories">
+        <div className="mb-2.5 flex items-center justify-between px-0.5">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-600" />
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600">Menu Categories</h2>
+          </div>
           <button
             type="button"
-            key={category.name}
             onClick={() => navigate('/admin/products')}
-            className="group relative flex flex-col items-center justify-between rounded-2xl border-2 border-slate-200/90 bg-white p-3.5 text-center shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-500 hover:shadow-xl"
+            className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 transition hover:text-emerald-900"
           >
-            {/* High-Contrast Category Image Frame */}
-            <div className="relative mb-2.5 h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-orange-500/20 bg-slate-100 p-0.5 shadow-md transition-all duration-300 group-hover:scale-105 group-hover:border-orange-500 group-hover:shadow-orange-500/30">
-              <UtensilsCrossed size={22} className="absolute inset-0 m-auto text-slate-300" />
-              <img
-                src={imageUrl(category.image)}
-                alt={category.name}
-                className="relative z-10 h-full w-full rounded-xl object-cover"
-                onError={(event) => { event.currentTarget.style.display = 'none'; }}
-              />
-            </div>
+            View Menu
+            <ArrowRight size={13} />
+          </button>
+        </div>
 
-            {/* High-Visibility Category Name & Bold Pill Badge */}
-            <div className="w-full min-w-0">
-              <h4 className="truncate text-xs font-black tracking-tight text-slate-900 group-hover:text-orange-600 transition-colors">
-                {category.name}
-              </h4>
-              <div className="mt-1.5 flex items-center justify-center">
-                <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-bold text-orange-600 border border-orange-200/60 shadow-xs transition-colors group-hover:bg-orange-500 group-hover:text-white group-hover:border-orange-500">
-                  <span>{category.count}</span>
-                  <span className="text-[10px] font-medium opacity-90">{category.count === 1 ? 'item' : 'items'}</span>
+        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          {loading ? [0, 1, 2, 3, 4, 5].map((item) => (
+            <div key={item} className="h-36 animate-pulse rounded-2xl border border-slate-200 bg-white shadow-sm" />
+          )) : categoryTiles.length ? categoryTiles.map((category) => (
+            <button
+              type="button"
+              key={category.name}
+              onClick={() => navigate('/admin/products')}
+              className="group relative flex h-36 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-[#0A4731] to-[#062D22] p-3.5 text-left shadow-[0_8px_22px_-8px_rgba(15,23,42,0.28)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-10px_rgba(10,71,49,0.35)]"
+            >
+              <UtensilsCrossed size={28} className="pointer-events-none absolute inset-0 m-auto text-white/20" />
+              {category.image && (
+                <img
+                  src={imageUrl(category.image)}
+                  alt={category.name}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  onError={(event) => { event.currentTarget.style.display = 'none'; }}
+                />
+              )}
+
+              {/* Dark gradient scrim for crisp readability */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-slate-950/15 transition-opacity duration-300 group-hover:from-slate-950/95" />
+
+              {/* Top-right action badge */}
+              <div className="relative z-10 flex justify-end">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/30 bg-white/20 text-white backdrop-blur-md transition-all duration-200 group-hover:bg-white group-hover:text-slate-900">
+                  <ArrowUpRight size={13} strokeWidth={2.4} />
                 </span>
               </div>
-            </div>
 
-            {/* Corner Action Arrow */}
-            <div className="absolute top-2 right-2 flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-slate-400 transition-all duration-300 group-hover:bg-orange-500 group-hover:text-white">
-              <ArrowRight size={11} className="rotate-[-45deg]" />
+              {/* Bottom title & count */}
+              <div className="relative z-10 min-w-0">
+                <h4 className="truncate text-sm font-extrabold tracking-tight text-white drop-shadow-xs">
+                  {category.name}
+                </h4>
+                <div className="mt-1.5 flex items-center">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+                    <span>{category.count}</span>
+                    <span className="font-medium text-white/85">{category.count === 1 ? 'item' : 'items'}</span>
+                  </span>
+                </div>
+              </div>
+            </button>
+          )) : (
+            <div className="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-8 text-center text-xs font-medium text-slate-500">
+              No visible food categories found.
             </div>
-          </button>
-        )) : (
-          <div className="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-8 text-center text-xs font-medium text-slate-500">
-            No visible food categories found.
-          </div>
-        )}
+          )}
+        </div>
       </section>
 
       <section className="grid gap-4 xl:grid-cols-2">
