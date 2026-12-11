@@ -21,7 +21,7 @@ import {
   RefreshCw,
   Loader2
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 import api, { API_URL } from "../../api";
 import toast from "react-hot-toast";
 
@@ -141,7 +141,7 @@ const GalleryManagement = () => {
   const handleView = (albumId) => navigate(`/admin/gallery/${albumId}`);
 
   return (
-    <div className="min-h-screen bg-[#f2f3f0] p-4 md:p-6">
+    <div className="min-h-screen  p-2 md:p-2">
       <div className="mx-auto max-w-[1500px]">
         
         {/* ── HEADER ── */}
@@ -467,6 +467,7 @@ const GalleryManagement = () => {
 
         </div>
       </div>
+      <Outlet />
     </div>
   );
 };

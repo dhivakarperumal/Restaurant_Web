@@ -302,7 +302,7 @@ const Field = ({
 const Section = ({ id, icon: Icon, title, description, badge, children }) => (
   <section
     id={id}
-    className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition hover:shadow-md duration-200"
+    className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition duration-200"
   >
     <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/60 px-5 py-4 sm:px-6">
       <div className="flex items-center gap-3">
@@ -1271,63 +1271,63 @@ const AddEmployee = () => {
   };
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="min-h-screen bg-slate-50/50 pb-20">
-      <main className="mx-auto w-full max-w-6xl px-3 pt-4 sm:px-6 sm:pt-6">
+    <form ref={formRef} onSubmit={handleSubmit} className="min-h-screen  pb-20">
+      <main className="mx-auto w-full max-w-6xl px-3 pt-4 sm:px-2 sm:pt-2">
         <input type="hidden" name="employee_type" value={employeeType} />
 
         {/* Top Header & Breadcrumbs */}
         <div className="mb-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Link
-              to="/admin/employees"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600 shadow-2xs transition hover:border-slate-300 hover:text-[#1a3c36]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to Employees</span>
-            </Link>
+          <div className="rounded-2xl border border-white/10 bg-[image:var(--admin-sidebar-bg)] px-4 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Link
+                to="/admin/employees"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600 shadow-2xs transition hover:border-slate-300 hover:text-[#1a3c36]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Back to Employees</span>
+              </Link>
 
-            {isEditing && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800 border border-emerald-200">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                Editing Mode
-              </span>
-            )}
-          </div>
+              {isEditing && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  Editing Mode
+                </span>
+              )}
+            </div>
 
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 pb-5">
-            <div>
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1a3c36] to-[#25524a] text-white shadow-md">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-white shadow-md">
                   <RoleIcon className="h-5 w-5" />
                 </div>
                 <div>
-                  <h1 className="font-serif text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                  <h1 className="font-serif text-2xl font-bold tracking-tight text-white sm:text-3xl">
                     {isEditing ? `Edit ${employeeData?.full_name || "Employee"}` : "Add New Employee"}
                   </h1>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="mt-0.5 text-xs text-white/75">
                     {isEditing
                       ? "Update employee identity, contact, salary, role details and documents."
                       : "Create a staff record with profile details, access credentials, and payroll."}
                   </p>
                 </div>
               </div>
-            </div>
 
-            {/* Role indicator in Edit mode */}
-            {isEditing && (
-              <div className="flex items-center gap-3 rounded-2xl border border-emerald-200/80 bg-emerald-50/60 p-3 sm:px-4">
-                <RoleIcon className="h-5 w-5 text-emerald-800" />
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-900/60">Current Role</p>
-                  <p className="text-xs font-bold text-slate-800">{employeeType}</p>
+              {/* Role indicator in Edit mode */}
+              {isEditing && (
+                <div className="flex items-center gap-3 rounded-2xl border border-emerald-200/80 bg-emerald-50/60 p-3 sm:px-4">
+                  <RoleIcon className="h-5 w-5 text-emerald-800" />
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-900/60">Current Role</p>
+                    <p className="text-xs font-bold text-slate-800">{employeeType}</p>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           {/* Interactive Role Switcher in ADD mode */}
           {!isEditing && (
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-4">
               <label className="mb-2.5 block text-xs font-bold uppercase tracking-wider text-slate-500">
                 Select Employee Role <span className="text-rose-500">*</span>
               </label>
@@ -1367,7 +1367,7 @@ const AddEmployee = () => {
           )}
 
           {/* Quick Jump In-Page Nav */}
-          <nav className="flex items-center gap-2 overflow-x-auto rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-2xs scrollbar-none">
+          <nav className="flex items-center gap-2 overflow-x-auto rounded-xl border border-slate-200/80 bg-white p-1.5 scrollbar-none">
             <a
               href="#personal-section"
               className="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-900 transition whitespace-nowrap"
@@ -1429,7 +1429,7 @@ const AddEmployee = () => {
         {(loadError || submitError) && (
           <div
             role="alert"
-            className="mb-5 flex items-center gap-3 rounded-2xl border border-rose-200 bg-rose-50/80 p-4 text-xs font-semibold text-rose-700 shadow-2xs animate-fadeIn"
+            className="mb-5 flex items-center gap-3 rounded-2xl border border-rose-200 bg-rose-50/80 p-4 text-xs font-semibold text-rose-700 animate-fadeIn"
           >
             <AlertCircle className="h-5 w-5 shrink-0 text-rose-600" />
             <span>{loadError || submitError}</span>
@@ -1439,7 +1439,7 @@ const AddEmployee = () => {
         {createdEmployeeId && (
           <div
             role="status"
-            className="mb-5 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 text-xs font-semibold text-emerald-800 shadow-2xs animate-fadeIn"
+            className="mb-5 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 text-xs font-semibold text-emerald-800 animate-fadeIn"
           >
             <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
             <span>
@@ -1449,7 +1449,7 @@ const AddEmployee = () => {
         )}
 
         {isLoadingEmployee ? (
-          <div className="rounded-3xl border border-slate-200 bg-white py-20 text-center shadow-xs">
+          <div className="rounded-3xl border border-slate-200 bg-white py-20 text-center">
             <LoaderCircle className="mx-auto h-8 w-8 animate-spin text-[#1a3c36]" />
             <p className="mt-3 text-sm font-semibold text-slate-700">Loading employee details...</p>
           </div>
@@ -1470,7 +1470,7 @@ const AddEmployee = () => {
         ) : null}
 
         {/* Bottom Floating Action Bar */}
-        <div className="sticky bottom-4 z-30 mt-8 flex flex-col-reverse items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white/95 p-4 shadow-xl backdrop-blur-md sm:flex-row">
+        <div className="sticky bottom-4 z-30 mt-8 flex flex-col-reverse items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white/95 p-4 backdrop-blur-md sm:flex-row">
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
             <span>
@@ -1512,7 +1512,7 @@ const AddEmployee = () => {
         {/* Server Dining Table Assignment Modal */}
         {newlyCreatedServer && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs animate-fadeIn">
-            <div className="w-full max-w-md rounded-3xl bg-white p-7 text-center shadow-2xl border border-slate-100 animate-scaleUp">
+            <div className="w-full max-w-md rounded-3xl border border-slate-100 bg-white p-7 text-center animate-scaleUp">
               <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1a3c36] to-[#25524a] text-amber-300 shadow-lg">
                 <UtensilsCrossed className="h-8 w-8" />
               </div>

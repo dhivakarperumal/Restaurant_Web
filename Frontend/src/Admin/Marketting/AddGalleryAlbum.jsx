@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from "react";
-import { ChevronLeft, CloudUpload, X, Image as ImageIcon, Loader2 } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { CloudUpload, X, Image as ImageIcon, Loader2 } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import api, { API_URL } from "../../api";
+import ModalPortal from "../../CommonComponents/ModalPortal";
 
 const GALLERY_CATEGORIES = [
   "Hotel Images",
@@ -179,33 +180,42 @@ const AddGalleryAlbum = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f9fafb] flex flex-col">
-      <div className="flex-1 p-4 md:p-6 mx-auto w-full max-w-[900px]">
-
-        {/* ── HEADER ── */}
-        <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h1 className="text-[2rem] font-bold tracking-tight text-[#1f1d1b]">
-              {isEditing ? "Edit Gallery Album" : "Add New Gallery Album"}
-            </h1>
-            <p className="mt-1 text-[13px] text-[#646464]">
-              Dashboard <span className="mx-2 text-[#9a9a9a]">&gt;</span>
-              Gallery Management <span className="mx-2 text-[#9a9a9a]">&gt;</span>
-              <span className="font-medium text-[#2a2a2a]">
+    <ModalPortal>
+      <div
+        className="admin-theme fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
+        onClick={(event) => event.target === event.currentTarget && navigate("/admin/gallery")}
+      >
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="gallery-album-dialog-title"
+          className="flex max-h-[90vh] w-full max-w-[900px] flex-col overflow-hidden rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] shadow-2xl"
+        >
+          <header className="flex shrink-0 items-start justify-between gap-4 px-6 py-4 text-white" style={{ background: "var(--admin-sidebar-bg)" }}>
+            <div>
+              <h1 id="gallery-album-dialog-title" className="text-xl font-bold tracking-tight text-white">
                 {isEditing ? "Edit Gallery Album" : "Add New Gallery Album"}
-              </span>
-            </p>
-          </div>
-          <Link
-            to="/admin/gallery"
-            className="inline-flex h-[42px] items-center gap-2 rounded-xl border border-[#d9d6d2] bg-white px-4 text-[14px] font-medium text-[#2d2d2d] shadow-sm transition hover:bg-[#faf7f3]"
-          >
-            <ChevronLeft className="h-4 w-4" />
-            Back to Gallery
-          </Link>
-        </div>
+              </h1>
+              <p className="mt-1 text-[13px] text-white/70">
+                Dashboard <span className="mx-2 text-white/40">&gt;</span>
+                Gallery Management <span className="mx-2 text-white/40">&gt;</span>
+                <span className="font-medium text-white/90">
+                  {isEditing ? "Edit Gallery Album" : "Add New Gallery Album"}
+                </span>
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate("/admin/gallery")}
+              aria-label="Close gallery album dialog"
+              className="rounded-full border border-white/25 bg-white/10 p-2 text-white/85 transition hover:bg-white/20 hover:text-white"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </header>
 
-        <div className="space-y-5 pb-24">
+          <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
+            <div className="space-y-5">
 
           {/* ── BASIC INFO CARD ── */}
           <div className="rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-sm">
@@ -376,33 +386,34 @@ const AddGalleryAlbum = () => {
             )}
           </div>
 
+            </div>
+          </div>
+
+          <footer className="flex shrink-0 items-center justify-between border-t border-white/10 px-4 py-4 text-white" style={{ background: "var(--admin-sidebar-bg)" }}>
+            <button
+              type="button"
+              onClick={() => navigate("/admin/gallery")}
+              className="inline-flex h-[42px] items-center justify-center rounded-xl border border-white/25 bg-white/10 px-6 text-[14px] font-semibold text-white transition hover:bg-white/20"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleSave}
+              disabled={loading}
+              className="inline-flex h-[42px] items-center justify-center gap-2 rounded-xl bg-white px-6 text-[14px] font-semibold text-[#0C3F2E] transition hover:bg-emerald-50 disabled:opacity-70"
+            >
+              {loading ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <CloudUpload className="h-4 w-4" />
+              )}
+              {isEditing ? "Update Album" : "Save Album"}
+            </button>
+          </footer>
         </div>
       </div>
-
-      {/* ── BOTTOM ACTION BAR ── */}
-      <div className="fixed bottom-0 left-0 right-0 lg:left-[280px] bg-white border-t border-[#e5e7eb] p-4 flex items-center justify-between z-40 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
-        <button
-          type="button"
-          onClick={() => navigate("/admin/gallery")}
-          className="inline-flex h-[42px] items-center justify-center rounded-xl border border-[#d1d5db] bg-white px-6 text-[14px] font-semibold text-[#374151] hover:bg-[#f9fafb]"
-        >
-          Cancel
-        </button>
-        <button
-          type="button"
-          onClick={handleSave}
-          disabled={loading}
-          className="inline-flex h-[42px] items-center justify-center gap-2 rounded-xl bg-[#162420] px-6 text-[14px] font-semibold text-white hover:bg-[#1a3c36] disabled:opacity-70"
-        >
-          {loading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <CloudUpload className="h-4 w-4" />
-          )}
-          {isEditing ? "Update Album" : "Save Album"}
-        </button>
-      </div>
-    </div>
+    </ModalPortal>
   );
 };
 

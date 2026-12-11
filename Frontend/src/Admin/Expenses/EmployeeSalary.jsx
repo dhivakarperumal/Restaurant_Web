@@ -12,9 +12,9 @@ import { useAuth } from '../../PrivateRouter/AuthContext';
 import { useReactToPrint } from "react-to-print";
 import ModalPortal from '../../CommonComponents/ModalPortal';
 
-const fieldClass = 'w-full rounded-xl border border-[#e7e0d8] bg-[#f8f7f4] px-3 py-2.5 text-sm text-[#1f3228] outline-none focus:border-[#d4a843] transition placeholder:text-[#929b94]';
-const sectionClass = 'rounded-2xl border border-[#e7e0d8] bg-white p-5';
-const readOnlyFieldClass = 'w-full rounded-xl border border-[#e7e0d8] bg-[#f2f3f0] px-3 py-2.5 text-sm text-[#56645b] outline-none cursor-not-allowed';
+const fieldClass = 'w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#0A4731] focus:bg-white transition placeholder:text-slate-400';
+const sectionClass = 'rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]';
+const readOnlyFieldClass = 'w-full rounded-xl border border-slate-200 bg-slate-100/80 px-3 py-2.5 text-sm text-slate-600 outline-none cursor-not-allowed';
 const getEmployeeName = (employee) =>
   String(employee?.full_name || `${employee?.first_name || ''} ${employee?.last_name || ''}`.trim() || employee?.employee_id || 'Unnamed Employee').trim();
 const getEmployeeCode = (employee) => employee?.employee_code || employee?.employee_id || 'No code';
@@ -22,19 +22,19 @@ const getEmployeeCode = (employee) => employee?.employee_code || employee?.emplo
 const customSelectStyles = {
   control: (provided, state) => ({
     ...provided,
-    backgroundColor: '#f8f7f4',
+    backgroundColor: state.isFocused ? '#ffffff' : '#f8fafc',
     border: `1px solid ${state.isFocused
-      ? '#d4a843'
-      : '#e7e0d8'
+      ? '#0A4731'
+      : '#e2e8f0'
       }`,
     boxShadow: 'none',
     outline: 'none',
-    minHeight: '42px',
-    height: '42px',
+    minHeight: '44px',
+    height: '44px',
     borderRadius: '12px',
 
     '&:hover': {
-      border: '1px solid #d4a843',
+      border: '1px solid #0A4731',
     },
   }),
 
@@ -46,19 +46,20 @@ const customSelectStyles = {
 
   singleValue: (provided) => ({
     ...provided,
-    color: '#1f3228',
+    color: '#0f172a',
     fontSize: '13px',
+    fontWeight: 500,
   }),
 
   placeholder: (provided) => ({
     ...provided,
-    color: '#748078',
+    color: '#64748b',
     fontSize: '13px',
   }),
 
   input: (provided) => ({
     ...provided,
-    color: '#1f3228',
+    color: '#0f172a',
     fontSize: '13px',
     margin: 0,
     padding: 0,
@@ -67,9 +68,10 @@ const customSelectStyles = {
   menu: (provided) => ({
     ...provided,
     background: '#ffffff',
-    border: '1px solid #e7e0d8',
+    border: '1px solid #e2e8f0',
     borderRadius: '12px',
     overflow: 'hidden',
+    zIndex: 30,
   }),
 
   menuList: (provided) => ({
@@ -80,17 +82,18 @@ const customSelectStyles = {
 
   option: (provided, state) => ({
     ...provided,
-    fontSize: '13px',      // dropdown font size
-    padding: '8px 14px',   // reduce option height
+    fontSize: '13px',
+    padding: '9px 14px',
     backgroundColor: state.isSelected
-      ? '#d4a843'
+      ? '#0A4731'
       : state.isFocused
-        ? 'rgba(212,168,67,.16)'
+        ? 'rgba(10, 71, 49, 0.08)'
         : '#ffffff',
-    color: '#1f3228',
+    color: state.isSelected ? '#ffffff' : '#0f172a',
     cursor: 'pointer',
     ':active': {
-      backgroundColor: '#f2f3f0',
+      backgroundColor: '#0A4731',
+      color: '#ffffff',
     },
   }),
 
@@ -100,7 +103,7 @@ const customSelectStyles = {
 
   dropdownIndicator: (provided) => ({
     ...provided,
-    color: '#748078',
+    color: '#64748b',
     padding: '6px',
   }),
 };
@@ -156,16 +159,16 @@ function PayslipTemplate({ payslip }) {
   );
 }
 
-function Modal({ open, onClose, title, subtitle, children }) {
+function Modal({ open, onClose, title, subtitle, children, footer }) {
   if (!open) return null;
   return (
     <ModalPortal>
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4"
+        className="admin-theme fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4"
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
-        <div className="scrollbar-hide w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#e7e0d8] bg-white shadow-2xl">
-          <header className="flex items-start justify-between gap-4 px-6 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
+        <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#e7e0d8] bg-white shadow-2xl">
+          <header className="flex shrink-0 items-start justify-between gap-4 px-6 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
             <div>
               <h2 className="text-xl font-semibold text-white">{title}</h2>
               {subtitle && <p className="mt-1 text-sm text-white/75">{subtitle}</p>}
@@ -178,7 +181,8 @@ function Modal({ open, onClose, title, subtitle, children }) {
               <X size={20} />
             </button>
           </header>
-          <div className="p-6">{children}</div>
+          <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto p-6">{children}</div>
+          {footer}
         </div>
       </div>
     </ModalPortal>
@@ -444,28 +448,29 @@ export default function EmployeeSalary() {
   const selectedFormEmployee = employees.find((employee) => employee.employee_id === formData.employee_id);
 
   return (
-    <div className="space-y-6 text-[#1f3228] pb-10">
-      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+    <div className="mx-auto max-w-[1500px] space-y-6 pb-10 text-slate-800">
+      <header className="flex flex-col gap-4 rounded-2xl border border-slate-200/90 bg-white px-5 py-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] lg:flex-row lg:items-center lg:justify-between">
         {/* Left Side */}
         <div className="flex items-start gap-4">
           <button
             onClick={() => navigate("/admin/expenses")}
-            className="w-9 h-9 rounded-xl bg-[#f8f7f4] border border-[#e7e0d8] flex items-center justify-center text-[#748078] hover:text-[#1f3228] hover:bg-[#f2f3f0] transition shrink-0 mt-1"
+            aria-label="Back to expenses"
+            className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:border-slate-300 hover:bg-white hover:text-slate-900"
           >
             <ArrowLeft size={16} />
           </button>
 
           <div>
-            <div className="mb-1 inline-flex items-center gap-2 rounded-full border border-[#1f3228]/20 bg-[#1f3228]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#1f3228]">
+            <div className="mb-1.5 inline-flex items-center gap-2 rounded-full bg-[#0A4731]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#0A4731]">
               <DollarSign size={11} />
               Salary Management
             </div>
 
-            <h1 className="text-2xl font-bold text-[#1f3228] tracking-tight">
+            <h1 className="text-2xl font-black tracking-tight text-slate-900">
               Employee Salary
             </h1>
 
-            <p className="text-sm text-[#748078] mt-0.5">
+            <p className="mt-0.5 text-sm text-slate-500">
               Calculate, process monthly salaries, and print payslips.
             </p>
           </div>
@@ -483,13 +488,12 @@ export default function EmployeeSalary() {
               setSuccess("");
             }
           }}
-          className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 self-start"
-          style={{ background: "linear-gradient(135deg,#1f3228,#28523c)" }}
+          className="admin-primary-button inline-flex h-11 items-center gap-2 self-start rounded-xl px-4 text-sm font-semibold text-white shadow-sm transition lg:self-auto"
         >
-          <Plus size={15} />
+          <Plus size={16} />
           {showForm ? "Close Form" : "Record Payment"}
         </button>
-      </div>
+      </header>
 
       {/* ── Top Level Stats Overview ── */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -498,59 +502,72 @@ export default function EmployeeSalary() {
             title: "Total Payroll Paid",
             value: `₹${history.reduce((sum, r) => sum + parseFloat(r.total_salary || 0), 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
             hint: "Cumulative salary disbursed",
+            badge: "Total",
             icon: DollarSign,
-            accent: "#f97316",
-            iconBg: "bg-orange-500",
+            cardBg: "linear-gradient(135deg, #047857 0%, #065F46 52%, #064E3B 100%)",
+            glowColor: "rgba(110, 231, 183, 0.28)",
+            shadowColor: "rgba(6, 78, 59, 0.36)",
           },
           {
             title: "Active Staff",
             value: employees.filter(e => (e.status || e.employment_status) === 'Active').length,
             hint: "On restaurant payroll",
+            badge: "Active",
             icon: Users,
-            accent: "#10b981",
-            iconBg: "bg-emerald-500",
+            cardBg: "linear-gradient(135deg, #1D4ED8 0%, #1E40AF 52%, #1E3A8A 100%)",
+            glowColor: "rgba(147, 197, 253, 0.28)",
+            shadowColor: "rgba(30, 58, 138, 0.36)",
           },
           {
             title: "Processed Slips",
             value: history.length,
             hint: "Total salary records",
+            badge: "Slips",
             icon: FileText,
-            accent: "#3b82f6",
-            iconBg: "bg-blue-500",
+            cardBg: "linear-gradient(135deg, #B45309 0%, #92400E 52%, #78350F 100%)",
+            glowColor: "rgba(252, 211, 77, 0.28)",
+            shadowColor: "rgba(146, 64, 14, 0.34)",
           },
           {
             title: "Average Salary",
             value: history.length > 0 ? `₹${(history.reduce((sum, r) => sum + parseFloat(r.total_salary || 0), 0) / history.length).toLocaleString('en-IN', { maximumFractionDigits: 0 })}` : "₹0",
             hint: "Per processed payout",
+            badge: "Average",
             icon: Briefcase,
-            accent: "#ec4899",
-            iconBg: "bg-pink-500",
+            cardBg: "linear-gradient(135deg, #6D28D9 0%, #5B21B6 52%, #4C1D95 100%)",
+            glowColor: "rgba(196, 181, 253, 0.28)",
+            shadowColor: "rgba(91, 33, 182, 0.34)",
           },
         ].map((stat) => {
           const Icon = stat.icon;
           return (
             <article
               key={stat.title}
-              className="relative flex min-h-[194px] min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-5 shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)] sm:p-6"
-              style={{ background: `linear-gradient(135deg, #ffffff 48%, ${stat.accent}12 100%)` }}
+              className="group relative flex min-h-[144px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-4 text-white transition-all duration-300 hover:-translate-y-1 sm:p-5"
+              style={{ background: stat.cardBg, boxShadow: `0 12px 26px -10px ${stat.shadowColor}` }}
             >
+              <div className="pointer-events-none absolute -right-7 -top-7 h-32 w-32 rounded-full blur-2xl transition-all duration-500 group-hover:scale-125" style={{ backgroundColor: stat.glowColor }} />
+              <div className="pointer-events-none absolute -bottom-8 -left-8 h-24 w-24 rounded-full bg-white/10 blur-2xl" />
               <div className="relative z-10 flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1 pt-1">
-                  <h3 className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{stat.title}</h3>
-                  <div className="mt-4 truncate text-[26px] font-black leading-tight tracking-tight text-slate-900 sm:text-[30px]">
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-[11px] font-bold uppercase tracking-wider text-white/80">{stat.title}</h3>
+                  <div className="mt-2.5 truncate text-[24px] font-black leading-tight tracking-tight text-white drop-shadow-sm sm:text-[28px]">
                     {stat.value}
                   </div>
                 </div>
-                <span className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[18px] text-white shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)] ${stat.iconBg}`}>
-                  <Icon size={27} strokeWidth={2.3} />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                  <Icon size={23} strokeWidth={2.2} />
                 </span>
               </div>
-              <div className="relative z-10 mt-5 flex items-center gap-2 border-t border-slate-100/90 pt-3.5 text-xs">
-                <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 text-[11px] font-bold text-emerald-600">Live</span>
-                <span className="truncate font-medium text-slate-500">{stat.hint}</span>
-                <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: stat.accent }} />
+              <div className="relative z-10 mt-4 flex items-center justify-between border-t border-white/15 pt-3 text-xs">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="inline-flex shrink-0 items-center rounded-full border border-white/20 bg-black/20 px-2.5 py-0.5 text-[11px] font-bold text-white/95 backdrop-blur-sm">
+                    {stat.badge}
+                  </span>
+                  <span className="truncate font-medium text-white/85">{stat.hint}</span>
+                </div>
+                <span className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
               </div>
-              <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: stat.accent }} />
             </article>
           );
         })}
@@ -561,8 +578,22 @@ export default function EmployeeSalary() {
         onClose={resetForm}
         title={editId ? 'Edit Salary Payment' : 'Record Salary Payment'}
         subtitle="Review attendance and salary details before confirming payment."
+        footer={
+          <footer className="flex shrink-0 flex-wrap justify-end gap-3 border-t border-white/10 px-6 py-4" style={{ background: 'var(--admin-sidebar-bg)' }}>
+            <button type="button" onClick={resetForm} disabled={loading}
+              className="rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/20">
+              {editId ? 'Cancel' : 'Reset'}
+            </button>
+
+            <button type="submit" form="salary-payment-form" disabled={loading || !formData.employee_id || formData.total_salary <= 0 || (formData.alreadyPaid && !editId)}
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-3 text-sm font-bold text-[#0C3F2E] transition hover:bg-emerald-50 disabled:opacity-60">
+              {loading ? <Loader2 size={15} className="animate-spin" /> : <DollarSign size={15} />}
+              {loading ? 'Processing...' : (editId ? 'Update Salary' : 'Pay Salary')}
+            </button>
+          </footer>
+        }
       >
-        <form onSubmit={handleSave} className="space-y-6">
+        <form id="salary-payment-form" onSubmit={handleSave} className="space-y-6">
           <section className={sectionClass}>
             <div className="mb-5 flex items-center gap-2">
               <div className="w-8 h-8 rounded-xl bg-[#1f3228]/10 flex items-center justify-center"><Users size={15} className="text-[#28523c]" /></div>
@@ -715,203 +746,231 @@ export default function EmployeeSalary() {
             </section>
           )}
 
-          <footer className="-mx-6 -mb-6 mt-6 flex flex-wrap justify-end gap-3 border-t border-white/10 px-6 py-4" style={{ background: 'var(--admin-sidebar-bg)' }}>
-            <button type="button" onClick={resetForm} disabled={loading}
-              className="rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/20">
-              {editId ? 'Cancel' : 'Reset'}
-            </button>
-
-            <button type="submit" disabled={loading || !formData.employee_id || formData.total_salary <= 0 || (formData.alreadyPaid && !editId)}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-3 text-sm font-bold text-[#0C3F2E] transition hover:bg-emerald-50 disabled:opacity-60">
-              {loading ? <Loader2 size={15} className="animate-spin" /> : <DollarSign size={15} />}
-              {loading ? 'Processing...' : (editId ? 'Update Salary' : 'Pay Salary')}
-            </button>
-          </footer>
         </form>
       </Modal>
 
 
 
       {success && (
-        <div className="flex items-center gap-3 bg-[#1f3228]/10 border border-[#1f3228]/20 text-[#1f3228] text-sm px-5 py-3.5 rounded-2xl">
+        <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm font-medium text-emerald-800">
           <CheckCircle size={16} /> {success}
         </div>
       )}
       {error && (
-        <div className="flex items-center gap-3 bg-rose-50 border border-rose-200 text-rose-700 text-sm px-5 py-3.5 rounded-2xl">
+        <div className="flex items-center gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-3.5 text-sm font-medium text-rose-700">
           <AlertCircle size={16} /> {error}
         </div>
       )}
 
-      {/* Salary History Table */}
-      <section className={`${sectionClass} mt-10`}>
-        <div className="mb-5 space-y-4">
+      {/* Salary History Filter Toolbar */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] sm:flex-row sm:items-center sm:justify-between">
+        {/* Employee Search */}
+        <div className="relative w-full sm:max-w-xs">
+          <Search
+            size={15}
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+          />
 
-        
+          <input
+            type="text"
+            value={employeeSearch}
+            onChange={(e) => setEmployeeSearch(e.target.value)}
+            placeholder="Search employee..."
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#0A4731] focus:bg-white"
+          />
+        </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            {/* Employee Search */}
-            <div className="relative w-full sm:max-w-xs">
-              <Search
-                size={14}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#818a83]"
-              />
+        {/* Filters + View */}
+        <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+            {filteredHistory.length} of {history.length}
+          </span>
+          {/* Month Filter */}
+          <Select
+            options={[
+              { value: 'all', label: 'All Months' },
 
-              <input
-                type="text"
-                value={employeeSearch}
-                onChange={(e) => setEmployeeSearch(e.target.value)}
-                placeholder="Search employee..."
-                className="w-full rounded-xl border border-[#e7e0d8] bg-[#f8f7f4] py-2.5 pl-9 pr-3 text-sm text-[#1f3228] outline-none focus:border-[#d4a843] transition placeholder:text-[#929b94]"
-              />
-            </div>
-
-            {/* Filters + View */}
-            <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-            {/* Month Filter */}
-            <Select
-              options={[
-                { value: 'all', label: 'All Months' },
-
-                ...Array.from({ length: 12 }, (_, i) => ({
-                  value: i + 1,
-                  label: new Date(
+              ...Array.from({ length: 12 }, (_, i) => ({
+                value: i + 1,
+                label: new Date(
+                  0,
+                  i
+                ).toLocaleString('default', {
+                  month: 'long'
+                })
+              }))
+            ]}
+            value={{
+              value: historyMonthFilter,
+              label:
+                historyMonthFilter === 'all'
+                  ? 'All Months'
+                  : new Date(
                     0,
-                    i
+                    Number(historyMonthFilter) - 1
                   ).toLocaleString('default', {
                     month: 'long'
                   })
-                }))
-              ]}
-              value={{
-                value: historyMonthFilter,
-                label:
-                  historyMonthFilter === 'all'
-                    ? 'All Months'
-                    : new Date(
-                      0,
-                      Number(historyMonthFilter) - 1
-                    ).toLocaleString('default', {
-                      month: 'long'
-                    })
-              }}
-              onChange={(option) =>
-                setHistoryMonthFilter(
-                  option ? option.value : 'all'
-                )
-              }
-              styles={customSelectStyles}
-              className="w-40"
-              isSearchable={false}
-            />
+            }}
+            onChange={(option) =>
+              setHistoryMonthFilter(
+                option ? option.value : 'all'
+              )
+            }
+            styles={customSelectStyles}
+            className="w-40"
+            isSearchable={false}
+          />
 
-            {/* View Toggle */}
-            <div className="flex items-center rounded-xl border border-[#e7e0d8] bg-[#f8f7f4] p-1">
+          {/* View Toggle */}
+          <div className="flex h-11 items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5">
+            <button
+              type="button"
+              onClick={() => setHistoryViewMode("table")}
+              aria-pressed={historyViewMode === "table"}
+              className={`grid h-10 w-10 place-items-center rounded-[10px] transition ${historyViewMode === "table"
+                ? "bg-[#0A4731] text-white shadow-sm"
+                : "text-slate-600 hover:text-slate-900"
+                }`}
+              title="Table view"
+            >
+              <List size={16} />
+            </button>
 
-              <button
-                type="button"
-                onClick={() => setHistoryViewMode("table")}
-                className={`rounded-lg p-2 transition ${historyViewMode === "table"
-                  ? "bg-[#d4a843] text-[#1f3228]"
-                  : "text-[#56645b] hover:text-[#1f3228]"
-                  }`}
-                title="Table view"
-              >
-                <List size={15} />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setHistoryViewMode("card")}
-                className={`rounded-lg p-2 transition ${historyViewMode === "card"
-                  ? "bg-[#d4a843] text-[#1f3228]"
-                  : "text-[#56645b] hover:text-[#1f3228]"
-                  }`}
-                title="Card view"
-              >
-                <LayoutGrid size={15} />
-              </button>
-
-            </div>
-
-          </div>
+            <button
+              type="button"
+              onClick={() => setHistoryViewMode("card")}
+              aria-pressed={historyViewMode === "card"}
+              className={`grid h-10 w-10 place-items-center rounded-[10px] transition ${historyViewMode === "card"
+                ? "bg-[#0A4731] text-white shadow-sm"
+                : "text-slate-600 hover:text-slate-900"
+                }`}
+              title="Card view"
+            >
+              <LayoutGrid size={16} />
+            </button>
           </div>
         </div>
+      </div>
 
-        {historyViewMode === "card" ? (
-          <div className="grid gap-3 md:grid-cols-2">
-            {historyLoading ? (
-              <div className="md:col-span-2 rounded-2xl border border-[#e7e0d8] bg-[#f8f7f4] p-6 text-center text-[#748078]">Loading history...</div>
-            ) : filteredHistory.length === 0 ? (
-              <div className="md:col-span-2 rounded-2xl border border-[#e7e0d8] bg-[#f8f7f4] p-6 text-center text-[#748078]">No salary records found.</div>
-            ) : filteredHistory.map((record) => (
-              <div key={record.id} className="rounded-2xl border border-[#e7e0d8] bg-[#f8f7f4] p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-semibold text-[#1f3228]">{record.first_name} {record.last_name}</p>
-                    <p className="text-xs text-[#748078]">{record.employee_code}</p>
-                  </div>
-                  <span className="rounded-full bg-[#1f3228]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#1f3228]">{new Date(0, record.salary_month - 1).toLocaleString('default', { month: 'short' })} {record.salary_year}</span>
-                </div>
-                <div className="mt-3 flex items-center justify-between text-sm">
-                  <span className="text-[#56645b]">Net Salary</span>
-                  <span className="font-semibold text-[#1f3228]">Γé╣{parseFloat(record.total_salary).toLocaleString('en-IN')}</span>
-                </div>
-                <div className="mt-2 flex items-center justify-between text-sm">
-                  <span className="text-[#56645b]">Paid On</span>
-                  <span className="text-[#44534a]">{new Date(record.created_at).toLocaleDateString()}</span>
-                </div>
-                <div className="mt-4 flex items-center justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSalaryEmployee(record)}
-                    className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1f3228]/10 text-[#1f3228] hover:bg-[#1f3228]/15 transition"
-                    title="View Employee Salary History"
-                  >
-                    <Eye size={14} />
-                  </button>
-                  <button onClick={() => handleEdit(record)} className="rounded-lg bg-[#1f3228]/10 p-2 text-[#28523c]"> <Edit size={14} /> </button>
-                  <button onClick={() => handleDelete(record)} className="rounded-lg bg-rose-50 p-2 text-rose-700"> <Trash2 size={14} /> </button>
-                  <button onClick={() => setSelectedPayslip(record)} className="rounded-lg bg-[#d4a843]/15 px-3 py-2 text-xs font-medium text-[#a98026]"> <Printer size={13} /> </button>
-                </div>
-              </div>
-            ))}
-          </div>
+      {/* Salary History Content */}
+      {historyViewMode === "card" ? (
+        historyLoading ? (
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-12 text-center text-sm text-slate-500 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">Loading history...</div>
+        ) : filteredHistory.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-12 text-center text-sm text-slate-500 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">No salary records found.</div>
         ) : (
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {filteredHistory.map((record) => {
+              const fullName = `${record.first_name || ''} ${record.last_name || ''}`.trim() || 'Employee';
+              return (
+                <article key={record.id} className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_20px_-8px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_18px_36px_-12px_rgba(15,23,42,0.14)]">
+                  <div className="h-1.5 w-full bg-gradient-to-r from-[#0A4731] to-emerald-500" />
+                  <div className="p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#0A4731]/10 text-sm font-black text-[#0A4731]">
+                          {fullName.charAt(0).toUpperCase()}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-base font-bold text-slate-900">{fullName}</p>
+                          <p className="font-mono text-xs text-slate-500">{record.employee_code}</p>
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-[#0A4731]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0A4731]">
+                        {new Date(0, record.salary_month - 1).toLocaleString('default', { month: 'short' })} {record.salary_year}
+                      </span>
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-slate-100 bg-slate-50/90 p-3.5 text-sm">
+                      <div>
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Net Salary</span>
+                        <span className="mt-0.5 block font-mono text-base font-black text-slate-900">₹{parseFloat(record.total_salary).toLocaleString('en-IN')}</span>
+                      </div>
+                      <div className="text-right">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Paid On</span>
+                        <span className="mt-0.5 block text-xs font-semibold text-slate-700">{new Date(record.created_at).toLocaleDateString()}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/60 px-5 py-3">
+                    <button
+                      onClick={() => setSelectedPayslip(record)}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-bold text-[#0A4731] ring-1 ring-inset ring-emerald-200 transition hover:bg-emerald-100"
+                    >
+                      <Printer size={13} /> Payslip
+                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedSalaryEmployee(record)}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200 transition hover:bg-sky-100"
+                        title="View Employee Salary History"
+                      >
+                        <Eye size={14} />
+                      </button>
+                      <button
+                        onClick={() => handleEdit(record)}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200 transition hover:bg-slate-200"
+                        title="Edit"
+                      >
+                        <Edit size={14} />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(record)}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-rose-600 ring-1 ring-inset ring-rose-200 transition hover:bg-rose-100"
+                        title="Delete"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )
+      ) : (
+        <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-[#44534a]">
-              <thead className="border-b border-white/15 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
+            <table className="w-full text-left text-sm text-slate-700">
+              <thead className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold uppercase tracking-wider text-slate-600">
                 <tr>
-                  <th className="px-4 py-4 rounded-l-lg font-medium">Employee</th>
-                  <th className="px-4 py-4 font-medium">Period</th>
-                  <th className="px-4 py-4 font-medium">Basic</th>
-                  <th className="px-4 py-4 font-medium">Net Salary</th>
-                  <th className="px-4 py-4 font-medium">Paid On</th>
-                  <th className="px-4 py-4 rounded-r-lg font-medium text-right">Action</th>
+                  <th className="px-5 py-3.5">Employee</th>
+                  <th className="px-4 py-3.5">Period</th>
+                  <th className="px-4 py-3.5">Basic</th>
+                  <th className="px-4 py-3.5">Net Salary</th>
+                  <th className="px-4 py-3.5">Paid On</th>
+                  <th className="px-5 py-3.5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f0ede7]">
+              <tbody className="divide-y divide-slate-100">
                 {historyLoading ? (
-                  <tr><td colSpan="6" className="px-4 py-6 text-center text-[#748078]">Loading history...</td></tr>
+                  <tr><td colSpan="6" className="px-4 py-12 text-center text-slate-500">Loading history...</td></tr>
                 ) : filteredHistory.length === 0 ? (
-                  <tr><td colSpan="6" className="px-4 py-6 text-center text-[#748078]">No salary records found.</td></tr>
+                  <tr><td colSpan="6" className="px-4 py-12 text-center text-slate-500">No salary records found.</td></tr>
                 ) : (
                   filteredHistory.map((record) => (
-                    <tr key={record.id} className="hover:bg-[#f8f7f4] transition-colors">
-                      <td className="px-4 py-3">
-                        <div className="font-medium text-[#1f3228]">{record.first_name} {record.last_name}</div>
-                        <div className="text-xs opacity-60">{record.employee_code}</div>
+                    <tr key={record.id} className="transition-colors hover:bg-slate-50/70">
+                      <td className="px-5 py-3.5">
+                        <div className="font-semibold text-slate-900">{record.first_name} {record.last_name}</div>
+                        <div className="font-mono text-xs text-slate-500">{record.employee_code}</div>
                       </td>
-                      <td className="px-4 py-3">{new Date(0, record.salary_month - 1).toLocaleString('default', { month: 'short' })} {record.salary_year}</td>
-                      <td className="px-4 py-3">{parseFloat(record.basic_salary).toLocaleString('en-IN')}</td>
-                      <td className="px-4 py-3 font-bold text-[#1f3228]">{parseFloat(record.total_salary).toLocaleString('en-IN')}</td>
-                      <td className="px-4 py-3">{new Date(record.created_at).toLocaleDateString()}</td>
-                      <td className="px-4 py-3 text-right">
-                        <div className="flex items-center justify-end gap-2">
+                      <td className="px-4 py-3.5">
+                        <span className="inline-flex rounded-full bg-[#0A4731]/10 px-2.5 py-0.5 text-xs font-bold text-[#0A4731]">
+                          {new Date(0, record.salary_month - 1).toLocaleString('default', { month: 'short' })} {record.salary_year}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3.5 font-mono text-slate-600">₹{parseFloat(record.basic_salary).toLocaleString('en-IN')}</td>
+                      <td className="px-4 py-3.5 font-mono font-bold text-slate-900">₹{parseFloat(record.total_salary).toLocaleString('en-IN')}</td>
+                      <td className="px-4 py-3.5 text-slate-600">{new Date(record.created_at).toLocaleDateString()}</td>
+                      <td className="px-5 py-3.5 text-right">
+                        <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
                             onClick={() => setSelectedSalaryEmployee(record)}
-                            className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1f3228]/10 text-[#1f3228] hover:bg-[#1f3228]/15 transition"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200 transition hover:bg-sky-100"
                             title="View Employee Salary History"
                           >
                             <Eye size={14} />
@@ -919,21 +978,21 @@ export default function EmployeeSalary() {
 
                           <button
                             onClick={() => handleEdit(record)}
-                            className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1f3228]/10 text-[#28523c] hover:bg-[#1f3228]/15 transition"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200 transition hover:bg-slate-200"
                             title="Edit"
                           >
                             <Edit size={14} />
                           </button>
                           <button
                             onClick={() => handleDelete(record)}
-                            className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 transition"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 text-rose-600 ring-1 ring-inset ring-rose-200 transition hover:bg-rose-100"
                             title="Delete"
                           >
                             <Trash2 size={14} />
                           </button>
                           <button
                             onClick={() => setSelectedPayslip(record)}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4a843]/15 px-3 py-1.5 text-xs font-medium text-[#a98026] hover:bg-[#d4a843]/20 transition"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-bold text-[#0A4731] ring-1 ring-inset ring-emerald-200 transition hover:bg-emerald-100"
                             title="Payslip"
                           >
                             <Printer size={13} /> Payslip
@@ -946,8 +1005,8 @@ export default function EmployeeSalary() {
               </tbody>
             </table>
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
       {/* Employee Full Salary History Modal */}
       {selectedSalaryEmployee && (
@@ -956,31 +1015,42 @@ export default function EmployeeSalary() {
           onClose={() => setSelectedSalaryEmployee(null)}
           title="Employee Salary History"
           subtitle="View salary payments and deductions for this employee."
+          footer={
+            <footer className="flex shrink-0 justify-end border-t border-slate-200 bg-white px-6 py-4">
+              <button
+                type="button"
+                onClick={() => setSelectedSalaryEmployee(null)}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+              >
+                Close
+              </button>
+            </footer>
+          }
         >
           <div className="space-y-5">
 
             {/* Employee Header */}
-            <div className="rounded-2xl border border-[#d4a843]/30 bg-[#d4a843]/15 p-5">
+            <div className="rounded-2xl border border-[#0A4731]/20 bg-[#0A4731]/5 p-5">
               <div className="flex items-center justify-between gap-4">
 
                 <div>
-                  <p className="text-lg font-bold text-[#1f3228]">
+                  <p className="text-lg font-bold text-slate-900">
                     {selectedSalaryEmployee.first_name}{' '}
                     {selectedSalaryEmployee.last_name}
                   </p>
 
-                  <p className="mt-1 text-xs text-[#748078]">
+                  <p className="mt-1 text-xs text-slate-500">
                     Employee Code:{' '}
                     {selectedSalaryEmployee.employee_code || 'No Code'}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#d4a843]/15 border border-[#d4a843]/30 px-4 py-2 text-right">
-                  <p className="text-[10px] uppercase tracking-widest text-[#a98026]">
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-right">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#0A4731]">
                     Total Pays
                   </p>
 
-                  <p className="mt-1 text-lg font-bold text-[#a98026]">
+                  <p className="mt-1 text-lg font-black text-[#0A4731]">
                     {selectedEmployeeSalaryHistory.length}
                   </p>
                 </div>
@@ -991,13 +1061,13 @@ export default function EmployeeSalary() {
             {/* Total Salary Summary */}
             <div className="grid grid-cols-2 gap-3">
 
-              <div className="rounded-2xl border border-[#e7e0d8] bg-white p-4">
-                <p className="text-xs text-[#748078]">
+              <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                <p className="text-xs text-slate-500">
                   Total Salary Paid
                 </p>
 
-                <p className="mt-1 text-xl font-bold text-[#1f3228]">
-                  Γé╣
+                <p className="mt-1 font-mono text-xl font-bold text-slate-900">
+                  ₹
                   {selectedEmployeeSalaryHistory
                     .reduce(
                       (sum, record) =>
@@ -1008,12 +1078,12 @@ export default function EmployeeSalary() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#e7e0d8] bg-white p-4">
-                <p className="text-xs text-[#748078]">
+              <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                <p className="text-xs text-slate-500">
                   Salary Records
                 </p>
 
-                <p className="mt-1 text-xl font-bold text-[#1f3228]">
+                <p className="mt-1 font-mono text-xl font-bold text-slate-900">
                   {selectedEmployeeSalaryHistory.length}
                 </p>
               </div>
@@ -1021,24 +1091,24 @@ export default function EmployeeSalary() {
             </div>
 
             {/* Full Salary History */}
-            <section className="rounded-2xl border border-[#e7e0d8] bg-white overflow-hidden">
+            <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
 
-              <div className="flex items-center justify-between px-5 py-4 border-b border-[#e7e0d8]">
+              <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                 <div className="flex items-center gap-2">
 
-                  <div className="w-8 h-8 rounded-xl bg-[#d4a843]/15 flex items-center justify-center">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0A4731]/10">
                     <History
                       size={15}
-                      className="text-[#a98026]"
+                      className="text-[#0A4731]"
                     />
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-bold text-[#1f3228]">
+                    <h3 className="text-sm font-bold text-slate-900">
                       Complete Salary History
                     </h3>
 
-                    <p className="text-xs text-[#748078]">
+                    <p className="text-xs text-slate-500">
                       All months and years
                     </p>
                   </div>
@@ -1050,13 +1120,13 @@ export default function EmployeeSalary() {
 
                 {selectedEmployeeSalaryHistory.length === 0 ? (
 
-                  <div className="p-8 text-center text-sm text-[#748078]">
+                  <div className="p-8 text-center text-sm text-slate-500">
                     No salary history found for this employee.
                   </div>
 
                 ) : (
 
-                  <div className="divide-y divide-[#f0ede7]">
+                  <div className="divide-y divide-slate-100">
 
                     {selectedEmployeeSalaryHistory.map((record) => {
 
@@ -1070,18 +1140,18 @@ export default function EmployeeSalary() {
                       return (
                         <div
                           key={record.id}
-                          className="p-4 hover:bg-white transition"
+                          className="p-4 transition hover:bg-slate-50/50"
                         >
 
                           {/* Month Header */}
-                          <div className="flex items-center justify-between gap-3 mb-4">
+                          <div className="mb-4 flex items-center justify-between gap-3">
 
                             <div>
-                              <p className="text-sm font-semibold text-[#1f3228]">
+                              <p className="text-sm font-semibold text-slate-900">
                                 {monthName} {record.salary_year}
                               </p>
 
-                              <p className="text-xs text-[#748078] mt-1">
+                              <p className="mt-1 text-xs text-slate-500">
                                 Paid on{' '}
                                 {record.created_at
                                   ? new Date(
@@ -1092,12 +1162,12 @@ export default function EmployeeSalary() {
                             </div>
 
                             <div className="text-right">
-                              <p className="text-[10px] uppercase tracking-wider text-[#748078]">
+                              <p className="text-[10px] uppercase tracking-wider text-slate-500">
                                 Net Salary
                               </p>
 
-                              <p className="text-base font-bold text-[#1f3228]">
-                                Γé╣
+                              <p className="font-mono text-base font-bold text-slate-900">
+                                ₹
                                 {parseFloat(
                                   record.total_salary || 0
                                 ).toLocaleString('en-IN')}
@@ -1107,48 +1177,48 @@ export default function EmployeeSalary() {
                           </div>
 
                           {/* Salary Details */}
-                          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
 
-                            <div className="rounded-xl bg-[#f8f7f4] border border-[#f0ede7] p-3">
-                              <p className="text-[10px] text-[#748078]">
+                            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+                              <p className="text-[10px] text-slate-500">
                                 Basic
                               </p>
 
-                              <p className="mt-1 text-sm font-semibold text-[#1f3228]">
-                                Γé╣
+                              <p className="mt-1 font-mono text-sm font-semibold text-slate-900">
+                                ₹
                                 {parseFloat(
                                   record.basic_salary || 0
                                 ).toLocaleString('en-IN')}
                               </p>
                             </div>
 
-                            <div className="rounded-xl bg-[#f8f7f4] border border-[#f0ede7] p-3">
-                              <p className="text-[10px] text-[#748078]">
+                            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+                              <p className="text-[10px] text-slate-500">
                                 Present
                               </p>
 
-                              <p className="mt-1 text-sm font-semibold text-[#1f3228]">
+                              <p className="mt-1 text-sm font-semibold text-slate-900">
                                 {record.present_days || 0}
                               </p>
                             </div>
 
-                            <div className="rounded-xl bg-[#f8f7f4] border border-[#f0ede7] p-3">
-                              <p className="text-[10px] text-[#748078]">
+                            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+                              <p className="text-[10px] text-slate-500">
                                 Leave
                               </p>
 
-                              <p className="mt-1 text-sm font-semibold text-[#1f3228]">
+                              <p className="mt-1 text-sm font-semibold text-slate-900">
                                 {record.leave_days || 0}
                               </p>
                             </div>
 
-                            <div className="rounded-xl bg-[#f8f7f4] border border-[#f0ede7] p-3">
-                              <p className="text-[10px] text-[#748078]">
+                            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+                              <p className="text-[10px] text-slate-500">
                                 Incentive
                               </p>
 
-                              <p className="mt-1 text-sm font-semibold text-[#28523c]">
-                                Γé╣
+                              <p className="mt-1 font-mono text-sm font-semibold text-emerald-700">
+                                ₹
                                 {parseFloat(
                                   record.incentive_amount || 0
                                 ).toLocaleString('en-IN')}
@@ -1160,29 +1230,29 @@ export default function EmployeeSalary() {
                           {/* Deductions */}
                           <div className="mt-3 flex flex-wrap gap-4 text-xs">
 
-                            <span className="text-[#748078]">
+                            <span className="text-slate-500">
                               Leave Deduction:{' '}
-                              <span className="text-rose-700">
-                                Γé╣
+                              <span className="font-semibold text-rose-700">
+                                ₹
                                 {parseFloat(
                                   record.leave_deduction || 0
                                 ).toLocaleString('en-IN')}
                               </span>
                             </span>
 
-                            <span className="text-[#748078]">
+                            <span className="text-slate-500">
                               Additional Deduction:{' '}
-                              <span className="text-rose-700">
-                                Γé╣
+                              <span className="font-semibold text-rose-700">
+                                ₹
                                 {parseFloat(
                                   record.additional_deduction || 0
                                 ).toLocaleString('en-IN')}
                               </span>
                             </span>
 
-                            <span className="text-[#748078]">
+                            <span className="text-slate-500">
                               Incentive:{' '}
-                              <span className="text-[#28523c]">
+                              <span className="font-semibold text-emerald-700">
                                 {record.incentive_percentage || 0}%
                               </span>
                             </span>
@@ -1200,17 +1270,6 @@ export default function EmployeeSalary() {
               </div>
 
             </section>
-
-            {/* Close */}
-            <div className="flex justify-end pt-1">
-              <button
-                type="button"
-                onClick={() => setSelectedSalaryEmployee(null)}
-                className="rounded-xl border border-[#e7e0d8] bg-[#f8f7f4] px-5 py-2.5 text-sm font-medium text-[#44534a] hover:bg-[#f2f3f0] hover:text-[#1f3228] transition"
-              >
-                Close
-              </button>
-            </div>
 
           </div>
         </Modal>

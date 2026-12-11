@@ -313,10 +313,12 @@ const router = createHashRouter([
           {
             path: 'gallery',
             element: <GalleryManagement />,
-          },
-          {
-            path: 'gallery/add',
-            element: <AddGalleryAlbum />,
+            children: [
+              {
+                path: 'add',
+                element: <AddGalleryAlbum />,
+              },
+            ],
           },
           {
             path: 'gallery/:albumId',
