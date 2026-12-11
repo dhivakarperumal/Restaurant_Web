@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Download,
   Eye,
   Filter,
@@ -23,7 +24,6 @@ import {
   Table2,
   TrendingUp,
   Trash2,
-  Upload,
   X,
 } from 'lucide-react';
 import api from '../../api';
@@ -172,42 +172,42 @@ const AdminProducts = () => {
       title: 'Foods',
       value: String(productsList.length || 0),
       inc: productsList.length > 0 ? '18.6%' : '0%',
-      icon: <PackageCheck className="h-7 w-7" />,
-      iconBg: 'bg-[#ff9800]',
-      accent: '#ff9800',
-      tint: '#fff4e8',
+      icon: <PackageCheck className="h-6 w-6" />,
+      cardGradient: 'linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)',
+      borderColor: 'rgba(251, 146, 60, 0.35)',
+      glowColor: '#FB923C',
     },
     {
       title: 'Active Foods',
       value: String(activeProducts),
       inc: productsList.length > 0 ? '12.4%' : '0%',
-      icon: <ShoppingBag className="h-7 w-7" />,
-      iconBg: 'bg-[#00b894]',
-      accent: '#00b894',
-      tint: '#e5fbf4',
+      icon: <ShoppingBag className="h-6 w-6" />,
+      cardGradient: 'linear-gradient(135deg, #047857 0%, #064E3B 100%)',
+      borderColor: 'rgba(52, 211, 153, 0.35)',
+      glowColor: '#34D399',
     },
     {
       title: 'Featured Foods',
       value: String(featuredFoodCount),
       inc: productsList.length > 0 ? '15.3%' : '0%',
-      icon: <Star className="h-7 w-7" />,
-      iconBg: 'bg-[#1685f8]',
-      accent: '#1685f8',
-      tint: '#eff6ff',
+      icon: <Star className="h-6 w-6" />,
+      cardGradient: 'linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)',
+      borderColor: 'rgba(96, 165, 250, 0.35)',
+      glowColor: '#60A5FA',
     },
     {
       title: 'Average Price',
       value: `₹${averageFoodPrice.toFixed(2)}`,
       inc: productsList.length > 0 ? '10.7%' : '0%',
-      icon: <IndianRupee className="h-7 w-7" />,
-      iconBg: 'bg-[#ee3286]',
-      accent: '#ee3286',
-      tint: '#fff0f6',
+      icon: <IndianRupee className="h-6 w-6" />,
+      cardGradient: 'linear-gradient(135deg, #BE123C 0%, #881337 100%)',
+      borderColor: 'rgba(251, 113, 133, 0.35)',
+      glowColor: '#FB7185',
     },
   ];
 
   return (
-    <div className="min-h-screen  p-4 md:p-2">
+    <div className="min-h-screen p-1 sm:p-2">
       <div className="mx-auto max-w-[1500px]">
 
 
@@ -218,26 +218,33 @@ const AdminProducts = () => {
             return (
               <article
                 key={stat.title}
-                className="relative flex min-h-[194px] min-w-0 flex-col justify-between overflow-hidden rounded-[22px] border border-[#e2e8f0] bg-white p-6"
-                style={{ background: `linear-gradient(110deg, #ffffff 40%, ${stat.tint} 100%)` }}
+                style={{ background: stat.cardGradient, borderColor: stat.borderColor }}
+                className="group relative flex min-h-[168px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-5 text-white shadow-[0_12px_28px_-10px_rgba(15,23,42,0.35)] transition-all duration-250 hover:-translate-y-1 hover:shadow-[0_18px_36px_-10px_rgba(15,23,42,0.45)]"
               >
-                <div className="flex items-start justify-between gap-3">
+                <div
+                  className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-30 blur-2xl transition-transform duration-300 group-hover:scale-125 group-hover:opacity-45"
+                  style={{ backgroundColor: stat.glowColor }}
+                />
+                <div className="relative z-10 flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{stat.title}</h3>
-                    <div className="mt-5 truncate text-[36px] font-extrabold leading-none tracking-tight text-slate-900">{stat.value}</div>
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-white/85" />
+                      <h3 className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-white/85">{stat.title}</h3>
+                    </div>
+                    <div className="mt-3 truncate text-[30px] font-extrabold leading-none tracking-tight text-white tabular-nums">{stat.value}</div>
                   </div>
-                  <div className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[20px] ${stat.iconBg}`}>
-                    {React.cloneElement(stat.icon, { size: 27, strokeWidth: 2.4, color: '#ffffff' })}
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-xs transition-transform duration-250 group-hover:scale-105">
+                    {React.cloneElement(stat.icon, { size: 23, strokeWidth: 2.2, color: '#ffffff' })}
                   </div>
                 </div>
-                <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-100 pt-4">
+                <div className="relative z-10 mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/20 px-3 py-2 backdrop-blur-xs">
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[12px] font-semibold text-emerald-600">
+                    <span className="inline-flex shrink-0 items-center rounded-md border border-white/20 bg-white/15 px-1.5 py-0.5 text-[11px] font-bold text-white">
                       {isNegative ? '↓' : '↑'} {stat.inc}
                     </span>
-                    <span className="truncate text-[14px] text-slate-500">vs last week</span>
+                    <span className="truncate text-[11px] font-medium text-white/85">vs last week</span>
                   </div>
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: stat.accent }} aria-hidden="true" />
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-white/80" aria-hidden="true" />
                 </div>
               </article>
             );
@@ -375,37 +382,141 @@ const AdminProducts = () => {
           ) : (
             <>
               {viewMode === 'card' ? (
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                  {filteredProducts.map((product, index) => (
-                    <div key={product.id || index} className="rounded-xl border border-[#e7e0d8] bg-[#fdfdfc] p-4 shadow-sm">
-                      <div className="mb-4 flex h-40 items-center justify-center overflow-hidden rounded-lg bg-[#f5f1ec]">
-                        {product.image && (product.image.startsWith('http') || product.image.startsWith('/')) ? (
-                          <img src={product.image} alt={product.name} className="h-full w-full object-contain" />
-                        ) : (
-                          <div className="h-20 w-20 rounded-lg border border-[#d9c5a7]" style={{ background: product.image || '#eee' }} />
-                        )}
-                      </div>
-                      <h3 className="truncate text-base font-semibold text-[#1f1f1f]">{product.name}</h3>
-                      <p className="mt-1 font-mono text-xs text-[#7a7a7a]">{product.code}</p>
-                      <p className="mt-2 truncate text-sm text-[#666]">
-                        <span className="font-medium text-[#444]">Cuisine:</span> {product.cuisine}
-                      </p>
-                      <div className="mt-3 flex items-center justify-between text-sm">
-                        <span className="font-bold text-[#1e1e1e]">{product.price}</span>
-                        <span className="text-[#666]">{product.stock} min</span>
-                      </div>
-                      <div className="mt-3 flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#edf7f1] px-2.5 py-1 text-xs font-semibold text-[#2d7b5a]">
-                          <span className="h-2 w-2 rounded-full bg-[#2d7b5a]" />
-                          {product.status}
-                        </span>
-                        <div className="flex gap-2">
-                          <button type="button" onClick={() => navigate(`/admin/products/edit/${product.id}`)} className="flex h-8 w-8 items-center justify-center rounded-lg border border-orange-200 bg-white text-[#FF5A00] transition hover:bg-orange-50" aria-label="Edit product photos and details" title="Edit product"><Upload className="h-4 w-4" /></button>
-                          <button type="button" onClick={() => handleDeleteProduct(product.id)} className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#f3d7d7] bg-[#fff8f8] text-[#d04d4d]" aria-label="Delete product" title="Delete product"><Trash2 className="h-4 w-4" /></button>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {filteredProducts.map((product, index) => {
+                    const isActiveStatus = String(product.status || 'Active').toLowerCase() === 'active';
+                    const cuisineLabel =
+                      product.cuisine && product.cuisine !== '—'
+                        ? product.cuisine
+                        : cuisinesList.find((c) => String(c.cuisine_id) === String(product.cuisineId))?.cuisine_name || '—';
+                    const showOldPrice = Number(product.rawData?.mrp || 0) > Number(product.rawData?.final_price || 0);
+
+                    return (
+                      <article
+                        key={product.id || index}
+                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_20px_-8px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/80 hover:shadow-[0_18px_36px_-12px_rgba(10,71,49,0.18)]"
+                      >
+                        {/* Food Image Hero */}
+                        <div className="relative h-48 w-full overflow-hidden bg-slate-100">
+                          {product.image && (product.image.startsWith('http') || product.image.startsWith('/')) ? (
+                            <img
+                              src={product.image}
+                              alt={product.name}
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                          ) : (
+                            <div
+                              className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200"
+                              style={product.image ? { background: product.image } : undefined}
+                            >
+                              <Package className="h-10 w-10 text-slate-400" />
+                            </div>
+                          )}
+
+                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/10 to-transparent" />
+
+                          {/* Top Badges */}
+                          <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+                            <span
+                              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm backdrop-blur-md ${
+                                isActiveStatus
+                                  ? 'bg-emerald-600/90 text-white'
+                                  : 'bg-slate-800/85 text-slate-200'
+                              }`}
+                            >
+                              <span
+                                className={`h-1.5 w-1.5 rounded-full ${
+                                  isActiveStatus ? 'animate-pulse bg-emerald-200' : 'bg-slate-400'
+                                }`}
+                              />
+                              {product.status}
+                            </span>
+
+                            {product.rawData?.featured && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/95 px-2.5 py-1 text-[10px] font-extrabold text-slate-950 shadow-sm backdrop-blur-md">
+                                <Star className="h-3 w-3 fill-current" />
+                                Featured
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Bottom Image Badges */}
+                          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                            <span className="max-w-[60%] truncate rounded-lg bg-white/90 px-2.5 py-1 text-[11px] font-bold text-slate-800 shadow-xs backdrop-blur-sm">
+                              {product.category || 'Menu Item'}
+                            </span>
+                            <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900/75 px-2 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                              <Clock className="h-3 w-3 text-emerald-300" />
+                              {product.stock} min
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                  ))}
+
+                        {/* Card Details */}
+                        <div className="flex flex-1 flex-col justify-between p-4">
+                          <div>
+                            <div className="flex items-start justify-between gap-2">
+                              <h3 className="truncate text-[15px] font-bold text-slate-900 transition-colors group-hover:text-[#0A4731]">
+                                {product.name}
+                              </h3>
+                            </div>
+                            <div className="mt-1 flex items-center justify-between gap-2">
+                              <span className="truncate font-mono text-[11px] text-slate-400">{product.code}</span>
+                              <span className="inline-flex shrink-0 items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                                {cuisineLabel}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Price & Actions Footer */}
+                          <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                            <div className="min-w-0">
+                              <div className="flex items-baseline gap-1.5">
+                                <span className="text-lg font-extrabold tracking-tight text-slate-900 tabular-nums">
+                                  {product.price}
+                                </span>
+                                {showOldPrice && (
+                                  <span className="text-xs text-slate-400 line-through tabular-nums">
+                                    {product.oldPrice}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => navigate(`/admin/products/edit/${product.id}`)}
+                                className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
+                                aria-label="Edit product photos and details"
+                                title="Edit product"
+                              >
+                                <Pencil className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setSelectedProductView(product)}
+                                className="flex h-8 w-8 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-700 transition hover:bg-sky-600 hover:text-white"
+                                aria-label="View product"
+                                title="Preview product"
+                              >
+                                <Eye className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteProduct(product.id)}
+                                className="flex h-8 w-8 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600 transition hover:bg-rose-600 hover:text-white"
+                                aria-label="Delete product"
+                                title="Delete product"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="overflow-hidden rounded-md border border-[#e8e4df]">

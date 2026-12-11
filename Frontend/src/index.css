@@ -346,12 +346,11 @@
 }
 
 .admin-theme .admin-main-canvas {
-  background-color: #eef4f1;
+  background-color: #f1f5f9;
   background-image:
-    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 42%),
-    radial-gradient(at 100% 8%, rgba(254, 185, 20, 0.10) 0px, transparent 36%),
-    radial-gradient(at 55% 100%, rgba(10, 71, 49, 0.08) 0px, transparent 48%),
-    linear-gradient(180deg, #eff6f2 0%, #e9f0ed 52%, #f4f7f5 100%);
+    radial-gradient(at 0% 0%, rgba(148, 163, 184, 0.16) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(203, 213, 225, 0.22) 0px, transparent 42%),
+    linear-gradient(180deg, #f1f5f9 0%, #eaeff5 55%, #f4f7fa 100%);
 }
 
 html {
