@@ -411,15 +411,26 @@ const AdminDashboardOverview = () => {
     const bucket = String(entry.date).slice(0, bucketLength);
     return { ...entry, orders: orderCountsByBucket.get(bucket) || 0 };
   });
+  const chartOrderTotal = chartData.reduce((sum, entry) => sum + Number(entry.orders || 0), 0);
+  const peakOrderEntry = chartData.reduce(
+    (best, entry) => (Number(entry.orders || 0) > Number(best?.orders || 0) ? entry : best),
+    chartData[0] || { label: '—', orders: 0 }
+  );
+  const avgOrdersPerBucket = chartData.length ? Math.round((chartOrderTotal / chartData.length) * 10) / 10 : 0;
+  const chartRevenueTotal = chartData.reduce((sum, entry) => sum + Number(entry.revenue || 0), 0);
+  const peakRevenueEntry = chartData.reduce(
+    (best, entry) => (Number(entry.revenue || 0) > Number(best?.revenue || 0) ? entry : best),
+    chartData[0] || { label: '—', revenue: 0 }
+  );
   const quickActions = [
-    { label: 'Add Food Item', icon: CookingPot, path: '/admin/products/add', bg: 'border-emerald-100 from-emerald-50 to-white hover:border-emerald-300 hover:shadow-emerald-500/10', iconBg: 'bg-emerald-500 text-white shadow-emerald-500/30' },
-    { label: 'New Order', icon: ShoppingBag, path: '/admin/billing/new', bg: 'border-blue-100 from-blue-50 to-white hover:border-blue-300 hover:shadow-blue-500/10', iconBg: 'bg-blue-600 text-white shadow-blue-500/30' },
-    { label: 'Manage Menu', icon: UtensilsCrossed, path: '/admin/products', bg: 'border-amber-100 from-amber-50 to-white hover:border-amber-300 hover:shadow-amber-500/10', iconBg: 'bg-amber-500 text-white shadow-amber-500/30' },
-    { label: 'View Reports', icon: TrendingUp, path: '/admin/inventory/reports', bg: 'border-purple-100 from-purple-50 to-white hover:border-purple-300 hover:shadow-purple-500/10', iconBg: 'bg-purple-600 text-white shadow-purple-500/30' },
-    { label: 'Manage Users', icon: Users, path: '/admin/customers', bg: 'border-rose-100 from-rose-50 to-white hover:border-rose-300 hover:shadow-rose-500/10', iconBg: 'bg-rose-500 text-white shadow-rose-500/30' },
-    { label: 'Inventory', icon: Package, path: '/admin/inventory/products', bg: 'border-teal-100 from-teal-50 to-white hover:border-teal-300 hover:shadow-teal-500/10', iconBg: 'bg-teal-600 text-white shadow-teal-500/30' },
-    { label: 'Categories', icon: Layers, path: '/admin/products/categories', bg: 'border-indigo-100 from-indigo-50 to-white hover:border-indigo-300 hover:shadow-indigo-500/10', iconBg: 'bg-indigo-600 text-white shadow-indigo-500/30' },
-    { label: 'Expenses', icon: Receipt, path: '/admin/expenses', bg: 'border-orange-100 from-orange-50 to-white hover:border-orange-300 hover:shadow-orange-500/10', iconBg: 'bg-orange-500 text-white shadow-orange-500/30' },
+    { label: 'Add Food Item', subtitle: 'Create menu dish', icon: CookingPot, path: '/admin/products/add', tileHover: 'hover:border-emerald-300 hover:bg-emerald-50/40', iconBg: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-emerald-600/25' },
+    { label: 'New Order', subtitle: 'Open POS billing', icon: ShoppingBag, path: '/admin/billing/new', tileHover: 'hover:border-sky-300 hover:bg-sky-50/40', iconBg: 'bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-blue-600/25' },
+    { label: 'Manage Menu', subtitle: 'Dishes & pricing', icon: UtensilsCrossed, path: '/admin/products', tileHover: 'hover:border-amber-300 hover:bg-amber-50/40', iconBg: 'bg-gradient-to-br from-amber-500 to-yellow-600 text-white shadow-amber-500/25' },
+    { label: 'View Reports', subtitle: 'Inventory & sales', icon: TrendingUp, path: '/admin/inventory/reports', tileHover: 'hover:border-violet-300 hover:bg-violet-50/40', iconBg: 'bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-purple-600/25' },
+    { label: 'Manage Users', subtitle: 'Customer accounts', icon: Users, path: '/admin/customers', tileHover: 'hover:border-rose-300 hover:bg-rose-50/40', iconBg: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-rose-500/25' },
+    { label: 'Inventory', subtitle: 'Monitor stock', icon: Package, path: '/admin/inventory/products', tileHover: 'hover:border-teal-300 hover:bg-teal-50/40', iconBg: 'bg-gradient-to-br from-teal-500 to-cyan-600 text-white shadow-teal-600/25' },
+    { label: 'Categories', subtitle: 'Organize menu', icon: Layers, path: '/admin/products/categories', tileHover: 'hover:border-indigo-300 hover:bg-indigo-50/40', iconBg: 'bg-gradient-to-br from-indigo-500 to-blue-600 text-white shadow-indigo-600/25' },
+    { label: 'Expenses', subtitle: 'Track spending', icon: Receipt, path: '/admin/expenses', tileHover: 'hover:border-[#FDBA74] hover:bg-[#FFF7ED]/60', iconBg: 'bg-gradient-to-br from-[#F97316] to-[#EA580C] text-white shadow-[#EA580C]/25' },
   ];
   const listedPendingKitchenCount = snapshot.kitchenRequests.filter(
     (request) => ['pending', 'approved'].includes(String(request.status || '').trim().toLowerCase())
@@ -588,81 +599,188 @@ const AdminDashboardOverview = () => {
         )}
       </section>
 
-      <section className="grid gap-3 xl:grid-cols-2">
-        <article className="min-w-0 border border-slate-200/80 bg-white shadow-[0_2px_12px_-3px_rgba(0,0,0,0.04)] rounded-xl border-slate-200/90 p-4 sm:p-5">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-bold text-slate-800 sm:text-base">Order Overview</h2>
-            <label className="flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 text-[11px] font-semibold text-slate-700">
-              <CalendarDays size={13} className="text-slate-500" />
+      <section className="grid gap-4 xl:grid-cols-2">
+        <article className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.10)] sm:p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF3EB] text-[#EA580C] ring-1 ring-inset ring-[#FED7AA]/80">
+                <ShoppingBag size={18} strokeWidth={2.2} />
+              </span>
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-bold text-slate-900 sm:text-base">Order Overview</h2>
+                <p className="truncate text-[11px] text-slate-500">Order volume across selected timeline</p>
+              </div>
+            </div>
+            <label className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-[11px] font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-white">
+              <CalendarDays size={13} className="text-[#EA580C]" />
               <span className="sr-only">Order overview date range</span>
-              <select value={period} onChange={(event) => setPeriod(event.target.value)} aria-label="Order overview date range" className="max-w-[115px] bg-transparent outline-none">
+              <select value={period} onChange={(event) => setPeriod(event.target.value)} aria-label="Order overview date range" className="max-w-[120px] bg-transparent outline-none">
                 {PERIODS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </label>
           </div>
+
+          <div className="mb-3 grid grid-cols-3 gap-2 rounded-xl border border-slate-200/70 bg-slate-50/75 p-2.5 text-xs">
+            <div className="min-w-0">
+              <span className="block truncate text-[10px] font-semibold uppercase tracking-wider text-slate-400">In Range</span>
+              <strong className="mt-0.5 block truncate text-sm font-extrabold text-slate-900 tabular-nums">{chartOrderTotal.toLocaleString('en-IN')}</strong>
+            </div>
+            <div className="min-w-0 border-x border-slate-200/70 px-2">
+              <span className="block truncate text-[10px] font-semibold uppercase tracking-wider text-slate-400">Peak</span>
+              <strong className="mt-0.5 block truncate text-sm font-extrabold text-[#EA580C] tabular-nums">
+                {peakOrderEntry?.orders ? `${peakOrderEntry.label} · ${peakOrderEntry.orders}` : '—'}
+              </strong>
+            </div>
+            <div className="min-w-0 pl-1">
+              <span className="block truncate text-[10px] font-semibold uppercase tracking-wider text-slate-400">Avg / Period</span>
+              <strong className="mt-0.5 block truncate text-sm font-extrabold text-slate-900 tabular-nums">{avgOrdersPerBucket}</strong>
+            </div>
+          </div>
+
           <div className="h-[210px] sm:h-[230px]">
-            {reportLoading ? <div className="h-full animate-pulse bg-[#eceeed]" /> : chartData.length ? <ResponsiveContainer width="100%" height="100%">
+            {reportLoading ? <div className="h-full animate-pulse rounded-xl bg-slate-100" /> : chartData.length ? <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
-                <CartesianGrid stroke="#edf0f2" vertical={false} />
-                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#64748b' }} />
+                <defs>
+                  <linearGradient id="orderOverviewBarGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#EA580C" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#FB923C" stopOpacity={0.65} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#64748b', fontWeight: 500 }} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#64748b' }} />
-                <Tooltip formatter={(value) => [Number(value), 'Orders']} />
-                <Bar dataKey="orders" name="Orders" fill="#ff7a1a" maxBarSize={24} radius={[3, 3, 0, 0]} />
+                <Tooltip
+                  cursor={{ fill: 'rgba(249, 115, 22, 0.08)', radius: 8 }}
+                  contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.15)', fontSize: '12px', fontWeight: 600 }}
+                  formatter={(value) => [Number(value).toLocaleString('en-IN'), 'Orders']}
+                />
+                <Bar dataKey="orders" name="Orders" fill="url(#orderOverviewBarGradient)" maxBarSize={28} radius={[8, 8, 2, 2]} />
               </BarChart>
-            </ResponsiveContainer> : <div className="grid h-full place-items-center text-xs text-[#819087]">No order data available for this range.</div>}
+            </ResponsiveContainer> : <div className="grid h-full place-items-center rounded-xl border border-dashed border-slate-200 text-xs text-slate-400">No order data available for this range.</div>}
           </div>
         </article>
 
-        <article className="min-w-0 border border-slate-200/80 bg-white shadow-[0_2px_12px_-3px_rgba(0,0,0,0.04)] rounded-xl border-slate-200/90 p-4 sm:p-5">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-bold text-slate-800 sm:text-base">Revenue Overview</h2>
-            <label className="flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 text-[11px] font-semibold text-slate-700">
-              <CalendarDays size={13} className="text-slate-500" />
+        <article className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.10)] sm:p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200/80">
+                <CircleDollarSign size={18} strokeWidth={2.2} />
+              </span>
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-bold text-slate-900 sm:text-base">Revenue Overview</h2>
+                <p className="truncate text-[11px] text-slate-500">Earnings trend across selected timeline</p>
+              </div>
+            </div>
+            <label className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-[11px] font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-white">
+              <CalendarDays size={13} className="text-emerald-600" />
               <span className="sr-only">Revenue overview date range</span>
-              <select value={period} onChange={(event) => setPeriod(event.target.value)} aria-label="Revenue overview date range" className="max-w-[115px] bg-transparent outline-none">
+              <select value={period} onChange={(event) => setPeriod(event.target.value)} aria-label="Revenue overview date range" className="max-w-[120px] bg-transparent outline-none">
                 {PERIODS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </label>
           </div>
+
+          <div className="mb-3 grid grid-cols-2 gap-2 rounded-xl border border-slate-200/70 bg-slate-50/75 p-2.5 text-xs">
+            <div className="min-w-0">
+              <span className="block truncate text-[10px] font-semibold uppercase tracking-wider text-slate-400">Period Revenue</span>
+              <strong className="mt-0.5 block truncate text-sm font-extrabold text-slate-900 tabular-nums">{money(chartRevenueTotal)}</strong>
+            </div>
+            <div className="min-w-0 border-l border-slate-200/70 pl-3">
+              <span className="block truncate text-[10px] font-semibold uppercase tracking-wider text-slate-400">Best Period</span>
+              <strong className="mt-0.5 block truncate text-sm font-extrabold text-emerald-700 tabular-nums">
+                {peakRevenueEntry?.revenue ? `${peakRevenueEntry.label} · ${money(peakRevenueEntry.revenue)}` : '—'}
+              </strong>
+            </div>
+          </div>
+
           <div className="h-[210px] sm:h-[230px]">
-            {reportLoading ? <div className="h-full animate-pulse bg-[#eceeed]" /> : chartData.length ? <ResponsiveContainer width="100%" height="100%">
+            {reportLoading ? <div className="h-full animate-pulse rounded-xl bg-slate-100" /> : chartData.length ? <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData} margin={{ top: 8, right: 8, left: 4, bottom: 0 }}>
                 <defs>
                   <linearGradient id="revenueOverviewGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#ff6b1a" stopOpacity={0.3} />
-                    <stop offset="100%" stopColor="#ff6b1a" stopOpacity={0.03} />
+                    <stop offset="0%" stopColor="#10b981" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="#10b981" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="#edf0f2" vertical={false} />
-                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#64748b' }} />
+                <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#64748b', fontWeight: 500 }} />
                 <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#64748b' }} tickFormatter={(value) => value >= 1000 ? `${Math.round(value / 1000)}K` : value} />
-                <Tooltip formatter={(value) => [money(value), 'Revenue']} />
-                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#ff5a00" strokeWidth={2.5} fill="url(#revenueOverviewGradient)" dot={{ r: 3, fill: '#ff5a00', strokeWidth: 0 }} activeDot={{ r: 5 }} />
+                <Tooltip
+                  contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.15)', fontSize: '12px', fontWeight: 600 }}
+                  formatter={(value) => [money(value), 'Revenue']}
+                />
+                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#059669" strokeWidth={2.5} fill="url(#revenueOverviewGradient)" dot={{ r: 3, fill: '#059669', strokeWidth: 0 }} activeDot={{ r: 5, fill: '#0A4731', stroke: '#ffffff', strokeWidth: 2 }} />
               </AreaChart>
-            </ResponsiveContainer> : <div className="grid h-full place-items-center text-xs text-[#819087]">No revenue data available for this range.</div>}
+            </ResponsiveContainer> : <div className="grid h-full place-items-center rounded-xl border border-dashed border-slate-200 text-xs text-slate-400">No revenue data available for this range.</div>}
           </div>
         </article>
 
-        <article className="min-w-0 border border-slate-200/80 bg-white shadow-[0_2px_12px_-3px_rgba(0,0,0,0.04)] rounded-xl border-slate-200/90 p-4 sm:p-5">
-          <div className="mb-1"><h2 className="text-sm font-bold text-slate-800 sm:text-base">Order Status</h2><p className="mt-0.5 text-[11px] text-slate-400">Orders in selected period</p></div>
-          <div className="relative h-[230px] sm:h-[250px]">
-            {reportLoading ? <div className="h-full animate-pulse bg-[#f1f5f1]" /> : statusData.length ? <>
-              <ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={statusData} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius={66} outerRadius={95} paddingAngle={2} stroke="none">{statusData.map((entry) => <Cell key={entry.status} fill={entry.color} />)}</Pie><Tooltip /></PieChart></ResponsiveContainer>
-              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center"><strong className="text-2xl font-extrabold">{statusTotal}</strong><span className="text-[10px] text-[#7a877e]">Total Orders</span></div>
-            </> : <div className="grid h-full place-items-center text-xs text-[#819087]">No order status data.</div>}
+        <article className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.10)] sm:p-5">
+          <div className="mb-2 flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-200/80">
+                <PackageCheck size={18} strokeWidth={2.2} />
+              </span>
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-bold text-slate-900 sm:text-base">Order Status</h2>
+                <p className="truncate text-[11px] text-slate-500">Breakdown across selected period</p>
+              </div>
+            </div>
+            <span className="inline-flex shrink-0 items-center rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700 tabular-nums">
+              {statusTotal.toLocaleString('en-IN')} Total
+            </span>
           </div>
-          <ul className="space-y-2 border-t border-[#eef1ee] pt-3">
-            {statusData.slice(0, 5).map((status) => <li key={status.status} className="flex items-center justify-between gap-2 text-[11px]"><span className="flex min-w-0 items-center gap-2 text-[#647268]"><span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: status.color }} />{status.status}</span><strong className="text-[#344238]">{status.count}</strong></li>)}
+          <div className="relative h-[220px] sm:h-[240px]">
+            {reportLoading ? <div className="h-full animate-pulse rounded-xl bg-slate-100" /> : statusData.length ? <>
+              <ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={statusData} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius={64} outerRadius={92} paddingAngle={3} stroke="none">{statusData.map((entry) => <Cell key={entry.status} fill={entry.color} />)}</Pie><Tooltip contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.15)', fontSize: '12px', fontWeight: 600 }} /></PieChart></ResponsiveContainer>
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center"><strong className="text-2xl font-extrabold text-slate-900 tabular-nums">{statusTotal.toLocaleString('en-IN')}</strong><span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Orders</span></div>
+            </> : <div className="grid h-full place-items-center rounded-xl border border-dashed border-slate-200 text-xs text-slate-400">No order status data.</div>}
+          </div>
+          <ul className="grid grid-cols-1 gap-2 border-t border-slate-100 pt-3 sm:grid-cols-2">
+            {statusData.slice(0, 6).map((status) => (
+              <li key={status.status} className="flex items-center justify-between gap-2 rounded-lg bg-slate-50/80 px-2.5 py-1.5 text-[11px]">
+                <span className="flex min-w-0 items-center gap-2 font-medium text-slate-600">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: status.color }} />
+                  <span className="truncate">{status.status}</span>
+                </span>
+                <strong className="font-bold text-slate-900 tabular-nums">{status.count}</strong>
+              </li>
+            ))}
           </ul>
         </article>
 
-        <article className="relative isolate min-w-0 overflow-hidden rounded-xl border border-orange-100/80 bg-gradient-to-br from-white via-white to-orange-50/70 p-4 shadow-[0_4px_18px_-8px_rgba(194,90,25,0.18)] sm:p-5">
-          <div className="pointer-events-none absolute -right-12 -top-14 -z-10 h-40 w-40 rounded-full bg-orange-100/50 blur-3xl" />
-          <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold text-slate-800 sm:text-base">Quick Actions</h2><button type="button" onClick={() => navigate('/admin')} className="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#66756b] transition hover:bg-white hover:text-[#178a36]">View All <ArrowRight size={12} className="ml-1" /></button></div>
-          <div className="grid grid-cols-2 gap-2.5">
-            {quickActions.map(({ label, icon: Icon, path, bg, iconBg }) => <button type="button" key={label} onClick={() => navigate(path)} className={`group flex min-h-[82px] flex-col items-center justify-center gap-2 rounded-xl border bg-gradient-to-br px-2 py-2.5 text-center transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 ${bg}`}>
-              <span className={`grid h-10 w-10 place-items-center rounded-xl shadow-sm transition-transform group-hover:scale-105 ${iconBg}`}><Icon size={19} strokeWidth={2.2} /></span><span className="text-[11px] font-semibold text-slate-700">{label}</span>
-            </button>)}
+        <article className="relative isolate flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.10)] sm:p-5">
+          <div className="mb-4 flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h2 className="text-sm font-bold text-slate-900 sm:text-base">Quick Access</h2>
+              <p className="mt-0.5 text-[11px] text-slate-500">Jump straight to common restaurant workflows</p>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200/80">
+              <Sparkles size={11} />
+              {quickActions.length} Shortcuts
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {quickActions.map(({ label, subtitle, icon: Icon, path, tileHover, iconBg }) => (
+              <button
+                type="button"
+                key={label}
+                onClick={() => navigate(path)}
+                className={`group flex items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${tileHover}`}
+              >
+                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl shadow-sm transition-transform duration-200 group-hover:scale-105 ${iconBg}`}>
+                  <Icon size={18} strokeWidth={2.2} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-xs font-bold text-slate-800 group-hover:text-slate-950">{label}</div>
+                  <div className="truncate text-[11px] font-medium text-slate-500">{subtitle}</div>
+                </div>
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white text-slate-400 shadow-2xs ring-1 ring-slate-200/70 transition-all duration-200 group-hover:bg-slate-900 group-hover:text-white group-hover:ring-slate-900">
+                  <ArrowUpRight size={13} strokeWidth={2.2} />
+                </span>
+              </button>
+            ))}
           </div>
         </article>
       </section>
