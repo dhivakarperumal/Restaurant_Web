@@ -226,7 +226,7 @@ const VideoManagement = () => {
                     {viewMode === "table" ? <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse block md:table">
                             <thead className="hidden md:table-header-group">
-                                <tr className="bg-orange-50 text-left text-sm font-semibold text-orange-700 border-b border-orange-100">
+                                <tr className="border-b border-white/15 text-left text-sm font-semibold text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
                                     <th className="rounded-tl-md px-4 py-4 text-xs font-black  capitalize tracking-wider text-center">S No</th>
                                     <th className="px-6 py-4 text-xs font-black  capitalize tracking-wider">Preview</th>
                                     <th className="px-6 py-4 text-xs font-black  capitalize tracking-wider">Title</th>
@@ -324,30 +324,30 @@ const VideoManagement = () => {
             {/* Modal - Perfectly Centered */}
             {isModalOpen && (
                 createPortal(
-                <div className="fixed inset-0 z-[1000] flex h-screen w-screen items-center justify-center bg-slate-900/80 px-4 backdrop-blur-[3px] animate-in fade-in duration-300">
+                <div className="fixed inset-0 z-[1000] flex h-screen w-screen items-center justify-center bg-slate-900/80 px-4 backdrop-blur-md animate-in fade-in duration-300">
                     <div
                         className="bg-white w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300 max-h-[90vh] overflow-y-auto hide-scrollbar"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="p-8 border-b border-gray-50 flex items-center justify-between bg-slate-50/50 sticky top-0 z-10 backdrop-blur-sm">
+                        <header className="p-8 border-b border-white/10 flex items-center justify-between text-white sticky top-0 z-10" style={{ background: 'var(--admin-sidebar-bg, linear-gradient(168deg, #0C3F2E 0%, #07271D 52%, #041611 100%))' }}>
                             <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-[#FF5A00] rounded-2xl flex items-center justify-center text-white shadow-xl shadow-orange-500/20">
+                                <div className="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-white shadow-inner">
                                     <FiVideo size={24} />
                                 </div>
                                 <div>
-                                    <h3 className="font-black text-slate-800 text-xl uppercase tracking-tighter leading-none">
+                                    <h3 className="font-black text-white text-xl uppercase tracking-tighter leading-none">
                                         {isEditing ? "Modify Creation" : "New Showcase Video"}
                                     </h3>
-                                    <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1.5 leading-none">Media Studio</p>
+                                    <p className="text-[10px] text-white/75 font-bold uppercase tracking-widest mt-1.5 leading-none">Media Studio</p>
                                 </div>
                             </div>
                             <button
                                 onClick={() => setIsModalOpen(false)}
-                                className="p-3 bg-white border border-gray-100 rounded-2xl transition-all text-gray-400 hover:text-red-500 hover:shadow-lg shadow-sm"
+                                className="p-3 border border-white/25 bg-white/10 rounded-2xl transition-all text-white/85 hover:bg-white/20 hover:text-white"
                             >
                                 <FiX size={20} />
                             </button>
-                        </div>
+                        </header>
 
                         <form onSubmit={handleSubmit} className="p-8 space-y-8">
                             <div className="space-y-6">
@@ -470,13 +470,15 @@ const VideoManagement = () => {
                                 )}
                             </div>
 
-                            <button
-                                type="submit"
-                                disabled={uploading || thumbUploading || !currentVideo.videoId}
-                                className={`w-full py-5 rounded-[1.5rem] font-black text-sm uppercase tracking-[0.3em] transition-all shadow-2xl active:scale-[0.98] ${uploading || thumbUploading || !currentVideo.videoId ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-[#FF5A00] hover:bg-[#E94B00] text-white shadow-orange-900/20'}`}
-                            >
-                                {uploading || thumbUploading ? "Processing Media..." : isEditing ? "Save Refinements" : "Launch Showcase"}
-                            </button>
+                            <footer className="-mx-8 -mb-8 sticky bottom-0 border-t border-white/10 px-8 py-4" style={{ background: 'var(--admin-sidebar-bg, linear-gradient(168deg, #0C3F2E 0%, #07271D 52%, #041611 100%))' }}>
+                                <button
+                                    type="submit"
+                                    disabled={uploading || thumbUploading || !currentVideo.videoId}
+                                    className={`w-full py-4 rounded-[1.5rem] font-black text-sm uppercase tracking-[0.3em] transition-all shadow-2xl active:scale-[0.98] ${uploading || thumbUploading || !currentVideo.videoId ? 'bg-white/10 text-white/50 cursor-not-allowed' : 'bg-[#FF5A00] hover:bg-[#E94B00] text-white shadow-orange-900/20'}`}
+                                >
+                                    {uploading || thumbUploading ? "Processing Media..." : isEditing ? "Save Refinements" : "Launch Showcase"}
+                                </button>
+                            </footer>
                         </form>
                     </div>
                 </div>,

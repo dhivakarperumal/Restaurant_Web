@@ -9,6 +9,7 @@ import {
   Boxes, Plus, PhoneCall, HeartPulse, FolderKanban, CheckSquare,
   DollarSign, CalendarOff, BookOpen, GraduationCap, CalendarDays,
   CalendarClock, TrendingUp, Tag, UtensilsCrossed,
+  PartyPopper,
 } from "lucide-react";
 import api from "../api";
 import { useAuth } from "../PrivateRouter/AuthContext";
@@ -28,6 +29,8 @@ const pageInfo = {
   "/admin/orders/dining":            { title: "Dining Orders",             icon: UtensilsCrossed },
   "/admin/orders/cancelled":         { title: "Cancelled Orders",         icon: ShoppingCart },
   "/admin/orders":                  { title: "All Orders",                icon: ShoppingCart },
+  "/admin/event-orders":            { title: "Bulk & Event Orders",       icon: PartyPopper },
+  "/admin/reservations":            { title: "Reservations",               icon: CalendarDays },
   "/admin/kitchen-orders":          { title: "Kitchen Orders",            icon: UtensilsCrossed },
   "/admin/getorders":               { title: "Get Orders",             icon: ShoppingCart },
   "/admin/frames":                  { title: "Frames",                 icon: Boxes },

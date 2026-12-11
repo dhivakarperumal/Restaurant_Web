@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Clock3, LayoutGrid, List, MapPin, PackageCheck, RefreshCw, Search, UserRound, UtensilsCrossed, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock3, LayoutGrid, List, MapPin, PackageCheck, RefreshCw, Search, UserRound, UtensilsCrossed, X, XCircle } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import api, { BACKEND_BASE_URL } from '../api';
 import PageHeader from './PageHeader';
@@ -229,10 +229,6 @@ function CustomerOrdersPage({
   }
 
   const isCustomer = audience === 'customer';
-  const isAdminOrdersOrangePage = (audience === 'admin' && ['all', 'pickup', 'delivery', 'delivered', 'cancelled'].includes(view))
-    || (audience === 'chef' && view === 'delivery');
-  const useLightOrderSummary = (audience === 'admin' && ['all', 'pickup', 'delivery', 'delivered', 'cancelled'].includes(view))
-    || (audience === 'chef' && ['all', 'new', 'pickup', 'delivery', 'cancelled'].includes(view) && (showOrderFilters || showOrderSummaryCards));
   const showChefDeliveryTable = audience === 'chef' && view === 'delivery';
   const isChefHomeDeliveryOrders = showChefDeliveryTable && todayOnly;
   const canAssignDelivery = !isChefHomeDeliveryOrders
@@ -532,7 +528,7 @@ function CustomerOrdersPage({
         disabled={updatingOrder === order.order_number || order.payment_status === 'failed' || ['delivered', 'completed', 'cancelled'].includes(String(order.order_status || '').toLowerCase())}
         onChange={(event) => selectOrderStatus(order, event.target.value)}
         aria-label={`Update order ${order.order_number} status`}
-        className={`rounded-lg border border-[#d9ded8] bg-white px-2 py-1.5 text-xs font-semibold capitalize text-[#263830] disabled:opacity-50 ${isAdminOrdersOrangePage ? 'outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]' : ''}`}
+        className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold capitalize text-slate-800 outline-none transition focus:border-[#0A4731] focus:bg-white disabled:opacity-50"
       >
         {getAvailableStatusOptions(order).map((status) => (
           <option key={status.value} value={status.value}>{status.label}</option>
@@ -545,8 +541,8 @@ function CustomerOrdersPage({
     if (showDeliveryAssignmentModal && order.order_type === 'home_delivery') {
       return (
         <div className="min-w-40">
-          <p className="truncate font-semibold text-[#263830]">{order.assigned_partner_name || 'Not assigned'}</p>
-          {order.assigned_partner_phone && <p className="mt-0.5 text-[11px] text-[#68766e]">{order.assigned_partner_phone}</p>}
+          <p className="truncate font-semibold text-slate-900">{order.assigned_partner_name || 'Not assigned'}</p>
+          {order.assigned_partner_phone && <p className="mt-0.5 text-[11px] text-slate-500">{order.assigned_partner_phone}</p>}
         </div>
       );
     }
@@ -561,7 +557,7 @@ function CustomerOrdersPage({
           onChange={(event) => setAssignmentDrafts((current) => ({ ...current, [order.order_number]: event.target.value }))}
           disabled={loadingDeliveryPartners || updatingOrder === order.order_number}
           aria-label={`Choose delivery partner for order ${order.order_number}`}
-          className={`rounded-lg border border-[#d9ded8] bg-white px-2 py-1.5 text-xs text-[#263830] disabled:opacity-50 ${isAdminOrdersOrangePage ? 'outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]' : ''}`}
+          className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-800 outline-none transition focus:border-[#0A4731] focus:bg-white disabled:opacity-50"
         >
           <option value="">
             {loadingDeliveryPartners
@@ -576,9 +572,9 @@ function CustomerOrdersPage({
             </option>
           ))}
         </select>
-        {deliveryPartnersError && <span role="alert" className="text-xs text-red-700">{deliveryPartnersError}</span>}
+        {deliveryPartnersError && <span role="alert" className="text-xs text-rose-700">{deliveryPartnersError}</span>}
         {!loadingDeliveryPartners && !deliveryPartnersError && deliveryPartners.length === 0 && (
-          <span className="rounded bg-amber-50 px-2 py-1 text-xs font-medium text-amber-800 border border-amber-200">
+          <span className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-xs font-medium text-amber-800">
             No delivery partners are currently logged in.
           </span>
         )}
@@ -586,7 +582,7 @@ function CustomerOrdersPage({
           type="button"
           onClick={() => changeStatus(order, 'assigned', assignmentDrafts[order.order_number])}
           disabled={!assignmentDrafts[order.order_number] || loadingDeliveryPartners || updatingOrder === order.order_number}
-          className={`rounded-lg px-3 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-50 ${isAdminOrdersOrangePage ? 'bg-[#FF5A00] transition hover:bg-[#E94B00]' : 'bg-[#1a3c36]'}`}
+          className="rounded-xl bg-[#0A4731] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#083826] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {updatingOrder === order.order_number ? 'Assigning…' : 'Assign'}
         </button>
@@ -612,132 +608,136 @@ function CustomerOrdersPage({
   return (
     <>
       {isCustomer && <PageHeader title={title} />}
-      <main className="min-h-screen  p-2 sm:p-2 lg:p-2">
+      <main className="w-full p-1 sm:p-2">
       <div className="mx-auto max-w-[1500px] space-y-6">
-       
-
         {!isCustomer && showOrderSummary && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {[
-              { title: 'Total Orders', value: orders.length, icon: UtensilsCrossed, bg: 'bg-[#22c55e]', accent: '#f97316', iconBg: 'bg-orange-500', hint: 'All orders in view' },
-              { title: 'Pending / Active', value: (statusCounts['placed'] || 0) + (statusCounts['preparing'] || 0), icon: Clock3, bg: 'bg-[#f59e0b]', accent: '#10b981', iconBg: 'bg-emerald-500', hint: 'Placed & preparing' },
-              { title: 'Completed', value: (statusCounts['completed'] || 0) + (statusCounts['delivered'] || 0), icon: PackageCheck, bg: 'bg-[#3b82f6]', accent: '#3b82f6', iconBg: 'bg-blue-500', hint: 'Delivered or done' },
-              { title: 'Cancelled', value: statusCounts['cancelled'] || 0, icon: MapPin, bg: (statusCounts['cancelled'] || 0) > 0 ? 'bg-[#ef4444]' : 'bg-[#8b5cf6]', accent: '#ec4899', iconBg: 'bg-pink-500', hint: 'Cancelled orders' },
-            ].map(({ title: cardTitle, value, icon: Icon, bg, accent, iconBg, hint }, index) => (
+              {
+                title: 'Total Orders',
+                value: orders.length,
+                icon: UtensilsCrossed,
+                hint: 'All orders in view',
+                badge: 'All',
+                cardBg: 'linear-gradient(135deg, #1D4ED8 0%, #1E40AF 52%, #1E3A8A 100%)',
+                glowColor: 'rgba(147, 197, 253, 0.28)',
+                shadowColor: 'rgba(30, 58, 138, 0.36)',
+              },
+              {
+                title: 'Pending / Active',
+                value: (statusCounts['placed'] || 0) + (statusCounts['preparing'] || 0),
+                icon: Clock3,
+                hint: 'Placed & preparing',
+                badge: 'Active',
+                cardBg: 'linear-gradient(135deg, #B45309 0%, #92400E 52%, #78350F 100%)',
+                glowColor: 'rgba(252, 211, 77, 0.28)',
+                shadowColor: 'rgba(146, 64, 14, 0.34)',
+              },
+              {
+                title: 'Completed',
+                value: (statusCounts['completed'] || 0) + (statusCounts['delivered'] || 0),
+                icon: PackageCheck,
+                hint: 'Delivered or done',
+                badge: 'Done',
+                cardBg: 'linear-gradient(135deg, #047857 0%, #065F46 52%, #064E3B 100%)',
+                glowColor: 'rgba(110, 231, 183, 0.28)',
+                shadowColor: 'rgba(6, 78, 59, 0.36)',
+              },
+              {
+                title: 'Cancelled',
+                value: statusCounts['cancelled'] || 0,
+                icon: XCircle,
+                hint: 'Cancelled orders',
+                badge: 'Void',
+                cardBg: 'linear-gradient(135deg, #BE123C 0%, #9F1239 52%, #881337 100%)',
+                glowColor: 'rgba(253, 164, 175, 0.28)',
+                shadowColor: 'rgba(136, 19, 55, 0.36)',
+              },
+            ].map(({ title: cardTitle, value, icon: Icon, hint, badge, cardBg, glowColor, shadowColor }) => (
               <article
                 key={cardTitle}
-                className={useLightOrderSummary
-                  ? "group relative flex min-h-[194px] min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-5 shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)] sm:p-6"
-                  : `relative flex min-h-[140px] min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-transparent p-4 text-white shadow-[0_2px_10px_rgba(20,56,34,0.08)] sm:p-5 ${bg}`}
-                style={useLightOrderSummary ? { background: `linear-gradient(135deg, #ffffff 48%, ${accent}12 100%)` } : undefined}
+                className="group relative flex min-h-[144px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-4 text-white transition-all duration-300 hover:-translate-y-1 sm:p-5"
+                style={{ background: cardBg, boxShadow: `0 12px 26px -10px ${shadowColor}` }}
               >
-                {useLightOrderSummary ? (
-                  <>
-                    <div className="relative z-10 flex items-start justify-between gap-3">
-                      <div className="min-w-0 flex-1 pt-1">
-                        <h3 className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{cardTitle}</h3>
-                        <div className="mt-4 truncate text-[30px] font-black leading-none tracking-tight text-slate-900 sm:text-[34px]">{value}</div>
-                      </div>
-                      <span className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[18px] text-white shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)] ${iconBg}`}>
-                        <Icon size={27} strokeWidth={2.3} />
-                      </span>
-                    </div>
-                    <div className="relative z-10 mt-5 flex items-center gap-2 border-t border-slate-100/90 pt-3.5 text-xs">
-                      <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 text-[11px] font-bold text-emerald-600">Live</span>
-                      <span className="truncate text-xs font-medium text-slate-500">{hint}</span>
-                      <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} />
-                    </div>
-                    <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: accent }} />
-                    <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100" style={{ backgroundColor: accent }} />
-                  </>
-                ) : (
-                  <>
-                    <div className="relative z-10 flex items-start gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/20 shadow-sm">
-                        <Icon size={24} strokeWidth={2.2} className="text-white" />
-                      </div>
-                      <div className="mt-0.5 min-w-0 flex-1">
-                        <h3 className="mb-1 truncate text-[12px] font-semibold opacity-90">{cardTitle}</h3>
-                        <div className="text-[26px] font-extrabold leading-none tracking-tight">{value}</div>
-                      </div>
-                    </div>
-                    <div className="relative z-10 mt-5 flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-md bg-white/25 px-1.5 py-0.5 text-[11px] font-bold">↑ Live</span>
-                      <span className="truncate text-[11px] font-medium opacity-75">{hint}</span>
-                    </div>
-                    <div className="pointer-events-none absolute bottom-0 right-0 h-16 w-24 opacity-50">
-                      <svg viewBox="0 0 100 50" preserveAspectRatio="none" className="h-full w-full">
-                        <defs>
-                          <linearGradient id={`ordgrad-${index}`} x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.4" />
-                            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-                          </linearGradient>
-                        </defs>
-                        <path d="M0,50 L0,40 Q25,30 50,40 T100,20 L100,50 Z" fill={`url(#ordgrad-${index})`} />
-                        <path d="M0,40 Q25,30 50,40 T100,20" fill="none" stroke="#ffffff" strokeWidth="2.5" />
-                      </svg>
-                    </div>
-                  </>
-                )}
+                <div className="pointer-events-none absolute -right-7 -top-7 h-32 w-32 rounded-full blur-2xl transition-all duration-500 group-hover:scale-125" style={{ backgroundColor: glowColor }} />
+                <div className="pointer-events-none absolute -bottom-8 -left-8 h-24 w-24 rounded-full bg-white/10 blur-2xl" />
+                <div className="relative z-10 flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate text-[11px] font-bold uppercase tracking-wider text-white/80">{cardTitle}</h3>
+                    <div className="mt-2.5 truncate text-[26px] font-black leading-none tracking-tight text-white drop-shadow-sm sm:text-[30px]">{value}</div>
+                  </div>
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                    <Icon size={23} strokeWidth={2.2} />
+                  </span>
+                </div>
+                <div className="relative z-10 mt-4 flex items-center justify-between border-t border-white/15 pt-3 text-xs">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="inline-flex shrink-0 items-center rounded-full border border-white/20 bg-black/20 px-2.5 py-0.5 text-[11px] font-bold text-white/95 backdrop-blur-sm">
+                      {badge}
+                    </span>
+                    <span className="truncate font-medium text-white/85">{hint}</span>
+                  </div>
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
+                </div>
               </article>
             ))}
           </div>
         )}
 
         {showChefDeliveryTable && (
-          <div className="flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-[#e7e0d8] bg-white px-5 py-4 shadow-sm">
+          <div className="flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white px-5 py-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#a34f32]">Customer orders</p>
-              <h1 className="mt-1 font-serif text-2xl font-bold text-[#203129]">Home Delivery Orders</h1>
-              <p className="mt-1 text-sm text-[#7c8980]">Track and update home delivery order status.</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0A4731]">Customer orders</p>
+              <h1 className="mt-1 font-serif text-2xl font-bold text-slate-900">Home Delivery Orders</h1>
+              <p className="mt-1 text-sm text-slate-500">Track and update home delivery order status.</p>
             </div>
-            <span className="rounded-full bg-[#f4f2ed] px-3 py-1.5 text-xs font-bold text-[#34443b]">
+            <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700">
               {orders.length} {orders.length === 1 ? 'order' : 'orders'}
             </span>
           </div>
         )}
 
         {showOrderFilters && (
-          <section aria-label="Filter orders" className="flex flex-col gap-3 rounded-xl border border-[#e3e7e1] bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+          <section aria-label="Filter orders" className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] sm:flex-row sm:items-center sm:justify-between">
             <label className="relative block w-full sm:max-w-sm sm:flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a857d]" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="search"
                 value={searchTerm}
                 onChange={(event) => { setSearchTerm(event.target.value); setPage(1); }}
                 placeholder="Search order, customer, phone..."
                 aria-label="Search orders"
-                className={`h-[46px] w-full rounded-xl border border-[#dfe2e5] bg-white pl-11 pr-3 text-sm text-[#263830] outline-none placeholder:text-[#89938c] ${isAdminOrdersOrangePage ? 'focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]' : 'focus:border-[#6d9a79]'}`}
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#0A4731] focus:bg-white"
               />
             </label>
-            <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-              <span className="mr-1 whitespace-nowrap text-xs text-[#68766e]">{visibleOrders.length} of {orders.length}</span>
-              <select value={orderTypeFilter} onChange={(event) => { setOrderTypeFilter(event.target.value); setPage(1); }} aria-label="Filter orders by type" className={`h-[46px] rounded-xl border border-[#dfe2e5] bg-white px-3 text-sm text-[#263830] outline-none ${isAdminOrdersOrangePage ? 'focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]' : 'focus:border-[#6d9a79]'}`}>
+            <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
+              <span className="whitespace-nowrap rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{visibleOrders.length} of {orders.length}</span>
+              <select value={orderTypeFilter} onChange={(event) => { setOrderTypeFilter(event.target.value); setPage(1); }} aria-label="Filter orders by type" className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white">
                 <option value="all">All Types</option>
                 <option value="home_delivery">Home Delivery</option>
                 <option value="pickup">Pickup</option>
                 {includeKitchenOrders && <option value="dine-in">Dining</option>}
               </select>
-              <select value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }} aria-label="Filter orders by status" className={`h-[46px] rounded-xl border border-[#dfe2e5] bg-white px-3 text-sm text-[#263830] outline-none ${isAdminOrdersOrangePage ? 'focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]' : 'focus:border-[#6d9a79]'}`}>
+              <select value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }} aria-label="Filter orders by status" className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white">
                 <option value="all">All Status ({orders.length})</option>
                 {STATUS_OPTIONS
                   .filter((status) => !isAdminHomeDeliveryOrders || !['delivered', 'cancelled'].includes(status.value))
                   .map((status) => <option key={status.value} value={status.value}>{status.label} ({statusCounts[status.value]})</option>)}
               </select>
-              <select value={sortOrder} onChange={(event) => { setSortOrder(event.target.value); setPage(1); }} aria-label="Sort orders" className={`h-[46px] rounded-xl border border-[#dfe2e5] bg-white px-3 text-sm text-[#263830] outline-none ${isAdminOrdersOrangePage ? 'focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]' : 'focus:border-[#6d9a79]'}`}>
+              <select value={sortOrder} onChange={(event) => { setSortOrder(event.target.value); setPage(1); }} aria-label="Sort orders" className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white">
                 <option value="latest">Sort by: Latest</option>
                 <option value="oldest">Sort by: Oldest</option>
               </select>
-              <div className="flex h-[46px] overflow-hidden rounded-xl border border-[#dfe2e5] bg-white" role="group" aria-label="Orders view">
-                <button type="button" onClick={() => setLayout('table')} aria-label="Table view" aria-pressed={layout === 'table'} title="Table view" className={`grid w-11 place-items-center border-r border-[#dfe2e5] ${layout === 'table' ? (isAdminOrdersOrangePage ? 'bg-[#FF5A00] text-white' : 'bg-[#1a3c36] text-white') : `text-[#66736b] ${isAdminOrdersOrangePage ? 'hover:bg-orange-50 hover:text-[#FF5A00]' : 'hover:bg-gray-50'}`}`}><List size={16} /></button>
-                <button type="button" onClick={() => setLayout('card')} aria-label="Card view" aria-pressed={layout === 'card'} title="Card view" className={`grid w-11 place-items-center ${layout === 'card' ? (isAdminOrdersOrangePage ? 'bg-[#FF5A00] text-white' : 'bg-[#1a3c36] text-white') : `text-[#66736b] ${isAdminOrdersOrangePage ? 'hover:bg-orange-50 hover:text-[#FF5A00]' : 'hover:bg-gray-50'}`}`}><LayoutGrid size={16} /></button>
+              <div className="flex h-11 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="Orders view">
+                <button type="button" onClick={() => setLayout('table')} aria-label="Table view" aria-pressed={layout === 'table'} title="Table view" className={`grid w-11 place-items-center rounded-[10px] transition-colors ${layout === 'table' ? 'bg-[#0A4731] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}><List size={17} /></button>
+                <button type="button" onClick={() => setLayout('card')} aria-label="Card view" aria-pressed={layout === 'card'} title="Card view" className={`grid w-11 place-items-center rounded-[10px] transition-colors ${layout === 'card' ? 'bg-[#0A4731] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}><LayoutGrid size={17} /></button>
               </div>
               {showDeliveryAssignmentModal && (
                 <button
                   type="button"
                   onClick={() => openAssignmentModal(null)}
                   disabled={!assignableHomeDeliveryOrders.length}
-                  className="h-[46px] rounded-xl bg-[#FF5A00] px-4 text-sm font-bold text-white transition hover:bg-[#E94B00] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="admin-primary-button inline-flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Assign Delivery Partner
                 </button>
@@ -747,45 +747,62 @@ function CustomerOrdersPage({
         )}
 
         {error && (
-          <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          <div role="alert" className="rounded-2xl border border-rose-200 bg-white px-5 py-4 text-sm text-rose-700 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
             {error}
             <button type="button" onClick={() => fetchOrders(true)} className="ml-3 font-bold underline">Retry</button>
           </div>
         )}
 
         {loading ? (
-          <div className="rounded-2xl border border-[#e3e7e1] bg-white px-6 py-16 text-center text-sm text-[#68766e]">Loading customer orders…</div>
+          <div className="rounded-2xl border border-slate-200/90 bg-white px-6 py-16 text-center text-sm text-slate-500 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+            <RefreshCw className="mx-auto mb-2.5 h-7 w-7 animate-spin text-[#0A4731]" />
+            Loading customer orders…
+          </div>
         ) : visibleOrders.length === 0 ? (
-          <div className="rounded-2xl border border-[#e3e7e1] bg-white px-6 py-16 text-center">
-            <PackageCheck className="mx-auto h-10 w-10 text-[#a34f32]" />
-            <p className="mt-3 text-lg font-bold text-[#263830]">No orders to show</p>
-            <p className="mt-1 text-sm text-[#68766e]">New customer orders will appear here automatically.</p>
+          <div className="rounded-2xl border border-slate-200/90 bg-white px-6 py-16 text-center shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+              <PackageCheck className="h-7 w-7" />
+            </div>
+            <p className="mt-4 text-base font-bold text-slate-900">No orders to show</p>
+            <p className="mt-1 text-sm text-slate-500">New customer orders will appear here automatically.</p>
           </div>
         ) : (showOrderFilters || showChefDeliveryTable) && layout === 'table' ? (
-          <div className="overflow-hidden rounded-2xl border border-[#e3e7e1] bg-white shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px] text-left text-sm">
-                <thead className="bg-orange-50 text-xs uppercase tracking-wide text-orange-700 border-b border-orange-100">
-                  <tr>{['Order', 'Customer', 'Items', 'Type', 'Status', ...(canAssignDelivery ? ['Delivery Partner'] : []), 'Payment', 'Total', 'Placed'].map((heading) => <th key={heading} className="whitespace-nowrap px-4 py-4 font-bold">{heading}</th>)}</tr>
+                <thead className="border-b border-slate-200 bg-slate-50/90 text-[11px] uppercase tracking-wider text-slate-600">
+                  <tr>{['Order', 'Customer', 'Items', 'Type', 'Status', ...(canAssignDelivery ? ['Delivery Partner'] : []), 'Payment', 'Total', 'Placed'].map((heading) => <th key={heading} className="whitespace-nowrap px-4 py-3.5 font-bold">{heading}</th>)}</tr>
                 </thead>
-                <tbody className="divide-y divide-[#edf0eb]">
+                <tbody className="divide-y divide-slate-100">
                   {paginatedOrders.map((order) => (
-                    <tr key={`${order.is_kitchen_order ? 'kitchen' : 'customer'}-${order.order_number}`} className="hover:bg-[#fbfcfa]">
-                      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs font-bold text-[#263830]">{order.order_number}</td>
-                      <td className="px-4 py-3"><p className="font-semibold text-[#263830]">{order.customer_name}</p><p className="text-xs text-[#68766e]">{order.customer_phone}</p></td>
-                      <td className="max-w-56 px-4 py-3 text-xs text-[#435047]">{order.items.map((item) => `${item.product_name} ×${item.quantity}`).join(', ')}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[#435047]">{order.order_type === 'home_delivery' ? 'Home Delivery' : order.order_type === 'dine-in' ? 'Dining' : 'Pickup'}</td>
-                      <td className="px-4 py-3">
+                    <tr key={`${order.is_kitchen_order ? 'kitchen' : 'customer'}-${order.order_number}`} className="transition-colors hover:bg-slate-50/70">
+                      <td className="whitespace-nowrap px-4 py-3.5">
+                        <span className="inline-flex rounded-lg bg-[#0A4731]/10 px-2 py-0.5 font-mono text-xs font-bold text-[#0A4731]">{order.order_number}</span>
+                      </td>
+                      <td className="px-4 py-3.5"><p className="font-semibold text-slate-900">{order.customer_name}</p><p className="text-xs text-slate-500">{order.customer_phone}</p></td>
+                      <td className="max-w-56 px-4 py-3.5 text-xs text-slate-600">{order.items.map((item) => `${item.product_name} ×${item.quantity}`).join(', ')}</td>
+                      <td className="whitespace-nowrap px-4 py-3.5">
+                        <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${
+                          order.order_type === 'home_delivery'
+                            ? 'bg-sky-50 text-sky-700 ring-sky-600/20'
+                            : order.order_type === 'dine-in'
+                              ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20'
+                              : 'bg-amber-50 text-amber-800 ring-amber-600/20'
+                        }`}>
+                          {order.order_type === 'home_delivery' ? 'Home Delivery' : order.order_type === 'dine-in' ? 'Dining' : 'Pickup'}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3.5">
                         {order.is_kitchen_order ? (
-                          <span className="whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800">{order.kitchen_status}</span>
+                          <span className="whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-600/20">{order.kitchen_status}</span>
                         ) : (
                           renderOrderStatusControl(order)
                         )}
                       </td>
-                      {canAssignDelivery && <td className="px-4 py-3 text-xs text-[#435047]">{renderPartnerAssignment(order)}</td>}
-                      <td className="whitespace-nowrap px-4 py-3 text-xs capitalize text-[#435047]">{order.payment_method} · {order.payment_status}</td>
-                      <td className="whitespace-nowrap px-4 py-3 font-bold text-[#263830]">₹{Number(order.total_amount).toFixed(2)}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-xs text-[#68766e]">{formatDate(order.created_at)}</td>
+                      {canAssignDelivery && <td className="px-4 py-3.5 text-xs text-slate-600">{renderPartnerAssignment(order)}</td>}
+                      <td className="whitespace-nowrap px-4 py-3.5 text-xs capitalize text-slate-600">{order.payment_method} · {order.payment_status}</td>
+                      <td className="whitespace-nowrap px-4 py-3.5 font-bold text-slate-900">₹{Number(order.total_amount).toFixed(2)}</td>
+                      <td className="whitespace-nowrap px-4 py-3.5 text-xs text-slate-500">{formatDate(order.created_at)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -794,98 +811,113 @@ function CustomerOrdersPage({
           </div>
         ) : (
           <div className={`grid gap-5 ${showOrderFilters ? 'md:grid-cols-2' : 'xl:grid-cols-2'}`}>
-            {paginatedOrders.map((order) => (
-              <article key={`${order.is_kitchen_order ? 'kitchen' : 'customer'}-${order.order_number}`} className="overflow-hidden rounded-2xl border border-[#e3e7e1] bg-white shadow-sm">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#edf0eb] p-5">
-                  <div className="min-w-0">
-                    <p className="break-all font-mono text-sm font-bold text-[#263830]">{order.order_number}</p>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs text-[#768078]">
-                      <Clock3 size={13} /> {formatDate(order.created_at)}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 flex-col items-end gap-2">
-                    <span className={`rounded-full px-3 py-1 text-xs font-bold ${
-                      ['cancelled'].includes(order.order_status) ? 'bg-rose-50 text-rose-700'
-                        : ['completed', 'delivered'].includes(order.order_status) ? 'bg-emerald-50 text-emerald-700'
-                          : ['assigned', 'ready'].includes(order.order_status) ? 'bg-blue-50 text-blue-700'
-                            : 'bg-amber-50 text-amber-800'
-                    }`}>
-                      {order.is_kitchen_order ? order.kitchen_status : formatStatus(order.order_status)}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="grid gap-4 p-5 sm:grid-cols-2">
-                  <div>
-                    <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#879088]"><UserRound size={14} /> Customer</p>
-                    <p className="text-sm font-bold text-[#263830]">{order.customer_name}</p>
-                    <p className="mt-1 text-sm text-[#68766e]">{order.customer_phone}</p>
-                    {order.customer_email && <p className="mt-1 break-all text-sm text-[#68766e]">{order.customer_email}</p>}
-                  </div>
-                  <div>
-                    <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#879088]">
-                      <MapPin size={14} /> {order.is_kitchen_order ? 'Dining table' : order.order_type === 'pickup' ? 'Pickup' : 'Home Delivery address'}
-                    </p>
-                    {order.is_kitchen_order ? (
-                      <p className="text-sm leading-6 text-[#435047]">
-                        Table {order.table_number}{order.bill_number ? ` · Bill ${order.bill_number}` : ''} · Round {order.round_number}
-                      </p>
-                    ) : order.address ? (
-                      <p className="text-sm leading-6 text-[#435047]">
-                        {[order.address.address_line, order.address.area_locality, order.address.landmark, order.address.city, order.address.state, order.address.pincode].filter(Boolean).join(', ')}
-                      </p>
-                    ) : (
-                      <p className="text-sm text-[#68766e]">Customer pickup</p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="space-y-3 border-t border-[#edf0eb] px-5 py-4">
-                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#879088]"><UtensilsCrossed size={14} /> Items</p>
-                  {order.items.map((item) => (
-                    <div key={`${order.order_number}-${item.food_id}`} className="flex items-center gap-3">
-                      {item.product_image ? (
-                        <img src={imageUrl(item.product_image)} alt="" className="h-12 w-12 rounded-lg object-cover" />
-                      ) : (
-                        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#f4f2ed] text-[#a34f32]"><UtensilsCrossed size={18} /></div>
-                      )}
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-[#263830]">{item.product_name}</p>
-                        <p className="text-xs text-[#7a857d]">
-                          {item.portion_size ? `${item.portion_size} · ` : ''}Qty {item.quantity}
-                          {Array.isArray(item.selected_addons) && item.selected_addons.length > 0
-                            ? ` · ${item.selected_addons.join(', ')}`
-                            : ''}
-                        </p>
-                        {Object.entries(item.selected_customizations || {}).flatMap(([group, selection]) => {
-                          const options = Array.isArray(selection) ? selection : selection ? [selection] : [];
-                          return options.map((option) => (
-                            <p key={`${group}-${option}`} className="mt-0.5 text-xs text-[#7a857d]">
-                              {group === '__custom_request__' ? 'Custom request' : group}: {option}
-                            </p>
-                          ));
-                        })}
-                        {item.cooking_notes && <p className="mt-0.5 text-xs italic text-[#7a857d]">Note: {item.cooking_notes}</p>}
+            {paginatedOrders.map((order) => {
+              const normalizedStatus = String(order.order_status || '').toLowerCase();
+              const statusAccent = ['cancelled'].includes(normalizedStatus)
+                ? { bar: 'from-rose-500 to-pink-500', pill: 'bg-rose-50 text-rose-700 ring-rose-600/20' }
+                : ['completed', 'delivered'].includes(normalizedStatus)
+                  ? { bar: 'from-emerald-500 to-teal-500', pill: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20' }
+                  : ['assigned', 'accepted', 'reached_pickup', 'picked_up', 'out_for_delivery', 'reached_customer', 'ready'].includes(normalizedStatus)
+                    ? { bar: 'from-blue-600 to-indigo-500', pill: 'bg-blue-50 text-blue-700 ring-blue-600/20' }
+                    : { bar: 'from-amber-500 to-orange-500', pill: 'bg-amber-50 text-amber-800 ring-amber-600/20' };
+              const typeBadge = order.order_type === 'home_delivery'
+                ? { label: 'Home Delivery', cls: 'bg-sky-50 text-sky-700 ring-sky-600/20' }
+                : order.order_type === 'dine-in'
+                  ? { label: 'Dining', cls: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20' }
+                  : { label: 'Pickup', cls: 'bg-amber-50 text-amber-800 ring-amber-600/20' };
+              return (
+              <article key={`${order.is_kitchen_order ? 'kitchen' : 'customer'}-${order.order_number}`} className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_20px_-8px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_18px_36px_-12px_rgba(15,23,42,0.14)]">
+                <div className={`h-1.5 w-full bg-gradient-to-r ${statusAccent.bar}`} />
+                <div className="flex flex-1 flex-col">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 p-5">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-lg bg-[#0A4731] px-2.5 py-1 font-mono text-xs font-bold text-white shadow-sm">{order.order_number}</span>
+                        <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${typeBadge.cls}`}>{typeBadge.label}</span>
                       </div>
-                      <p className="shrink-0 text-sm font-semibold text-[#263830]">₹{Number(item.total_price).toFixed(2)}</p>
+                      <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
+                        <Clock3 size={13} className="text-slate-400" /> {formatDate(order.created_at)}
+                      </p>
                     </div>
-                  ))}
+                    <div className="flex shrink-0 flex-col items-end gap-2">
+                      <span className={`rounded-full px-3 py-1 text-xs font-bold ring-1 ring-inset ${statusAccent.pill}`}>
+                        {order.is_kitchen_order ? order.kitchen_status : formatStatus(order.order_status)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="grid gap-3.5 p-5 sm:grid-cols-2">
+                    <div className="rounded-xl border border-slate-100 bg-slate-50/90 p-3.5">
+                      <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400"><UserRound size={13} /> Customer</p>
+                      <p className="text-sm font-bold text-slate-900">{order.customer_name}</p>
+                      <p className="mt-0.5 text-xs text-slate-600">{order.customer_phone}</p>
+                      {order.customer_email && <p className="mt-0.5 break-all text-xs text-slate-500">{order.customer_email}</p>}
+                    </div>
+                    <div className="rounded-xl border border-slate-100 bg-slate-50/90 p-3.5">
+                      <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <MapPin size={13} /> {order.is_kitchen_order ? 'Dining table' : order.order_type === 'pickup' ? 'Pickup' : 'Home Delivery address'}
+                      </p>
+                      {order.is_kitchen_order ? (
+                        <p className="text-xs leading-5 text-slate-700">
+                          Table {order.table_number}{order.bill_number ? ` · Bill ${order.bill_number}` : ''} · Round {order.round_number}
+                        </p>
+                      ) : order.address ? (
+                        <p className="text-xs leading-5 text-slate-700">
+                          {[order.address.address_line, order.address.area_locality, order.address.landmark, order.address.city, order.address.state, order.address.pincode].filter(Boolean).join(', ')}
+                        </p>
+                      ) : (
+                        <p className="text-xs font-medium text-slate-600">Customer pickup at counter</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5 border-t border-slate-100 px-5 py-4">
+                    <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400"><UtensilsCrossed size={13} /> Items ({order.items.length})</p>
+                    {order.items.map((item) => (
+                      <div key={`${order.order_number}-${item.food_id}`} className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/60 p-2.5">
+                        {item.product_image ? (
+                          <img src={imageUrl(item.product_image)} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover ring-1 ring-slate-200/70" />
+                        ) : (
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white text-[#0A4731] ring-1 ring-slate-200/70"><UtensilsCrossed size={17} /></div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-semibold text-slate-900">{item.product_name}</p>
+                          <p className="text-xs text-slate-500">
+                            {item.portion_size ? `${item.portion_size} · ` : ''}Qty {item.quantity}
+                            {Array.isArray(item.selected_addons) && item.selected_addons.length > 0
+                              ? ` · ${item.selected_addons.join(', ')}`
+                              : ''}
+                          </p>
+                          {Object.entries(item.selected_customizations || {}).flatMap(([group, selection]) => {
+                            const options = Array.isArray(selection) ? selection : selection ? [selection] : [];
+                            return options.map((option) => (
+                              <p key={`${group}-${option}`} className="mt-0.5 text-xs text-slate-500">
+                                {group === '__custom_request__' ? 'Custom request' : group}: {option}
+                              </p>
+                            ));
+                          })}
+                          {item.cooking_notes && <p className="mt-0.5 text-xs italic text-slate-500">Note: {item.cooking_notes}</p>}
+                        </div>
+                        <p className="shrink-0 font-mono text-sm font-bold text-slate-900">₹{Number(item.total_price).toFixed(2)}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
-                <footer className="flex flex-col gap-4 border-t border-[#edf0eb] bg-[#fafbf9] p-5 sm:flex-row sm:items-center sm:justify-between">
+                <footer className="flex flex-col gap-4 border-t border-slate-100 bg-slate-50/70 p-5 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-xs text-[#7a857d]">
+                    <p className="text-xs font-medium text-slate-500">
                       {String(order.payment_method).toUpperCase()} · Payment {order.payment_status}
                     </p>
-                    <p className="mt-1 text-lg font-extrabold text-[#263830]">₹{Number(order.total_amount).toFixed(2)}</p>
+                    <p className="mt-1 font-mono text-lg font-black text-slate-900">₹{Number(order.total_amount).toFixed(2)}</p>
                   </div>
                   {!isCustomer && !order.is_kitchen_order && (
-                    <div className="text-xs font-semibold text-[#68766e]">
-                      <span className="mb-1 block">Update order</span>
+                    <div className="text-xs font-semibold text-slate-600">
+                      <span className="mb-1 block text-[11px] uppercase tracking-wider text-slate-400">Update order</span>
                       {renderOrderStatusControl(order)}
                       {canAssignDelivery && order.order_type === 'home_delivery' && (
-                        <div className="mt-2 text-xs text-[#68766e]">
-                          <span className="mb-1 block">Delivery partner</span>
+                        <div className="mt-2 text-xs text-slate-600">
+                          <span className="mb-1 block text-[11px] uppercase tracking-wider text-slate-400">Delivery partner</span>
                           {renderPartnerAssignment(order)}
                         </div>
                       )}
@@ -893,12 +925,13 @@ function CustomerOrdersPage({
                   )}
                 </footer>
               </article>
-            ))}
+              );
+            })}
           </div>
         )}
         {!loading && !error && visibleOrders.length > 0 && (
-          <nav aria-label="Order pages" className="flex flex-col gap-3 rounded-xl border border-[#e1ded8] bg-white px-4 py-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-[#68766e]">
+          <nav aria-label="Order pages" className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-slate-600">
               Showing {pageOffset + 1}-{Math.min(pageOffset + pageSize, visibleOrders.length)} of {visibleOrders.length} orders
             </p>
             <div className="flex items-center gap-2">
@@ -906,18 +939,18 @@ function CustomerOrdersPage({
                 type="button"
                 onClick={() => setPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
-                className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#dfe2e5] bg-white px-3 text-sm font-medium text-[#34443b] transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ChevronLeft size={16} /> Previous
               </button>
-              <span className="min-w-20 text-center text-sm font-medium text-[#34443b]">
+              <span className="min-w-20 text-center text-sm font-semibold text-slate-700">
                 {currentPage} / {pageCount}
               </span>
               <button
                 type="button"
                 onClick={() => setPage(Math.min(pageCount, currentPage + 1))}
                 disabled={currentPage === pageCount}
-                className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#dfe2e5] bg-white px-3 text-sm font-medium text-[#34443b] transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Next <ChevronRight size={16} />
               </button>
@@ -965,7 +998,7 @@ function CustomerOrdersPage({
                 <select
                   value={selectedAssignmentOrder?.order_number || ''}
                   onChange={(event) => selectAssignmentOrder(event.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 outline-none focus:border-[#FF5A00] focus:ring-2 focus:ring-orange-100"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-800 outline-none transition focus:border-[#0A4731] focus:bg-white"
                 >
                   <option value="" disabled>Select an order</option>
                   {assignmentOrders.map((order) => (
@@ -976,8 +1009,8 @@ function CustomerOrdersPage({
                 </select>
               </label>
               {selectedAssignmentOrder?.assigned_delivery_partner_id && (
-                <div className="mb-4 rounded-xl border border-orange-100 bg-orange-50/70 px-3.5 py-3">
-                  <p className="text-[11px] font-bold uppercase tracking-wide text-orange-700">Currently assigned</p>
+                <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-3">
+                  <p className="text-[11px] font-bold uppercase tracking-wide text-[#0A4731]">Currently assigned</p>
                   <p className="mt-1 font-semibold text-slate-800">{selectedAssignmentOrder.assigned_partner_name || 'Delivery partner'}</p>
                   {selectedAssignmentOrder.assigned_partner_phone && <p className="mt-0.5 text-sm text-slate-600">{selectedAssignmentOrder.assigned_partner_phone}</p>}
                 </div>
@@ -991,12 +1024,12 @@ function CustomerOrdersPage({
                   onChange={(event) => setPartnerSearch(event.target.value)}
                   placeholder="Search by name or phone number"
                   aria-label="Search delivery partners"
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#FF5A00] focus:ring-2 focus:ring-orange-100"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#0A4731] focus:bg-white"
                 />
               </label>
 
               {deliveryPartnersError && (
-                <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                <div role="alert" className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
                   <p>{deliveryPartnersError}</p>
                   <button type="button" onClick={() => { setLoadingDeliveryPartners(true); fetchDeliveryPartners(); }} className="mt-1 font-bold underline">Retry loading partners</button>
                 </div>
@@ -1033,9 +1066,9 @@ function CustomerOrdersPage({
                         className={`flex items-center gap-3 rounded-xl border p-3 transition ${
                           available ? 'cursor-pointer' : 'cursor-not-allowed opacity-65'
                         } ${
-                          isSelected ? 'border-[#FF5A00] bg-orange-50/70 ring-1 ring-[#FF5A00]/20' : 'border-slate-200'
+                          isSelected ? 'border-[#0A4731] bg-emerald-50/70 ring-1 ring-[#0A4731]/20' : 'border-slate-200'
                         } ${
-                          available && !isSelected ? 'hover:border-orange-200 hover:bg-slate-50' : ''
+                          available && !isSelected ? 'hover:border-slate-300 hover:bg-slate-50' : ''
                         }`}
                       >
                         <input
@@ -1045,12 +1078,12 @@ function CustomerOrdersPage({
                           checked={isSelected}
                           onChange={() => { setSelectedPartnerId(partner.employee_id); setAssignmentError(''); }}
                           disabled={!available}
-                          className="h-4 w-4 accent-[#FF5A00]"
+                          className="h-4 w-4 accent-[#0A4731]"
                         />
                         {partner.profile_photo ? (
                           <img src={imageUrl(partner.profile_photo)} alt="" className="h-11 w-11 shrink-0 rounded-full object-cover" />
                         ) : (
-                          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-orange-100 text-sm font-bold text-orange-700">
+                          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0A4731]/10 text-sm font-bold text-[#0A4731]">
                             {(partner.full_name || 'D').charAt(0).toUpperCase()}
                           </span>
                         )}
@@ -1068,7 +1101,7 @@ function CustomerOrdersPage({
                   })}
                 </div>
               )}
-              {assignmentError && <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{assignmentError}</p>}
+              {assignmentError && <p role="alert" className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{assignmentError}</p>}
             </div>
 
             <footer className="flex flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
@@ -1076,7 +1109,7 @@ function CustomerOrdersPage({
                 type="button"
                 onClick={closeAssignmentModal}
                 disabled={Boolean(updatingOrder)}
-                className="h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50"
+                className="h-10 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -1090,7 +1123,7 @@ function CustomerOrdersPage({
                   || loadingDeliveryPartners
                   || Boolean(updatingOrder)
                 }
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#FF5A00] px-5 text-sm font-bold text-white transition hover:bg-[#E94B00] disabled:cursor-not-allowed disabled:opacity-50"
+                className="admin-primary-button inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {updatingOrder === selectedAssignmentOrder?.order_number && <RefreshCw size={15} className="animate-spin" />}
                 {updatingOrder === selectedAssignmentOrder?.order_number ? 'Assigning…' : 'Assign Delivery Partner'}

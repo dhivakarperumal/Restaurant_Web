@@ -378,14 +378,14 @@ export default function AdminEventOrders() {
   }, [orders, activeStatus, searchTerm, sortBy]);
 
   return (
-    <main className="min-h-screen p-4 md:p-2 lg:p-2">
+    <main className="w-full p-1 sm:p-2">
       <div className="mx-auto max-w-[1500px] space-y-6">
         {/* Header */}
-        <header className="flex flex-wrap items-end justify-between gap-4">
+        <header className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white px-5 py-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#a34f32]">Front of house</p>
-            <h1 className="mt-1 font-serif text-3xl font-bold text-[#203129]">Bulk &amp; Event Orders</h1>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0A4731]">Front of house</p>
+            <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Bulk &amp; Event Orders</h1>
+            <p className="mt-1 text-sm text-slate-500">
               Review catering requests, send discounted quotations, and track order approvals.
             </p>
           </div>
@@ -394,78 +394,136 @@ export default function AdminEventOrders() {
             onClick={() => fetchEventOrders(true)}
             disabled={loading}
             aria-label="Refresh event orders"
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#dfe2e5] bg-white px-4 text-sm font-semibold text-[#34443b] transition hover:bg-slate-50 disabled:opacity-50"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-white disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
           </button>
         </header>
 
-        {/* Top Summary Cards (matching AdminReservations) */}
-        <section aria-label="Event order status summaries" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6">
+        {/* Top Summary Cards */}
+        <section aria-label="Event order status summaries" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {[
-            { status: "All", label: "All Orders", caption: "Every catering booking", icon: PartyPopper, accent: "#f97316", iconBg: "bg-orange-500" },
-            { status: "Pending", label: "Pending Review", caption: "Waiting for quotation", icon: Clock3, accent: "#10b981", iconBg: "bg-emerald-500" },
-            { status: "Quotation Sent", label: "Quotation Sent", caption: "Awaiting customer approval", icon: Send, accent: "#3b82f6", iconBg: "bg-blue-500" },
-            { status: "Confirmed", label: "Confirmed", caption: "Quote accepted & booked", icon: CheckCircle2, accent: "#ec4899", iconBg: "bg-pink-500" },
-            { status: "Preparing", label: "In Kitchen", caption: "Cooking & preparation", icon: Utensils, accent: "#8b5cf6", iconBg: "bg-violet-500" },
-            { status: "Completed", label: "Completed", caption: "Delivered & settled", icon: CheckCircle2, accent: "#06b6d4", iconBg: "bg-cyan-500" },
-          ].map(({ status, label, caption, icon: Icon, accent, iconBg }) => (
-            <button
-              key={status}
-              type="button"
-              aria-pressed={activeStatus === status}
-              onClick={() => setActiveStatus(status === "All" || activeStatus === status ? "All" : status)}
-              className={`group relative flex min-h-[174px] min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border bg-white p-4 text-left shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)] sm:p-5 ${
-                activeStatus === status ? "border-slate-300 ring-2 ring-offset-2" : "border-slate-200/90"
-              }`}
-              style={{
-                background: `linear-gradient(135deg, #ffffff 48%, ${accent}12 100%)`,
-                ...(activeStatus === status ? { '--tw-ring-color': accent } : {}),
-              }}
-            >
-              <div className="relative z-10 flex items-start justify-between gap-2.5">
-                <div className="min-w-0 flex-1 pt-1">
-                  <h2 className="mb-1 truncate text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500">{label}</h2>
-                  <div className="text-[27px] font-black leading-none tracking-tight text-slate-900">{counts[status] || 0}</div>
+            {
+              status: "All",
+              label: "All Orders",
+              caption: "Every booking",
+              badge: "All",
+              icon: PartyPopper,
+              cardBg: "linear-gradient(135deg, #1D4ED8 0%, #1E40AF 52%, #1E3A8A 100%)",
+              glowColor: "rgba(147, 197, 253, 0.28)",
+              shadowColor: "rgba(30, 58, 138, 0.36)",
+            },
+            {
+              status: "Pending",
+              label: "Pending Review",
+              caption: "Needs quotation",
+              badge: "Review",
+              icon: Clock3,
+              cardBg: "linear-gradient(135deg, #B45309 0%, #92400E 52%, #78350F 100%)",
+              glowColor: "rgba(252, 211, 77, 0.28)",
+              shadowColor: "rgba(146, 64, 14, 0.34)",
+            },
+            {
+              status: "Quotation Sent",
+              label: "Quotation Sent",
+              caption: "Awaiting reply",
+              badge: "Quoted",
+              icon: Send,
+              cardBg: "linear-gradient(135deg, #4338CA 0%, #3730A3 52%, #312E81 100%)",
+              glowColor: "rgba(165, 180, 252, 0.28)",
+              shadowColor: "rgba(49, 46, 129, 0.36)",
+            },
+            {
+              status: "Confirmed",
+              label: "Confirmed",
+              caption: "Quote accepted",
+              badge: "Booked",
+              icon: CheckCircle2,
+              cardBg: "linear-gradient(135deg, #047857 0%, #065F46 52%, #064E3B 100%)",
+              glowColor: "rgba(110, 231, 183, 0.28)",
+              shadowColor: "rgba(6, 78, 59, 0.36)",
+            },
+            {
+              status: "Preparing",
+              label: "In Kitchen",
+              caption: "Cooking active",
+              badge: "Prep",
+              icon: Utensils,
+              cardBg: "linear-gradient(135deg, #6D28D9 0%, #5B21B6 52%, #4C1D95 100%)",
+              glowColor: "rgba(196, 181, 253, 0.28)",
+              shadowColor: "rgba(91, 33, 182, 0.34)",
+            },
+            {
+              status: "Completed",
+              label: "Completed",
+              caption: "Delivered & settled",
+              badge: "Done",
+              icon: CheckCircle2,
+              cardBg: "linear-gradient(135deg, #0F766E 0%, #115E59 52%, #134E4A 100%)",
+              glowColor: "rgba(94, 234, 212, 0.28)",
+              shadowColor: "rgba(17, 94, 89, 0.36)",
+            },
+          ].map(({ status, label, caption, badge, icon: Icon, cardBg, glowColor, shadowColor }) => {
+            const isSelected = activeStatus === status;
+            return (
+              <button
+                key={status}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setActiveStatus(status === "All" || activeStatus === status ? "All" : status)}
+                className={`group relative flex min-h-[142px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-4 text-left text-white transition-all duration-300 hover:-translate-y-1 ${
+                  isSelected ? "border-white/70 ring-2 ring-[#0A4731] ring-offset-2" : "border-white/15"
+                }`}
+                style={{ background: cardBg, boxShadow: `0 12px 26px -10px ${shadowColor}` }}
+              >
+                <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full blur-2xl transition-all duration-500 group-hover:scale-125" style={{ backgroundColor: glowColor }} />
+                <div className="pointer-events-none absolute -bottom-8 -left-8 h-20 w-20 rounded-full bg-white/10 blur-2xl" />
+                <div className="relative z-10 flex w-full items-start justify-between gap-2.5">
+                  <div className="min-w-0 flex-1">
+                    <h2 className="truncate text-[10px] font-bold uppercase tracking-wider text-white/80">{label}</h2>
+                    <div className="mt-2.5 truncate text-[25px] font-black leading-none tracking-tight text-white drop-shadow-sm">{counts[status] || 0}</div>
+                  </div>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                    <Icon size={21} strokeWidth={2.2} />
+                  </span>
                 </div>
-                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] text-white shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)] sm:h-[52px] sm:w-[52px] ${iconBg}`}>
-                  <Icon size={24} strokeWidth={2.3} />
-                </span>
-              </div>
-              <div className="relative z-10 mt-4 flex items-center gap-2 border-t border-slate-100/90 pt-3 text-[11px]">
-                <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 font-bold text-emerald-600">Live</span>
-                <span className="truncate font-medium text-slate-500">{caption}</span>
-                <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} />
-              </div>
-              <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: accent }} />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100" style={{ backgroundColor: accent }} />
-            </button>
-          ))}
+                <div className="relative z-10 mt-3.5 flex w-full items-center justify-between border-t border-white/15 pt-2.5 text-[11px]">
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <span className="inline-flex shrink-0 items-center rounded-full border border-white/20 bg-black/20 px-2 py-0.5 text-[10px] font-bold text-white/95 backdrop-blur-sm">
+                      {isSelected ? "Active" : badge}
+                    </span>
+                    <span className="truncate font-medium text-white/85">{caption}</span>
+                  </div>
+                  <span className={`h-2 w-2 shrink-0 rounded-full ${isSelected ? "bg-white ring-2 ring-white/50" : "bg-white/80"}`} />
+                </div>
+              </button>
+            );
+          })}
         </section>
 
         {/* Filter bar: Search, Status, Sort, View Toggle */}
-        <div className="flex flex-col gap-3 rounded-xl border border-[#e1ded8] bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] sm:flex-row sm:items-center sm:justify-between">
           <label className="relative block w-full sm:max-w-sm sm:flex-1">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a857d]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
               placeholder="Search reference, customer, phone, event, venue..."
               aria-label="Search bulk orders"
-              className="h-[46px] w-full rounded-xl border border-[#dfe2e5] bg-[#faf9f8] pl-11 pr-3 text-sm text-[#2d3830] outline-none placeholder:text-[#89938c] focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#0A4731] focus:bg-white"
             />
           </label>
-          <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-            <span className="mr-1 text-xs text-gray-500">
+          <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
+            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
               {filteredOrders.length} of {orders.length}
             </span>
             <select
               value={activeStatus}
               onChange={(event) => setActiveStatus(event.target.value)}
               aria-label="Filter orders by status"
-              className="h-[46px] rounded-xl border border-[#dfe2e5] bg-white px-3 text-sm text-[#34443b] outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]"
+              className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white"
             >
               {STATUS_OPTIONS.map((status) => (
                 <option key={status} value={status}>
@@ -477,24 +535,24 @@ export default function AdminEventOrders() {
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value)}
               aria-label="Sort bulk orders"
-              className="h-[46px] rounded-xl border border-[#dfe2e5] bg-white px-3 text-sm text-[#34443b] outline-none focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]"
+              className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white"
             >
               <option value="latest">Sort by: Latest Created</option>
               <option value="soonest">Sort by: Event Date (Soonest)</option>
               <option value="amount_high">Sort by: Amount (High to Low)</option>
             </select>
-            <div className="flex h-[46px] overflow-hidden rounded-xl border border-[#dfe2e5] bg-white" role="group" aria-label="Order view mode">
+            <div className="flex h-11 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="Order view mode">
               <button
                 type="button"
                 onClick={() => setViewMode("table")}
                 aria-label="Table view"
                 aria-pressed={viewMode === "table"}
                 title="Table view"
-                className={`grid w-11 place-items-center border-r border-[#dfe2e5] ${
-                  viewMode === "table" ? "bg-[#FF5A00] text-white" : "text-[#66736b] hover:bg-orange-50 hover:text-[#FF5A00]"
+                className={`grid w-11 place-items-center rounded-[10px] transition-colors ${
+                  viewMode === "table" ? "bg-[#0A4731] text-white shadow-sm" : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                <List size={16} />
+                <List size={17} />
               </button>
               <button
                 type="button"
@@ -502,11 +560,11 @@ export default function AdminEventOrders() {
                 aria-label="Card view"
                 aria-pressed={viewMode === "card"}
                 title="Card view"
-                className={`grid w-11 place-items-center ${
-                  viewMode === "card" ? "bg-[#FF5A00] text-white" : "text-[#66736b] hover:bg-orange-50 hover:text-[#FF5A00]"
+                className={`grid w-11 place-items-center rounded-[10px] transition-colors ${
+                  viewMode === "card" ? "bg-[#0A4731] text-white shadow-sm" : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                <LayoutGrid size={16} />
+                <LayoutGrid size={17} />
               </button>
             </div>
           </div>
@@ -514,86 +572,89 @@ export default function AdminEventOrders() {
 
         {/* Content Section: Loading, Empty, Table, or Card View */}
         {loading && orders.length === 0 ? (
-          <div className="rounded-2xl border border-[#e7e0d8] bg-white p-16 text-center text-sm text-gray-500 shadow-sm">
-            <RefreshCw className="mx-auto mb-2 h-8 w-8 animate-spin text-[#1a3c36]" />
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-16 text-center text-sm text-slate-500 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+            <RefreshCw className="mx-auto mb-2.5 h-8 w-8 animate-spin text-[#0A4731]" />
             Loading bulk catering orders...
           </div>
         ) : filteredOrders.length === 0 ? (
-          <div className="rounded-2xl border-2 border-dashed border-[#e6ddd1] bg-[#faf9f8] py-16 text-center shadow-sm">
-            <PartyPopper className="mx-auto h-12 w-12 text-[#8a8a8a]" />
-            <h2 className="mt-3 text-base font-bold text-[#333]">
+          <div className="rounded-2xl border border-slate-200/90 bg-white py-16 text-center shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+              <PartyPopper className="h-7 w-7" />
+            </div>
+            <h2 className="mt-4 text-base font-bold text-slate-900">
               {activeStatus === "All" ? "No bulk or event orders found" : `No ${activeStatus.toLowerCase()} orders`}
             </h2>
-            <p className="mt-1 text-xs text-[#888]">Customer bulk requests will appear here.</p>
+            <p className="mt-1 text-xs text-slate-500">Customer bulk requests will appear here.</p>
           </div>
         ) : viewMode === "table" ? (
-          /* Table View with Gold Header matching AdminReservations */
-          <div className="overflow-x-auto rounded-2xl border border-[#e7e0d8] bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
             <table className="w-full min-w-[1100px] border-collapse text-left text-sm">
-              <thead className="sticky top-0 bg-orange-50 text-[11px] uppercase tracking-wide text-orange-700 border-b border-orange-100">
+              <thead className="sticky top-0 border-b border-slate-200 bg-slate-50/90 text-[11px] uppercase tracking-wider text-slate-600">
                 <tr>
                   {["#", "Order Ref", "Customer", "Event Details", "Date & Time", "Headcount & Items", "Quoted / Est. Amount", "Status", "Actions"].map((heading) => (
-                    <th key={heading} className="whitespace-nowrap px-4 py-4 font-bold">{heading}</th>
+                    <th key={heading} className="whitespace-nowrap px-4 py-3.5 font-bold">{heading}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#edf0eb]">
+              <tbody className="divide-y divide-slate-100">
                 {filteredOrders.map((order, index) => (
-                  <tr key={order.id} className="align-middle hover:bg-[#fbfcfa]">
-                    <td className="whitespace-nowrap px-4 py-3 font-medium text-[#66736b]">{index + 1}</td>
-                    <td className="whitespace-nowrap px-4 py-3 font-mono font-bold text-[#1a3c36]">
-                      {order.event_order_number}
+                  <tr key={order.id} className="align-middle transition-colors hover:bg-slate-50/70">
+                    <td className="whitespace-nowrap px-4 py-3.5 font-medium text-slate-500">{index + 1}</td>
+                    <td className="whitespace-nowrap px-4 py-3.5">
+                      <span className="inline-flex rounded-lg bg-[#0A4731]/10 px-2 py-0.5 font-mono text-xs font-bold text-[#0A4731]">
+                        {order.event_order_number}
+                      </span>
                     </td>
-                    <td className="px-4 py-3">
-                      <span className="font-semibold text-[#34443b]">{order.customer_name}</span>
-                      <span className="mt-1 block text-xs text-[#7c8980]">{order.customer_phone}</span>
-                      {order.customer_email && <span className="block text-xs text-[#7c8980]">{order.customer_email}</span>}
+                    <td className="px-4 py-3.5">
+                      <span className="font-semibold text-slate-900">{order.customer_name}</span>
+                      <span className="mt-0.5 block text-xs text-slate-500">{order.customer_phone}</span>
+                      {order.customer_email && <span className="block text-xs text-slate-400">{order.customer_email}</span>}
                     </td>
-                    <td className="px-4 py-3">
-                      <span className="inline-block rounded-md bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-800 border border-amber-200">
+                    <td className="px-4 py-3.5">
+                      <span className="inline-block rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
                         {order.event_type}
                       </span>
-                      <span className="mt-1 block max-w-48 truncate text-xs text-[#66736b]" title={order.venue_address}>
+                      <span className="mt-1 block max-w-48 truncate text-xs text-slate-500" title={order.venue_address}>
                         {order.venue_address}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3">
-                      <span className="font-semibold text-[#34443b]">{formatDate(order.event_date)}</span>
-                      <span className="mt-1 block text-xs text-[#66736b]">{order.event_time}</span>
+                    <td className="whitespace-nowrap px-4 py-3.5">
+                      <span className="font-semibold text-slate-900">{formatDate(order.event_date)}</span>
+                      <span className="mt-0.5 block text-xs text-slate-500">{order.event_time}</span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3">
-                      <span className="font-semibold text-[#34443b]">{order.guest_count} Pax</span>
-                      <span className="mt-1 block text-xs text-[#66736b]">
+                    <td className="whitespace-nowrap px-4 py-3.5">
+                      <span className="font-semibold text-slate-900">{order.guest_count} Pax</span>
+                      <span className="mt-0.5 block text-xs text-slate-500">
                         {order.total_items || (order.items || []).length} dishes ({(order.items || []).reduce((s, i) => s + (Number(i.quantity) || 1), 0) || order.total_quantity || 0} portions)
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3">
+                    <td className="whitespace-nowrap px-4 py-3.5">
                       {order.status === "Quotation Sent" || order.quoted_amount ? (
                         <div>
-                          <span className="font-black text-[#1a3c36] text-sm block">
+                          <span className="block font-mono text-sm font-black text-slate-900">
                             ₹{Number(order.quoted_amount || order.total_estimated_amount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </span>
                           {Number(order.discount_amount || 0) > 0 && (
-                            <span className="inline-block rounded-md bg-emerald-50 px-1.5 py-0.2 text-[10px] font-bold text-emerald-700 border border-emerald-200">
+                            <span className="inline-block rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
                               -₹{Number(order.discount_amount).toLocaleString("en-IN")} off
                             </span>
                           )}
                         </div>
                       ) : (
-                        <span className="font-black text-[#1a3c36] text-sm">
+                        <span className="font-mono text-sm font-black text-slate-900">
                           ₹{Number(order.total_estimated_amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </span>
                       )}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3">{renderStatus(order.status)}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">
+                    <td className="whitespace-nowrap px-4 py-3.5">{renderStatus(order.status)}</td>
+                    <td className="whitespace-nowrap px-4 py-3.5">
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => handleViewDetails(order.id)}
-                          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                          className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition ${
                             order.status === "Pending"
-                              ? "bg-[#FF5A00] text-white hover:bg-[#E94B00]"
+                              ? "admin-primary-button text-white shadow-sm"
                               : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                           }`}
                           title={order.status === "Pending" ? "Review & Send Quotation" : "View Details"}
@@ -606,7 +667,7 @@ export default function AdminEventOrders() {
                           onClick={() => handleDeleteOrder(order.id)}
                           aria-label="Delete order"
                           title="Delete order"
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
                         >
                           <Trash2 size={15} />
                         </button>
@@ -618,53 +679,63 @@ export default function AdminEventOrders() {
             </table>
           </div>
         ) : (
-          /* Card View matching AdminReservations */
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {filteredOrders.map((order) => (
+            {filteredOrders.map((order) => {
+              const barAccent = order.status === "Confirmed" || order.status === "Completed"
+                ? "from-emerald-500 to-teal-500"
+                : order.status === "Quotation Sent" || order.status === "Ready"
+                  ? "from-blue-600 to-indigo-500"
+                  : order.status === "Preparing"
+                    ? "from-violet-600 to-purple-500"
+                    : order.status === "Cancelled"
+                      ? "from-rose-500 to-pink-500"
+                      : "from-amber-500 to-orange-500";
+              return (
               <article
                 key={order.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#e7e0d8] bg-white p-5 shadow-sm transition hover:shadow-md"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_20px_-8px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_18px_36px_-12px_rgba(15,23,42,0.14)]"
               >
-                <div>
+                <div className={`h-1.5 w-full bg-gradient-to-r ${barAccent}`} />
+                <div className="flex flex-1 flex-col p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <span className="font-mono text-xs font-bold text-[#a34f32] bg-[#fbf5ee] px-2.5 py-0.5 rounded-md border border-[#f3e7d6]">
+                    <div className="min-w-0 flex-1">
+                      <span className="inline-flex rounded-lg bg-[#0A4731] px-2.5 py-0.5 font-mono text-xs font-bold text-white shadow-sm">
                         {order.event_order_number}
                       </span>
-                      <h2 className="mt-1.5 truncate font-serif text-xl font-bold text-[#203129]">
+                      <h2 className="mt-2 truncate text-lg font-bold text-slate-900">
                         {order.customer_name}
                       </h2>
                       <p className="mt-0.5 text-xs text-slate-500">{order.customer_phone}</p>
-                      {order.customer_email && <p className="text-xs text-slate-400">{order.customer_email}</p>}
+                      {order.customer_email && <p className="truncate text-xs text-slate-400">{order.customer_email}</p>}
                     </div>
                     {renderStatus(order.status)}
                   </div>
 
-                  <div className="mt-4 grid gap-2.5 rounded-xl bg-[#f7f8f5] p-3.5 text-xs text-slate-700">
+                  <div className="mt-4 grid gap-2.5 rounded-xl border border-slate-100 bg-slate-50/90 p-3.5 text-xs text-slate-700">
                     <p className="flex items-center gap-2 font-medium">
-                      <PartyPopper className="h-4 w-4 shrink-0 text-[#a34f32]" />
-                      <span className="font-bold text-[#203129]">{order.event_type}</span>
+                      <PartyPopper className="h-4 w-4 shrink-0 text-[#0A4731]" />
+                      <span className="font-bold text-slate-900">{order.event_type}</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <CalendarDays className="h-4 w-4 shrink-0 text-[#a34f32]" />
+                      <CalendarDays className="h-4 w-4 shrink-0 text-[#0A4731]" />
                       {formatDate(order.event_date)} · {order.event_time}
                     </p>
                     <p className="flex items-center gap-2">
-                      <Users className="h-4 w-4 shrink-0 text-[#a34f32]" />
+                      <Users className="h-4 w-4 shrink-0 text-[#0A4731]" />
                       {order.guest_count} Pax · {order.total_items || (order.items || []).length} dishes ({(order.items || []).reduce((s, i) => s + (Number(i.quantity) || 1), 0) || order.total_quantity || 0} portions)
                     </p>
                     <p className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 shrink-0 text-[#a34f32]" />
+                      <MapPin className="h-4 w-4 shrink-0 text-[#0A4731]" />
                       <span className="truncate" title={order.venue_address}>{order.venue_address}</span>
                     </p>
                   </div>
 
-                  <div className="mt-3 flex items-baseline justify-between border-t border-[#f0ebe6] pt-3">
-                    <span className="text-xs font-bold text-slate-500">
-                      {order.status === "Quotation Sent" || order.quoted_amount ? "Quoted Total:" : "Estimated Menu Total:"}
+                  <div className="mt-3.5 flex items-baseline justify-between rounded-xl border border-slate-100 bg-slate-50/60 px-3.5 py-2.5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      {order.status === "Quotation Sent" || order.quoted_amount ? "Quoted Total" : "Estimated Total"}
                     </span>
                     <div className="text-right">
-                      <span className="font-black text-base text-[#1a3c36]">
+                      <span className="font-mono text-base font-black text-slate-900">
                         ₹{Number(order.quoted_amount || order.total_estimated_amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </span>
                       {Number(order.discount_amount || 0) > 0 && (
@@ -676,14 +747,14 @@ export default function AdminEventOrders() {
                   </div>
                 </div>
 
-                <div className="mt-4 border-t border-[#f0ebe6] pt-4 flex items-center justify-between">
+                <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/60 px-5 py-3.5">
                   <button
                     type="button"
                     onClick={() => handleViewDetails(order.id)}
                     className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
                       order.status === "Pending"
-                        ? "bg-[#FF5A00] text-white shadow-xs hover:bg-[#E94B00]"
-                        : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        ? "admin-primary-button text-white shadow-sm"
+                        : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
                     }`}
                   >
                     <Eye size={14} />
@@ -694,27 +765,28 @@ export default function AdminEventOrders() {
                     onClick={() => handleDeleteOrder(order.id)}
                     aria-label="Delete order"
                     title="Delete order"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-700 transition"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
                   >
                     <Trash2 size={15} />
                   </button>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         )}
 
       {/* DETAILED MODAL */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-[2px]">
           <div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8">
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-slate-100 pb-4">
               <div>
-                <span className="rounded-full bg-[#f6eee2] px-3 py-1 font-mono text-xs font-black text-[#a85b00]">
+                <span className="rounded-full bg-[#0A4731]/10 px-3 py-1 font-mono text-xs font-black text-[#0A4731]">
                   {selectedOrder.event_order_number}
                 </span>
-                <h2 className="mt-2 text-2xl font-black text-[#1a3c36]">
+                <h2 className="mt-2 text-2xl font-black text-slate-900">
                   {selectedOrder.event_type} · {selectedOrder.guest_count} Guests
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -724,7 +796,7 @@ export default function AdminEventOrders() {
               <button
                 type="button"
                 onClick={() => setSelectedOrder(null)}
-                className="rounded-xl border border-slate-200 p-2 text-slate-400 hover:bg-slate-100 transition"
+                className="rounded-xl border border-slate-200 p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -734,11 +806,11 @@ export default function AdminEventOrders() {
             <div className="mt-6 space-y-6 text-xs sm:text-sm">
               {/* QUOTATION STATUS ALERTS */}
               {selectedOrder.customer_action === "accepted" && (
-                <div className="rounded-2xl border border-emerald-300 bg-emerald-50/90 p-4 text-emerald-900 flex items-center justify-between">
+                <div className="flex items-center justify-between rounded-2xl border border-emerald-300 bg-emerald-50/90 p-4 text-emerald-900">
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-600" />
                     <div>
-                      <p className="font-bold text-sm">Customer Accepted Quotation!</p>
+                      <p className="text-sm font-bold">Customer Accepted Quotation!</p>
                       <p className="text-xs text-emerald-700">
                         The customer has confirmed the discounted quotation of ₹{Number(selectedOrder.quoted_amount).toLocaleString("en-IN")}. Booking is confirmed.
                       </p>
@@ -751,11 +823,11 @@ export default function AdminEventOrders() {
               )}
 
               {selectedOrder.customer_action === "rejected" && (
-                <div className="rounded-2xl border border-rose-300 bg-rose-50/90 p-4 text-rose-900 flex items-center justify-between">
+                <div className="flex items-center justify-between rounded-2xl border border-rose-300 bg-rose-50/90 p-4 text-rose-900">
                   <div className="flex items-center gap-3">
                     <X className="h-6 w-6 shrink-0 text-rose-600" />
                     <div>
-                      <p className="font-bold text-sm">Customer Rejected Quotation</p>
+                      <p className="text-sm font-bold">Customer Rejected Quotation</p>
                       <p className="text-xs text-rose-700">
                         {selectedOrder.customer_action_reason
                           ? `Reason given: "${selectedOrder.customer_action_reason}"`
@@ -770,11 +842,11 @@ export default function AdminEventOrders() {
               )}
 
               {selectedOrder.status === "Quotation Sent" && !selectedOrder.customer_action && (
-                <div className="rounded-2xl border border-sky-300 bg-sky-50/90 p-4 text-sky-900 flex items-center justify-between">
+                <div className="flex items-center justify-between rounded-2xl border border-sky-300 bg-sky-50/90 p-4 text-sky-900">
                   <div className="flex items-center gap-3">
-                    <Clock className="h-6 w-6 shrink-0 text-sky-600" />
+                    <Clock3 className="h-6 w-6 shrink-0 text-sky-600" />
                     <div>
-                      <p className="font-bold text-sm">Quotation Sent to Customer (Awaiting Approval)</p>
+                      <p className="text-sm font-bold">Quotation Sent to Customer (Awaiting Approval)</p>
                       <p className="text-xs text-sky-700">
                         Estimated amount of ₹{Number(selectedOrder.quoted_amount).toLocaleString("en-IN")} was sent. Waiting for customer to Accept or Reject in their account.
                       </p>
@@ -787,15 +859,15 @@ export default function AdminEventOrders() {
               )}
 
               {/* Customer & Event Details */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-slate-50 p-4">
+              <div className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-100 bg-slate-50/90 p-4 sm:grid-cols-2">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Customer Info</p>
                   <p className="mt-1 font-bold text-slate-900">{selectedOrder.customer_name}</p>
-                  <p className="text-slate-600 flex items-center gap-1.5 mt-0.5">
+                  <p className="mt-0.5 flex items-center gap-1.5 text-slate-600">
                     <Phone className="h-3.5 w-3.5 text-slate-400" /> {selectedOrder.customer_phone}
                   </p>
                   {selectedOrder.customer_email && (
-                    <p className="text-slate-600 mt-0.5">{selectedOrder.customer_email}</p>
+                    <p className="mt-0.5 text-slate-600">{selectedOrder.customer_email}</p>
                   )}
                 </div>
 
@@ -808,15 +880,15 @@ export default function AdminEventOrders() {
                   <p className="text-slate-600">Dietary: {selectedOrder.dietary_preference || "Mixed"}</p>
                 </div>
 
-                <div className="sm:col-span-2 border-t border-slate-200/70 pt-3">
+                <div className="border-t border-slate-200/70 pt-3 sm:col-span-2">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Venue / Delivery Address</p>
-                  <p className="mt-1 font-medium text-slate-800 leading-relaxed">{selectedOrder.venue_address}</p>
+                  <p className="mt-1 font-medium leading-relaxed text-slate-800">{selectedOrder.venue_address}</p>
                 </div>
 
                 {selectedOrder.special_requests && (
-                  <div className="sm:col-span-2 border-t border-slate-200/70 pt-3">
+                  <div className="border-t border-slate-200/70 pt-3 sm:col-span-2">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Special Requests / Notes</p>
-                    <p className="mt-1 font-medium text-amber-900 bg-amber-50 p-2.5 rounded-xl border border-amber-200 leading-relaxed">
+                    <p className="mt-1 rounded-xl border border-amber-200 bg-amber-50 p-2.5 font-medium leading-relaxed text-amber-900">
                       {selectedOrder.special_requests}
                     </p>
                   </div>
@@ -824,12 +896,12 @@ export default function AdminEventOrders() {
               </div>
 
               {/* QUOTATION & PER-ITEM DISCOUNT BUILDER */}
-              <div className="rounded-3xl border-2 border-amber-200 bg-amber-50/30 p-5 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200/80 pb-3">
+              <div className="space-y-5 rounded-3xl border border-slate-200 bg-slate-50/60 p-5">
+                <div className="flex flex-col justify-between gap-2 border-b border-slate-200/80 pb-3 sm:flex-row sm:items-center">
                   <div className="flex items-center gap-2">
-                    <Tag className="h-5 w-5 text-[#b07838]" />
+                    <Tag className="h-5 w-5 text-[#0A4731]" />
                     <div>
-                      <h4 className="text-sm font-black text-[#1a3c36]">
+                      <h4 className="text-sm font-black text-slate-900">
                         Bulk Quotation &amp; Discount Management
                       </h4>
                       <p className="text-[11px] text-slate-500">
@@ -837,16 +909,16 @@ export default function AdminEventOrders() {
                       </p>
                     </div>
                   </div>
-                  <span className="rounded-full bg-[#f6eee2] px-3 py-1 text-xs font-black text-[#a85b00]">
+                  <span className="rounded-full bg-[#0A4731]/10 px-3 py-1 text-xs font-black text-[#0A4731]">
                     {(selectedOrder.items || []).length} Menu Items
                   </span>
                 </div>
 
                 {/* Menu Items Table with Per-Food Discount Inputs */}
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
                   <table className="min-w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-orange-100 bg-orange-50 font-bold uppercase text-orange-700">
+                      <tr className="border-b border-slate-200 bg-slate-50/90 font-bold uppercase text-slate-600">
                         <th className="px-3.5 py-2.5">Item</th>
                         <th className="px-3.5 py-2.5 text-center">Portion</th>
                         <th className="px-3.5 py-2.5 text-center">Qty</th>
@@ -898,7 +970,7 @@ export default function AdminEventOrders() {
                                     className={`w-full rounded-lg border py-1 pl-6 pr-2 text-right text-xs font-bold focus:outline-hidden ${
                                       isDiscounted
                                         ? "border-emerald-500 bg-emerald-50 text-emerald-800"
-                                        : "border-slate-300 bg-slate-50 text-slate-800 focus:border-[#FF5A00] focus:bg-white focus:ring-1 focus:ring-[#FF5A00]"
+                                        : "border-slate-300 bg-slate-50 text-slate-800 focus:border-[#0A4731] focus:bg-white"
                                     }`}
                                   />
                                 </div>
@@ -915,7 +987,7 @@ export default function AdminEventOrders() {
                                   ₹{(origPrice * qty).toFixed(2)}
                                 </p>
                               )}
-                              <p className="font-black text-[#1a3c36] text-xs">
+                              <p className="font-mono text-xs font-black text-slate-900">
                                 ₹{(quotedPrice * qty).toFixed(2)}
                               </p>
                             </td>
@@ -927,20 +999,20 @@ export default function AdminEventOrders() {
                 </div>
 
                 {/* Overall Discount & Delivery Fee Row */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-2xl bg-white p-4 border border-slate-200">
+                <div className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-2">
                   {/* Overall Discount Field */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
                       Overall Bulk Order Discount
                     </label>
                     <div className="flex gap-2">
-                      <div className="inline-flex rounded-xl border border-slate-300 p-0.5 bg-slate-100">
+                      <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5">
                         <button
                           type="button"
                           onClick={() => setQuoteDiscountType("fixed")}
                           className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                             quoteDiscountType === "fixed"
-                              ? "bg-[#FF5A00] text-white shadow-xs"
+                              ? "bg-[#0A4731] text-white shadow-xs"
                               : "text-slate-600 hover:text-slate-900"
                           }`}
                         >
@@ -951,7 +1023,7 @@ export default function AdminEventOrders() {
                           onClick={() => setQuoteDiscountType("percentage")}
                           className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                             quoteDiscountType === "percentage"
-                              ? "bg-[#FF5A00] text-white shadow-xs"
+                              ? "bg-[#0A4731] text-white shadow-xs"
                               : "text-slate-600 hover:text-slate-900"
                           }`}
                         >
@@ -971,7 +1043,7 @@ export default function AdminEventOrders() {
                           value={quoteDiscountValue}
                           onChange={(e) => setQuoteDiscountValue(e.target.value)}
                           placeholder={quoteDiscountType === "fixed" ? "e.g. 500" : "e.g. 10"}
-                          className="w-full rounded-xl border border-slate-300 bg-slate-50 pl-7 pr-3 py-1.5 text-xs font-bold text-slate-800 focus:border-[#FF5A00] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#FF5A00]"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-7 pr-3 text-xs font-bold text-slate-800 focus:border-[#0A4731] focus:bg-white focus:outline-hidden"
                         />
                       </div>
                     </div>
@@ -984,7 +1056,7 @@ export default function AdminEventOrders() {
 
                   {/* Delivery / Event Logistics Fee */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
                       Delivery / Setup Service Fee (Optional)
                     </label>
                     <div className="relative">
@@ -998,7 +1070,7 @@ export default function AdminEventOrders() {
                         value={quoteDeliveryFee}
                         onChange={(e) => setQuoteDeliveryFee(e.target.value)}
                         placeholder="0.00"
-                        className="w-full rounded-xl border border-slate-300 bg-slate-50 pl-7 pr-3 py-1.5 text-xs font-bold text-slate-800 focus:border-[#FF5A00] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#FF5A00]"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-7 pr-3 text-xs font-bold text-slate-800 focus:border-[#0A4731] focus:bg-white focus:outline-hidden"
                       />
                     </div>
                     <p className="mt-1 text-[11px] text-slate-400">
@@ -1008,7 +1080,7 @@ export default function AdminEventOrders() {
                 </div>
 
                 {/* LIVE QUOTATION BREAKDOWN & SEND CTA */}
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
                   <div className="space-y-1.5 text-xs text-slate-700">
                     <div className="flex justify-between">
                       <span className="text-slate-500">Original Menu Total:</span>
@@ -1030,7 +1102,7 @@ export default function AdminEventOrders() {
                     )}
 
                     {quoteCalculations.totalSavings > 0 && (
-                      <div className="flex justify-between text-emerald-800 font-bold border-t border-emerald-200/60 pt-1">
+                      <div className="flex justify-between border-t border-emerald-200/60 pt-1 font-bold text-emerald-800">
                         <span>Total Discount Provided:</span>
                         <span>-₹{quoteCalculations.totalSavings.toFixed(2)}</span>
                       </div>
@@ -1043,16 +1115,16 @@ export default function AdminEventOrders() {
                       </div>
                     )}
 
-                    <div className="flex justify-between items-baseline border-t border-emerald-300 pt-2 text-sm sm:text-base font-black text-[#1a3c36]">
+                    <div className="flex items-baseline justify-between border-t border-emerald-300 pt-2 text-sm font-black text-slate-900 sm:text-base">
                       <span>Final Estimated Quoted Amount:</span>
-                      <span className="text-xl sm:text-2xl text-emerald-800">
+                      <span className="font-mono text-xl text-emerald-800 sm:text-2xl">
                         ₹{quoteCalculations.finalQuotedTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </span>
                     </div>
                   </div>
 
                   {/* Send Quotation Button */}
-                  <div className="mt-4 pt-3 border-t border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-emerald-200 pt-3 sm:flex-row">
                     <p className="text-[11px] text-slate-500">
                       Sending the quotation will notify the customer. They can review and <strong>Accept or Reject</strong> from their account.
                     </p>
@@ -1060,7 +1132,7 @@ export default function AdminEventOrders() {
                       type="button"
                       disabled={sendingQuote}
                       onClick={handleSendQuotation}
-                      className="w-full sm:w-auto inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#FF5A00] px-6 text-xs font-black uppercase tracking-wider text-white shadow-md transition hover:bg-[#E94B00] disabled:opacity-50"
+                      className="admin-primary-button inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-6 text-xs font-black uppercase tracking-wider text-white shadow-md transition disabled:opacity-50 sm:w-auto"
                     >
                       {sendingQuote ? (
                         <span className="inline-flex items-center gap-1.5">
@@ -1079,7 +1151,7 @@ export default function AdminEventOrders() {
               </div>
 
               {/* Status Management & Admin Notes */}
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 space-y-4">
+              <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600">
                   Override Booking Status &amp; Communications
                 </h4>
@@ -1094,7 +1166,7 @@ export default function AdminEventOrders() {
                       onClick={() => handleUpdateStatus(selectedOrder.id, st)}
                       className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                         selectedOrder.status === st
-                          ? "bg-[#FF5A00] text-white shadow-xs"
+                          ? "bg-[#0A4731] text-white shadow-xs"
                           : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
                       }`}
                     >
@@ -1104,7 +1176,7 @@ export default function AdminEventOrders() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                  <label className="mb-1 block text-xs font-bold text-slate-600">
                     Internal Notes / Customer Communications:
                   </label>
                   <textarea
@@ -1112,14 +1184,14 @@ export default function AdminEventOrders() {
                     value={adminNotes}
                     onChange={(e) => setAdminNotes(e.target.value)}
                     placeholder="e.g. Spoke with customer, confirmed 50 pax, advance ₹5000 received via UPI."
-                    className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:border-[#FF5A00] focus:outline-hidden focus:ring-1 focus:ring-[#FF5A00]"
+                    className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:border-[#0A4731] focus:outline-hidden"
                   />
                   <div className="mt-2 flex justify-end">
                     <button
                       type="button"
                       onClick={() => handleUpdateStatus(selectedOrder.id, selectedOrder.status)}
                       disabled={updatingStatus}
-                      className="rounded-xl bg-[#FF5A00] px-4 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#E94B00]"
+                      className="admin-primary-button rounded-xl px-4 py-1.5 text-xs font-bold text-white shadow-xs transition"
                     >
                       Save Notes
                     </button>
@@ -1133,7 +1205,7 @@ export default function AdminEventOrders() {
               <button
                 type="button"
                 onClick={() => setSelectedOrder(null)}
-                className="rounded-xl border border-slate-300 bg-white px-5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-slate-200 bg-white px-5 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
               >
                 Close
               </button>

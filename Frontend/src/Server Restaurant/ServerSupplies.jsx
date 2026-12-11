@@ -566,7 +566,7 @@ export default function ServerSupplies() {
         <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
           <div className="scrollbar-hide overflow-x-auto">
             <table className="min-w-[760px] w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50/90 text-[11px] uppercase tracking-wider text-slate-600">
+              <thead className="border-b border-white/15 text-[11px] uppercase tracking-wider text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
                 <tr>{['S No', 'Requested Items', ...(isAdmin ? ['Requested By'] : []), 'Remarks', 'Status', 'Date', ...(isAdmin ? ['Actions'] : ['Decision'])].map((heading) => <th key={heading} className="px-4 py-3.5 font-bold">{heading}</th>)}</tr>
               </thead>
               <tbody>
@@ -671,7 +671,7 @@ export default function ServerSupplies() {
               <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
                 <div className="scrollbar-hide overflow-x-auto">
                   <table className="min-w-[1180px] w-full text-left text-sm">
-                    <thead className="border-b border-slate-200 bg-slate-50/90 text-[11px] uppercase tracking-wider text-slate-600">
+                    <thead className="border-b border-white/15 text-[11px] uppercase tracking-wider text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
                       <tr>{['S No', 'Item Name', 'Item Code', 'Category', 'Material', 'Current Stock', 'Unit', 'Purchase Price', 'Stock Status', 'Actions'].map((heading) => <th key={heading} className="px-4 py-3.5 font-bold">{heading}</th>)}</tr>
                     </thead>
                     <tbody>
@@ -696,12 +696,12 @@ export default function ServerSupplies() {
                     </tbody>
                   </table>
                 </div>
-                <div className="flex flex-col gap-3 border-t border-slate-100 px-4 py-3 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 border-t border-white/10 px-4 py-3 text-sm text-white sm:flex-row sm:items-center sm:justify-between" style={{ background: 'var(--admin-sidebar-bg)' }}>
                   <span>Showing {filteredItems.length ? (currentPage - 1) * PAGE_SIZE + 1 : 0}–{Math.min(currentPage * PAGE_SIZE, filteredItems.length)} of {filteredItems.length} items</span>
                   <div className="flex items-center gap-2">
-                    <button type="button" onClick={() => setPage(Math.max(1, currentPage - 1))} disabled={currentPage <= 1} className="rounded-lg border border-slate-200 px-3 py-1.5 font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-40">Previous</button>
-                    <span className="font-medium text-slate-700">Page {currentPage} of {pageCount}</span>
-                    <button type="button" onClick={() => setPage(Math.min(pageCount, currentPage + 1))} disabled={currentPage >= pageCount} className="rounded-lg border border-slate-200 px-3 py-1.5 font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-40">Next</button>
+                    <button type="button" onClick={() => setPage(Math.max(1, currentPage - 1))} disabled={currentPage <= 1} className="rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 font-medium text-white transition hover:bg-white/20 disabled:opacity-40">Previous</button>
+                    <span className="font-medium text-white/85">Page {currentPage} of {pageCount}</span>
+                    <button type="button" onClick={() => setPage(Math.min(pageCount, currentPage + 1))} disabled={currentPage >= pageCount} className="rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 font-medium text-white transition hover:bg-white/20 disabled:opacity-40">Next</button>
                   </div>
                 </div>
               </section>
@@ -770,12 +770,12 @@ export default function ServerSupplies() {
                     </article>
                   ))}
                 </div>
-                <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 text-sm text-slate-500 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-2xl border border-emerald-950/10 px-4 py-3 text-sm text-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] sm:flex-row sm:items-center sm:justify-between" style={{ background: 'var(--admin-sidebar-bg)' }}>
                   <span>Showing {filteredItems.length ? (currentPage - 1) * PAGE_SIZE + 1 : 0}–{Math.min(currentPage * PAGE_SIZE, filteredItems.length)} of {filteredItems.length} items</span>
                   <div className="flex items-center gap-2">
-                    <button type="button" onClick={() => setPage(Math.max(1, currentPage - 1))} disabled={currentPage <= 1} className="rounded-lg border border-slate-200 px-3 py-1.5 font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-40">Previous</button>
-                    <span className="font-medium text-slate-700">Page {currentPage} of {pageCount}</span>
-                    <button type="button" onClick={() => setPage(Math.min(pageCount, currentPage + 1))} disabled={currentPage >= pageCount} className="rounded-lg border border-slate-200 px-3 py-1.5 font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-40">Next</button>
+                    <button type="button" onClick={() => setPage(Math.max(1, currentPage - 1))} disabled={currentPage <= 1} className="rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 font-medium text-white transition hover:bg-white/20 disabled:opacity-40">Previous</button>
+                    <span className="font-medium text-white/85">Page {currentPage} of {pageCount}</span>
+                    <button type="button" onClick={() => setPage(Math.min(pageCount, currentPage + 1))} disabled={currentPage >= pageCount} className="rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 font-medium text-white transition hover:bg-white/20 disabled:opacity-40">Next</button>
                   </div>
                 </div>
               </>
@@ -785,10 +785,14 @@ export default function ServerSupplies() {
       </div>}
 
       {formOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 sm:p-5">
-          <section className="scrollbar-hide max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl">
-            <div className="mb-5 flex items-center justify-between"><div><h2 className="text-xl font-bold text-slate-900">{editingItem ? 'Edit Supply Item' : 'Add Supply Item'}</h2><p className="mt-1 text-sm text-slate-500">Enter item details and stock levels.</p></div><button type="button" onClick={() => setFormOpen(false)} aria-label="Close form" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
-            <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-md sm:p-5">
+          <section className="scrollbar-hide max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
+            <header className="mb-0 flex items-center justify-between px-5 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
+              <div><h2 className="text-xl font-bold text-white">{editingItem ? 'Edit Supply Item' : 'Add Supply Item'}</h2><p className="mt-1 text-sm text-white/75">Enter item details and stock levels.</p></div>
+              <button type="button" onClick={() => setFormOpen(false)} aria-label="Close form" className="rounded-lg p-2 text-white/80 transition hover:bg-white/15 hover:text-white"><X size={18} /></button>
+            </header>
+            <form onSubmit={handleSubmit}>
+              <div className="grid gap-4 p-5 sm:grid-cols-2">
               <label className="text-sm font-medium text-slate-700">Item Name<input required maxLength={200} value={form.item_name} onChange={(e) => setForm({ ...form, item_name: e.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5" /></label>
               <label className="text-sm font-medium text-slate-700">Category<select required value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5"><option value="">Select category</option>{categories.map((category) => <option key={category.id || categoryName(category)} value={categoryName(category)}>{categoryName(category)}</option>)}</select></label>
               <label className="text-sm font-medium text-slate-700">Material<select value={form.material} onChange={(e) => setForm({ ...form, material: e.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5">{MATERIALS.map((material) => <option key={material}>{material}</option>)}</select></label>
@@ -798,20 +802,26 @@ export default function ServerSupplies() {
               <label className="text-sm font-medium text-slate-700">Item Image<input key={imageInputKey} type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => { const file = e.target.files?.[0] || null; if (file && file.size > 5 * 1024 * 1024) { toast.error('Image size must be 5 MB or less.'); e.target.value = ''; return; } if (file && !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { toast.error('Choose a JPG, PNG, or WEBP image.'); e.target.value = ''; return; } setImageFile(file); }} className="mt-1.5 block w-full text-sm" /></label>
               <label className="text-sm font-medium text-slate-700">Status (automatic)<input readOnly value={getStatus({ ...form, current_stock: Number(form.current_stock), minimum_stock: editingItem?.minimum_stock ?? 1 })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5" /></label>
               <label className="text-sm font-medium text-slate-700 sm:col-span-2">Description<textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5" /></label>
-              <div className="flex flex-wrap justify-end gap-2 pt-2 sm:col-span-2"><button type="button" onClick={() => setFormOpen(false)} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button>{!editingItem && <button type="submit" value="add-another" disabled={saving} className="rounded-xl border border-[#FF5A00] px-4 py-2 text-sm font-semibold text-[#FF5A00] transition-colors hover:bg-orange-50 disabled:opacity-60">{saving ? 'Saving…' : 'Save & Add Another'}</button>}<button type="submit" disabled={saving} className="rounded-xl bg-[#FF5A00] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#E94B00] disabled:opacity-60">{saving ? 'Saving…' : editingItem ? 'Save Changes' : 'Add Item'}</button></div>
+              </div>
+              <footer className="flex flex-wrap justify-end gap-2 border-t border-white/10 px-5 py-4" style={{ background: 'var(--admin-sidebar-bg)' }}>
+                <button type="button" onClick={() => setFormOpen(false)} className="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20">Cancel</button>
+                {!editingItem && <button type="submit" value="add-another" disabled={saving} className="rounded-xl border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20 disabled:opacity-60">{saving ? 'Saving…' : 'Save & Add Another'}</button>}
+                <button type="submit" disabled={saving} className="rounded-xl bg-[#FF5A00] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#E94B00] disabled:opacity-60">{saving ? 'Saving…' : editingItem ? 'Save Changes' : 'Add Item'}</button>
+              </footer>
             </form>
           </section>
         </div>
       )}
 
       {requestFormOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3">
-          <section className="max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl">
-            <div className="mb-5 flex items-start justify-between">
-              <div><h2 className="text-xl font-bold text-slate-900">Request Supply Stock</h2><p className="mt-1 text-sm text-slate-500">Add one or more items with their type and quantity.</p></div>
-              <button type="button" onClick={closeRequestForm} aria-label="Close request form" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><X size={18} /></button>
-            </div>
-            <form noValidate onSubmit={submitSupplyRequest} className="space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-md">
+          <section className="scrollbar-hide max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
+            <header className="flex items-start justify-between px-5 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
+              <div><h2 className="text-xl font-bold text-white">Request Supply Stock</h2><p className="mt-1 text-sm text-white/75">Add one or more items with their type and quantity.</p></div>
+              <button type="button" onClick={closeRequestForm} aria-label="Close request form" className="rounded-lg p-2 text-white/80 transition hover:bg-white/15 hover:text-white"><X size={18} /></button>
+            </header>
+            <form noValidate onSubmit={submitSupplyRequest}>
+              <div className="space-y-4 p-5">
               <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_150px_auto] sm:items-end">
                 <label className="block text-sm font-medium text-slate-700">Supply Item / Type<select value={requestCustomMode ? 'other' : requestItem?.id || ''} onChange={(event) => { const isOther = event.target.value === 'other'; const selectedItem = items.find((item) => String(item.id) === event.target.value) || null; setRequestCustomMode(isOther); setRequestCustomName(''); setRequestItem(selectedItem); setRequestForm((formState) => ({ ...formState, quantity: '' })); }} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5"><option value="">Select supply item</option>{itemsByCategory.map(([category, categoryItems]) => <optgroup key={category} label={category}>{categoryItems.map((item) => <option key={item.id} value={item.id} disabled={requestLines.some((line) => !line.is_custom && line.item.id === item.id)}>{item.item_name} · {item.material || 'General'} · {item.unit} · {item.current_stock} available</option>)}</optgroup>)}<option value="other">Other — enter a custom item</option></select></label>
                 <label className="block text-sm font-medium text-slate-700">Quantity<input autoFocus type="number" min="0.01" step="any" value={requestForm.quantity} onChange={(event) => setRequestForm((formState) => ({ ...formState, quantity: event.target.value }))} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5" /></label>
@@ -836,30 +846,44 @@ export default function ServerSupplies() {
               )}
               <label className="block text-sm font-medium text-slate-700">Remarks<textarea rows={3} value={requestForm.remarks} onChange={(event) => setRequestForm({ ...requestForm, remarks: event.target.value })} placeholder="Reason or additional details" className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5" /></label>
               <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">This request will not change stock until an Admin approves it.</p>
-              <div className="flex justify-end gap-2"><button type="button" onClick={closeRequestForm} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button><button type="submit" disabled={savingRequest || !requestLines.length} className="rounded-xl bg-[#FF5A00] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#E94B00] disabled:opacity-60">{savingRequest ? 'Sending…' : 'Send Request'}</button></div>
+              </div>
+              <footer className="flex justify-end gap-2 border-t border-white/10 px-5 py-4" style={{ background: 'var(--admin-sidebar-bg)' }}>
+                <button type="button" onClick={closeRequestForm} className="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20">Cancel</button>
+                <button type="submit" disabled={savingRequest || !requestLines.length} className="rounded-xl bg-[#FF5A00] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#E94B00] disabled:opacity-60">{savingRequest ? 'Sending…' : 'Send Request'}</button>
+              </footer>
             </form>
           </section>
         </div>
       )}
 
       {movementItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3">
-          <section className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-2xl">
-            <div className="mb-5 flex items-start justify-between"><div><h2 className="text-xl font-bold text-slate-900">{movementForm.type === 'in' ? 'Receive Stock' : 'Record Stock Usage'}</h2><p className="mt-1 text-sm text-slate-500">{movementItem.item_name} · Current: {movementItem.current_stock} {movementItem.unit}</p></div><button type="button" onClick={() => setMovementItem(null)} aria-label="Close stock movement" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
-            <form onSubmit={saveMovement} className="space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-md">
+          <section className="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <header className="flex items-start justify-between px-5 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
+              <div><h2 className="text-xl font-bold text-white">{movementForm.type === 'in' ? 'Receive Stock' : 'Record Stock Usage'}</h2><p className="mt-1 text-sm text-white/75">{movementItem.item_name} · Current: {movementItem.current_stock} {movementItem.unit}</p></div>
+              <button type="button" onClick={() => setMovementItem(null)} aria-label="Close stock movement" className="rounded-lg p-2 text-white/80 transition hover:bg-white/15 hover:text-white"><X size={18} /></button>
+            </header>
+            <form onSubmit={saveMovement} className="space-y-4 p-5">
               <label className="block text-sm font-medium text-slate-700">Date<input required type="date" value={movementForm.date} onChange={(e) => setMovementForm({ ...movementForm, date: e.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5" /></label>
               <label className="block text-sm font-medium text-slate-700">Quantity<input required type="number" min="0.01" step="any" max={movementForm.type === 'out' ? movementItem.current_stock : undefined} value={movementForm.quantity} onChange={(e) => setMovementForm({ ...movementForm, quantity: e.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5" /></label>
               <label className="block text-sm font-medium text-slate-700">Remarks<textarea required rows={3} value={movementForm.remarks} onChange={(e) => setMovementForm({ ...movementForm, remarks: e.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5" /></label>
-              <div className="flex justify-end gap-2"><button type="button" onClick={() => setMovementItem(null)} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button><button type="submit" disabled={savingMovement} className="rounded-xl bg-[#FF5A00] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#E94B00] disabled:opacity-60">{savingMovement ? 'Saving…' : 'Save Movement'}</button></div>
+              <footer className="flex justify-end gap-2 border-t border-white/10 px-5 py-4 -mx-5 -mb-5" style={{ background: 'var(--admin-sidebar-bg)' }}>
+                <button type="button" onClick={() => setMovementItem(null)} className="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20">Cancel</button>
+                <button type="submit" disabled={savingMovement} className="rounded-xl bg-[#FF5A00] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#E94B00] disabled:opacity-60">{savingMovement ? 'Saving…' : 'Save Movement'}</button>
+              </footer>
             </form>
           </section>
         </div>
       )}
 
       {viewingItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setViewingItem(null); }}>
-          <section className="scrollbar-hide max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="supply-details-title">
-            <div className="mb-4 flex items-center justify-between"><h2 id="supply-details-title" className="text-xl font-bold text-slate-900">Supply Details</h2><button type="button" onClick={() => setViewingItem(null)} aria-label="Close details" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-md" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setViewingItem(null); }}>
+          <section className="scrollbar-hide max-h-[90vh] w-full max-w-2xl overflow-x-hidden overflow-y-auto rounded-2xl bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="supply-details-title">
+            <header className="flex items-center justify-between px-5 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
+              <div><h2 id="supply-details-title" className="text-xl font-bold text-white">Supply Details</h2><p className="mt-1 text-sm text-white/75">{viewingItem.item_name}</p></div>
+              <button type="button" onClick={() => setViewingItem(null)} aria-label="Close details" className="rounded-lg p-2 text-white/80 transition hover:bg-white/15 hover:text-white"><X size={18} /></button>
+            </header>
+            <div className="p-5">
             <div className="flex flex-col gap-4 sm:flex-row">
               <div className="flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100">{viewingItem.image_url ? <img src={imageUrl(viewingItem.image_url)} alt={viewingItem.item_name} className="h-full w-full object-cover" /> : <Package size={32} className="text-slate-400" />}</div>
               <dl className="grid flex-1 grid-cols-2 gap-3 text-sm">
@@ -868,7 +892,8 @@ export default function ServerSupplies() {
               </dl>
             </div>
             <h3 className="mb-2 mt-6 font-semibold text-slate-900">Stock Movement History</h3>
-            {movements.length ? <div className="overflow-x-auto rounded-xl border border-slate-200"><table className="min-w-full text-left text-sm"><thead className="bg-orange-50 text-orange-700 border-b border-orange-100"><tr>{['Type', 'Date', 'Quantity', 'Remarks'].map((heading) => <th key={heading} className="px-3 py-2 font-semibold">{heading}</th>)}</tr></thead><tbody>{movements.map((movement) => <tr key={movement.id} className="border-t border-slate-100"><td className="px-3 py-2">{movement.movement_type === 'IN' ? 'Stock In' : 'Stock Out'}</td><td className="px-3 py-2">{String(movement.movement_date || '').slice(0, 10)}</td><td className="px-3 py-2">{movement.quantity} {viewingItem.unit}</td><td className="px-3 py-2">{movement.remarks || '—'}</td></tr>)}</tbody></table></div> : <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">No stock movements recorded yet.</p>}
+            {movements.length ? <div className="overflow-x-auto rounded-xl border border-slate-200"><table className="min-w-full text-left text-sm"><thead className="border-b border-white/15 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}><tr>{['Type', 'Date', 'Quantity', 'Remarks'].map((heading) => <th key={heading} className="px-3 py-2 font-semibold">{heading}</th>)}</tr></thead><tbody>{movements.map((movement) => <tr key={movement.id} className="border-t border-slate-100"><td className="px-3 py-2">{movement.movement_type === 'IN' ? 'Stock In' : 'Stock Out'}</td><td className="px-3 py-2">{String(movement.movement_date || '').slice(0, 10)}</td><td className="px-3 py-2">{movement.quantity} {viewingItem.unit}</td><td className="px-3 py-2">{movement.remarks || '—'}</td></tr>)}</tbody></table></div> : <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">No stock movements recorded yet.</p>}
+            </div>
           </section>
         </div>
       )}

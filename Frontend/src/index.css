@@ -133,9 +133,21 @@
 .admin-theme table thead,
 .admin-theme table thead tr,
 .admin-theme table thead th {
-  background-color: var(--admin-table-header-bg);
+  background: var(--admin-sidebar-bg);
   border-color: var(--admin-color-primary-dark);
-  color: var(--admin-table-header-text);
+  color: var(--admin-sidebar-text);
+}
+
+.admin-theme table thead th {
+  padding: 1rem;
+}
+
+.admin-theme table thead th:first-child {
+  border-top-left-radius: var(--admin-card-radius);
+}
+
+.admin-theme table thead th:last-child {
+  border-top-right-radius: var(--admin-card-radius);
 }
 
 .admin-theme .admin-primary-button {

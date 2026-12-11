@@ -272,65 +272,77 @@ export default function AdminAttendance() {
       title: "Total Staff",
       value: summary?.total_active_staff ?? records.length,
       icon: Users,
-      accent: "#f97316",
-      iconBg: "bg-orange-500",
+      badge: "Staff",
+      cardBg: "linear-gradient(135deg, #1D4ED8 0%, #1E40AF 52%, #1E3A8A 100%)",
+      glowColor: "rgba(147, 197, 253, 0.28)",
+      shadowColor: "rgba(30, 58, 138, 0.36)",
       hint: "Active employees registered",
     },
     {
       title: "Present Today",
       value: summary?.present_count ?? 0,
       icon: UserCheck,
-      accent: "#10b981",
-      iconBg: "bg-emerald-500",
+      badge: "Present",
+      cardBg: "linear-gradient(135deg, #047857 0%, #065F46 52%, #064E3B 100%)",
+      glowColor: "rgba(110, 231, 183, 0.28)",
+      shadowColor: "rgba(6, 78, 59, 0.36)",
       hint: "Clocked in today",
     },
     {
       title: "Active on Duty",
       value: summary?.working_now_count ?? 0,
       icon: Timer,
-      accent: "#3b82f6",
-      iconBg: "bg-blue-500",
+      badge: "Working",
+      cardBg: "linear-gradient(135deg, #0F766E 0%, #115E59 52%, #134E4A 100%)",
+      glowColor: "rgba(94, 234, 212, 0.28)",
+      shadowColor: "rgba(17, 94, 89, 0.36)",
       hint: "Currently working shifts",
     },
     {
       title: "Completed Shift",
       value: summary?.completed_count ?? 0,
       icon: CheckCircle2,
-      accent: "#ec4899",
-      iconBg: "bg-pink-500",
+      badge: "Done",
+      cardBg: "linear-gradient(135deg, #4338CA 0%, #3730A3 52%, #312E81 100%)",
+      glowColor: "rgba(165, 180, 252, 0.28)",
+      shadowColor: "rgba(49, 46, 129, 0.36)",
       hint: "Clocked out today",
     },
     {
       title: "Late Arrivals",
       value: summary?.late_count ?? 0,
       icon: Clock,
-      accent: "#8b5cf6",
-      iconBg: "bg-violet-500",
+      badge: "Late",
+      cardBg: "linear-gradient(135deg, #B45309 0%, #92400E 52%, #78350F 100%)",
+      glowColor: "rgba(252, 211, 77, 0.28)",
+      shadowColor: "rgba(146, 64, 14, 0.34)",
       hint: "Arrived after start time",
     },
     {
       title: "Absent Today",
       value: summary?.absent_count ?? 0,
       icon: UserRound,
-      accent: "#06b6d4",
-      iconBg: "bg-cyan-500",
+      badge: "Absent",
+      cardBg: "linear-gradient(135deg, #BE123C 0%, #9F1239 52%, #881337 100%)",
+      glowColor: "rgba(253, 164, 175, 0.28)",
+      shadowColor: "rgba(136, 19, 55, 0.36)",
       hint: "Did not check in",
     },
   ];
 
   return (
-    <main className="min-h-screen p-4 md:p-6 lg:p-8 bg-[#f8faf8]">
+    <main className="w-full p-1 sm:p-2">
       <div className="mx-auto max-w-[1500px] space-y-6">
         {/* Header */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <header className="flex flex-col gap-4 rounded-2xl border border-slate-200/90 bg-white px-5 py-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#0A4731]/10 px-3 py-1 text-xs font-bold text-[#0A4731]">
               <CalendarCheck size={14} /> Staff Attendance System
             </div>
-            <h1 className="mt-2 text-2xl font-extrabold text-gray-900 sm:text-3xl">
-              Daily Attendance & Shift Records
+            <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+              Daily Attendance &amp; Shift Records
             </h1>
-            <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+            <p className="mt-1 text-xs text-slate-500 sm:text-sm">
               Live tracking for Chef, Server, Delivery Partner, and staff logins.
             </p>
           </div>
@@ -340,19 +352,20 @@ export default function AdminAttendance() {
               onClick={fetchAttendance}
               disabled={loading}
               title="Refresh"
-              className="grid h-10 w-10 place-items-center rounded-xl border border-gray-200 bg-white text-gray-700 shadow-sm transition hover:bg-gray-50 disabled:opacity-50"
+              aria-label="Refresh attendance"
+              className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition hover:border-slate-300 hover:bg-white disabled:opacity-50"
             >
               <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
             </button>
             <button
               onClick={handleExportCSV}
-              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-bold text-gray-700 shadow-sm transition hover:bg-gray-50"
+              className="admin-primary-button inline-flex h-11 items-center gap-2 rounded-xl px-4 text-xs font-bold text-white shadow-sm transition"
             >
-              <Download size={14} />
+              <Download size={15} />
               Export CSV
             </button>
           </div>
-        </div>
+        </header>
 
         {/* Top KPI Summary Cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
@@ -361,49 +374,52 @@ export default function AdminAttendance() {
             return (
               <div
                 key={card.title}
-                className="relative flex min-h-[174px] min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-4 shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)]"
-                style={{ background: `linear-gradient(135deg, #ffffff 48%, ${card.accent}12 100%)` }}
+                className="group relative flex min-h-[142px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-4 text-white transition-all duration-300 hover:-translate-y-1"
+                style={{ background: card.cardBg, boxShadow: `0 12px 26px -10px ${card.shadowColor}` }}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0 pt-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{card.title}</span>
-                    <div className="mt-3 text-[26px] font-black leading-none tabular-nums text-slate-900">{loading ? "..." : card.value}</div>
+                <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full blur-2xl transition-all duration-500 group-hover:scale-125" style={{ backgroundColor: card.glowColor }} />
+                <div className="pointer-events-none absolute -bottom-8 -left-8 h-20 w-20 rounded-full bg-white/10 blur-2xl" />
+                <div className="relative z-10 flex items-start justify-between gap-2.5">
+                  <div className="min-w-0 flex-1">
+                    <span className="block truncate text-[10px] font-bold uppercase tracking-wider text-white/80">{card.title}</span>
+                    <div className="mt-2.5 truncate text-[25px] font-black leading-none tabular-nums text-white drop-shadow-sm">{loading ? "..." : card.value}</div>
                   </div>
-                  <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-[15px] text-white shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)] ${card.iconBg}`}>
-                    <Icon size={21} />
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                    <Icon size={21} strokeWidth={2.2} />
                   </div>
                 </div>
-                <div className="relative z-10 mt-4 flex items-center gap-2 border-t border-slate-100/90 pt-3 text-[10px]">
-                  <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 font-bold text-emerald-600">Live</span>
-                  <span className="truncate font-medium text-slate-500">{card.hint}</span>
-                  <span className="ml-auto h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: card.accent }} />
+                <div className="relative z-10 mt-3.5 flex items-center justify-between border-t border-white/15 pt-2.5 text-[11px]">
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <span className="inline-flex shrink-0 items-center rounded-full border border-white/20 bg-black/20 px-2 py-0.5 text-[10px] font-bold text-white/95 backdrop-blur-sm">{card.badge}</span>
+                    <span className="truncate font-medium text-white/85">{card.hint}</span>
+                  </div>
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
                 </div>
-                <span aria-hidden="true" className="pointer-events-none absolute -right-5 -top-5 h-24 w-24 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: card.accent }} />
               </div>
             );
           })}
         </div>
 
         {/* Filter Controls Bar */}
-        <div className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Date Picker */}
-            <div className="flex items-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs text-gray-700">
-              <Calendar size={15} className="text-gray-500" />
+            <div className="flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-slate-700 transition focus-within:border-[#0A4731] focus-within:bg-white">
+              <Calendar size={15} className="text-[#0A4731]" />
               <input
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="bg-transparent font-semibold text-gray-900 outline-none cursor-pointer"
+                className="cursor-pointer bg-transparent font-semibold text-slate-900 outline-none"
               />
             </div>
 
             <button
               onClick={() => setSelectedDate(todayStr)}
-              className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+              className={`h-11 rounded-xl px-4 text-xs font-bold transition ${
                 selectedDate === todayStr
-                  ? "bg-[#1f4e42] text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  ? "bg-[#0A4731] text-white shadow-xs"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
               Today
@@ -413,7 +429,7 @@ export default function AdminAttendance() {
             <select
               value={selectedRole}
               onChange={(e) => setSelectedRole(e.target.value)}
-              className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-xs font-semibold text-gray-800 outline-none cursor-pointer"
+              className="h-11 cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-800 outline-none transition focus:border-[#0A4731] focus:bg-white"
             >
               <option value="All">All Departments</option>
               <option value="Chef">Chefs</option>
@@ -428,7 +444,7 @@ export default function AdminAttendance() {
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-xs font-semibold text-gray-800 outline-none cursor-pointer"
+              className="h-11 cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-800 outline-none transition focus:border-[#0A4731] focus:bg-white"
             >
               <option value="All">All Statuses</option>
               <option value="Present">Present</option>
@@ -443,19 +459,20 @@ export default function AdminAttendance() {
           <div className="relative min-w-[240px]">
             <Search
               size={15}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
             />
             <input
               type="text"
               placeholder="Search by name, ID, phone..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2 pl-9 pr-3 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#1f4e42] focus:bg-white"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-8 text-xs text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#0A4731] focus:bg-white"
             />
             {search && (
               <button
                 onClick={() => setSearch("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
               >
                 <X size={13} />
               </button>
@@ -463,11 +480,18 @@ export default function AdminAttendance() {
           </div>
         </div>
 
+        {error && (
+          <div role="alert" className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-white px-5 py-3 text-sm text-rose-700 shadow-sm">
+            <span>{error}</span>
+            <button type="button" onClick={fetchAttendance} className="text-xs font-bold underline">Retry</button>
+          </div>
+        )}
+
         {/* Attendance Records Table */}
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-orange-100 bg-orange-50 text-[11px] font-bold uppercase tracking-wider text-orange-700">
+              <thead className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold uppercase tracking-wider text-slate-600">
                 <tr>
                   <th className="px-5 py-3.5">Employee</th>
                   <th className="px-4 py-3.5">Department</th>
@@ -480,25 +504,25 @@ export default function AdminAttendance() {
                   <th className="px-4 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-slate-100">
                 {loading ? (
                   <tr>
-                    <td colSpan={9} className="py-16 text-center text-gray-400">
+                    <td colSpan={9} className="py-16 text-center text-slate-400">
                       <div className="flex flex-col items-center justify-center gap-2">
-                        <RefreshCw size={24} className="animate-spin text-[#1f4e42]" />
+                        <RefreshCw size={24} className="animate-spin text-[#0A4731]" />
                         <span>Loading attendance records...</span>
                       </div>
                     </td>
                   </tr>
                 ) : records.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="py-16 text-center text-gray-400">
+                    <td colSpan={9} className="py-16 text-center text-slate-400">
                       <div className="flex flex-col items-center justify-center gap-2">
-                        <AlertCircle size={28} className="text-gray-300" />
-                        <span className="font-semibold text-gray-600">
+                        <AlertCircle size={28} className="text-slate-300" />
+                        <span className="font-semibold text-slate-700">
                           No attendance records found for this date.
                         </span>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-slate-400">
                           Try changing filters or select a different date.
                         </span>
                       </div>
@@ -506,7 +530,6 @@ export default function AdminAttendance() {
                   </tr>
                 ) : (
                   records.map((r) => {
-                    const isClockedIn = Boolean(r.check_in);
                     const isWorking = Boolean(r.check_in && !r.check_out);
                     const isCompleted = Boolean(r.check_in && r.check_out);
                     const isAbsent = !r.check_in || r.attendance_status === "Absent";
@@ -514,7 +537,7 @@ export default function AdminAttendance() {
                     return (
                       <tr
                         key={r.employee_id}
-                        className="transition hover:bg-gray-50/70"
+                        className="transition-colors hover:bg-slate-50/70"
                       >
                         {/* Employee Details */}
                         <td className="px-5 py-3.5">
@@ -528,31 +551,31 @@ export default function AdminAttendance() {
                                       : `${BACKEND_BASE_URL}/upload/employee_documents/${r.profile_photo}`
                                   }
                                   alt={r.full_name}
-                                  className="h-10 w-10 rounded-full object-cover border border-gray-200"
+                                  className="h-10 w-10 rounded-full border border-slate-200 object-cover"
                                   onError={(e) => {
                                     e.target.style.display = "none";
                                   }}
                                 />
                               ) : (
-                                <div className="grid h-10 w-10 place-items-center rounded-full bg-[#1f4e42]/10 font-bold text-[#1f4e42]">
+                                <div className="grid h-10 w-10 place-items-center rounded-full bg-[#0A4731]/10 font-bold text-[#0A4731]">
                                   {r.full_name?.charAt(0).toUpperCase()}
                                 </div>
                               )}
                               <span
                                 className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white ${
                                   isWorking
-                                    ? "bg-emerald-500 animate-pulse"
+                                    ? "animate-pulse bg-emerald-500"
                                     : isCompleted
                                     ? "bg-blue-500"
-                                    : "bg-gray-300"
+                                    : "bg-slate-300"
                                 }`}
                               />
                             </div>
                             <div>
-                              <p className="font-bold text-gray-900 leading-tight">
+                              <p className="font-bold leading-tight text-slate-900">
                                 {r.full_name}
                               </p>
-                              <p className="text-[10px] text-gray-500 font-mono">
+                              <p className="font-mono text-[10px] text-slate-500">
                                 {r.employee_id}
                               </p>
                             </div>
@@ -562,14 +585,14 @@ export default function AdminAttendance() {
                         {/* Department / Role */}
                         <td className="px-4 py-3.5">
                           <span
-                            className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                            className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                               r.employee_type === "Chef"
-                                ? "bg-amber-100 text-amber-800"
+                                ? "bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-600/20"
                                 : r.employee_type === "Server"
-                                ? "bg-purple-100 text-purple-800"
+                                ? "bg-purple-50 text-purple-800 ring-1 ring-inset ring-purple-600/20"
                                 : r.employee_type === "Delivery Partner"
-                                ? "bg-sky-100 text-sky-800"
-                                : "bg-gray-100 text-gray-800"
+                                ? "bg-sky-50 text-sky-800 ring-1 ring-inset ring-sky-600/20"
+                                : "bg-slate-100 text-slate-700"
                             }`}
                           >
                             {r.employee_type}
@@ -577,13 +600,13 @@ export default function AdminAttendance() {
                         </td>
 
                         {/* Shift Times */}
-                        <td className="px-4 py-3.5 text-gray-600">
+                        <td className="px-4 py-3.5 text-slate-600">
                           {r.start_time ? (
                             <span>
                               {r.start_time.slice(0, 5)} - {r.end_time ? r.end_time.slice(0, 5) : "--"}
                             </span>
                           ) : (
-                            <span className="text-gray-400">Regular</span>
+                            <span className="text-slate-400">Regular</span>
                           )}
                         </td>
 
@@ -599,28 +622,28 @@ export default function AdminAttendance() {
                               )}
                             </div>
                           ) : (
-                            <span className="text-gray-400">--</span>
+                            <span className="text-slate-400">--</span>
                           )}
                         </td>
 
                         {/* Clock Out */}
                         <td className="px-4 py-3.5">
                           {r.check_out ? (
-                            <span className="font-semibold text-gray-800">
+                            <span className="font-semibold text-slate-800">
                               {formatTimeStr(r.check_out)}
                             </span>
                           ) : isWorking ? (
                             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800">
-                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-ping" />
+                              <span className="h-1.5 w-1.5 animate-ping rounded-full bg-emerald-600" />
                               Working
                             </span>
                           ) : (
-                            <span className="text-gray-400">--</span>
+                            <span className="text-slate-400">--</span>
                           )}
                         </td>
 
                         {/* Duration */}
-                        <td className="px-4 py-3.5 font-mono font-bold text-gray-800">
+                        <td className="px-4 py-3.5 font-mono font-bold text-slate-800">
                           {r.total_hours
                             ? `${r.total_hours} hrs`
                             : r.duration_seconds
@@ -633,12 +656,12 @@ export default function AdminAttendance() {
                           <span
                             className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
                               r.attendance_status === "Late"
-                                ? "bg-amber-100 text-amber-900 border border-amber-300"
+                                ? "border border-amber-300 bg-amber-50 text-amber-900"
                                 : r.attendance_status === "Absent" || isAbsent
-                                ? "bg-rose-100 text-rose-800 border border-rose-200"
+                                ? "border border-rose-200 bg-rose-50 text-rose-800"
                                 : r.attendance_status === "Half Day"
-                                ? "bg-indigo-100 text-indigo-800 border border-indigo-200"
-                                : "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                                ? "border border-indigo-200 bg-indigo-50 text-indigo-800"
+                                : "border border-emerald-200 bg-emerald-50 text-emerald-800"
                             }`}
                           >
                             {isAbsent ? "Absent" : r.attendance_status || "Present"}
@@ -646,35 +669,35 @@ export default function AdminAttendance() {
                         </td>
 
                         {/* Notes */}
-                        <td className="px-4 py-3.5 text-gray-500 max-w-[140px] truncate">
+                        <td className="max-w-[140px] truncate px-4 py-3.5 text-slate-500">
                           {r.notes || "—"}
                         </td>
 
                         {/* Action buttons */}
                         <td className="px-4 py-3.5 text-right">
-                          <div className="inline-flex items-center gap-1">
+                          <div className="inline-flex items-center gap-1.5">
                             <button
                               onClick={() => handleViewHistory(r)}
                               title={`View attendance history for ${r.full_name}`}
                               aria-label={`View attendance history for ${r.full_name}`}
-                              className="grid h-7 w-7 place-items-center rounded-lg border border-gray-200 bg-white text-[#1f4e42] transition hover:bg-emerald-50"
+                              className="grid h-8 w-8 place-items-center rounded-xl bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200 transition hover:bg-sky-100"
                             >
-                              <Eye size={13} />
+                              <Eye size={14} />
                             </button>
                             <button
                               onClick={() => handleEditClick(r)}
                               title="Edit Attendance"
-                              className="grid h-7 w-7 place-items-center rounded-lg border border-gray-200 bg-white text-gray-600 transition hover:bg-gray-100 hover:text-gray-900"
+                              className="grid h-8 w-8 place-items-center rounded-xl bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200 transition hover:bg-slate-200"
                             >
-                              <Pencil size={13} />
+                              <Pencil size={14} />
                             </button>
                             {r.attendance_record_id && (
                               <button
                                 onClick={() => handleDeleteRecord(r)}
                                 title="Delete attendance entry"
-                                className="grid h-7 w-7 place-items-center rounded-lg border border-gray-200 bg-white text-rose-600 transition hover:bg-rose-50 hover:text-rose-700"
+                                className="grid h-8 w-8 place-items-center rounded-xl bg-rose-50 text-rose-600 ring-1 ring-inset ring-rose-200 transition hover:bg-rose-100"
                               >
-                                <Trash2 size={13} />
+                                <Trash2 size={14} />
                               </button>
                             )}
                           </div>
@@ -690,36 +713,36 @@ export default function AdminAttendance() {
 
         {/* Edit / Mark Attendance Modal */}
         {modalOpen && (
-          <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <div className="relative w-full max-w-lg rounded-2xl bg-white shadow-2xl overflow-hidden">
-              <div className="flex items-center justify-between border-b border-gray-100 bg-gray-50 px-6 py-4">
+          <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs">
+            <div className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
+              <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/90 px-6 py-4">
                 <div className="flex items-center gap-2">
-                  <CalendarCheck size={18} className="text-[#1f4e42]" />
-                  <h3 className="font-bold text-gray-900">
+                  <CalendarCheck size={18} className="text-[#0A4731]" />
+                  <h3 className="font-bold text-slate-900">
                     {modalData.attendance_record_id ? "Edit Attendance" : "Mark Attendance"}
                   </h3>
                 </div>
                 <button
                   onClick={() => setModalOpen(false)}
-                  className="grid h-8 w-8 place-items-center rounded-lg text-gray-400 hover:bg-gray-200 hover:text-gray-700"
+                  className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-slate-200 hover:text-slate-700"
                 >
                   <X size={18} />
                 </button>
               </div>
 
-              <form onSubmit={handleSaveModal} className="p-6 space-y-4">
+              <form onSubmit={handleSaveModal} className="space-y-4 p-6">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-gray-500 mb-1">
+                  <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
                     Employee
                   </label>
-                  <div className="rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-xs font-semibold text-gray-900">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-900">
                     {modalData.employee_name} ({modalData.employee_id})
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold uppercase text-gray-500 mb-1">
+                    <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
                       Date
                     </label>
                     <input
@@ -729,11 +752,11 @@ export default function AdminAttendance() {
                         setModalData({ ...modalData, date: e.target.value })
                       }
                       required
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs font-medium outline-none focus:border-[#1f4e42]"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium outline-none focus:border-[#0A4731] focus:bg-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase text-gray-500 mb-1">
+                    <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
                       Status
                     </label>
                     <select
@@ -741,7 +764,7 @@ export default function AdminAttendance() {
                       onChange={(e) =>
                         setModalData({ ...modalData, status: e.target.value })
                       }
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs font-semibold outline-none focus:border-[#1f4e42]"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold outline-none focus:border-[#0A4731] focus:bg-white"
                     >
                       <option value="Present">Present</option>
                       <option value="Late">Late</option>
@@ -754,7 +777,7 @@ export default function AdminAttendance() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold uppercase text-gray-500 mb-1">
+                    <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
                       Clock In Time
                     </label>
                     <input
@@ -763,11 +786,11 @@ export default function AdminAttendance() {
                       onChange={(e) =>
                         setModalData({ ...modalData, check_in: e.target.value })
                       }
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs font-medium outline-none focus:border-[#1f4e42]"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium outline-none focus:border-[#0A4731] focus:bg-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase text-gray-500 mb-1">
+                    <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
                       Clock Out Time
                     </label>
                     <input
@@ -776,13 +799,13 @@ export default function AdminAttendance() {
                       onChange={(e) =>
                         setModalData({ ...modalData, check_out: e.target.value })
                       }
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs font-medium outline-none focus:border-[#1f4e42]"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium outline-none focus:border-[#0A4731] focus:bg-white"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-gray-500 mb-1">
+                  <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
                     Notes / Remarks
                   </label>
                   <textarea
@@ -792,22 +815,22 @@ export default function AdminAttendance() {
                       setModalData({ ...modalData, notes: e.target.value })
                     }
                     placeholder="e.g. Late approved by manager, sick leave..."
-                    className="w-full rounded-xl border border-gray-200 p-3 text-xs outline-none focus:border-[#1f4e42]"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs outline-none focus:border-[#0A4731] focus:bg-white"
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-2 border-t border-gray-100 pt-4">
+                <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-4">
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
-                    className="rounded-xl border border-gray-200 px-4 py-2 text-xs font-bold text-gray-600 hover:bg-gray-50"
+                    className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={savingRecord}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#1f4e42] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#163b32] disabled:opacity-50"
+                    className="admin-primary-button inline-flex items-center gap-1.5 rounded-xl px-5 py-2 text-xs font-bold text-white transition disabled:opacity-50"
                   >
                     {savingRecord ? "Saving..." : "Save Record"}
                   </button>
@@ -818,21 +841,21 @@ export default function AdminAttendance() {
         )}
 
         {historyEmployee && (
-          <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+          <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs">
             <section
               role="dialog"
               aria-modal="true"
               aria-labelledby="attendance-history-title"
               className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
             >
-              <div className="flex items-center justify-between border-b border-gray-100 bg-gray-50 px-5 py-4 sm:px-6">
+              <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/90 px-5 py-4 sm:px-6">
                 <div className="flex items-center gap-3">
-                  <CalendarCheck size={18} className="text-[#1f4e42]" />
+                  <CalendarCheck size={18} className="text-[#0A4731]" />
                   <div>
-                    <h2 id="attendance-history-title" className="font-bold text-gray-900">
+                    <h2 id="attendance-history-title" className="font-bold text-slate-900">
                       Attendance History
                     </h2>
-                    <p className="mt-0.5 text-xs text-gray-500">
+                    <p className="mt-0.5 text-xs text-slate-500">
                       {historyEmployee.full_name} · {historyEmployee.employee_id}
                     </p>
                   </div>
@@ -841,7 +864,7 @@ export default function AdminAttendance() {
                   type="button"
                   onClick={() => setHistoryEmployee(null)}
                   aria-label="Close attendance history"
-                  className="grid h-8 w-8 place-items-center rounded-lg text-gray-400 hover:bg-gray-200 hover:text-gray-700"
+                  className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-slate-200 hover:text-slate-700"
                 >
                   <X size={18} />
                 </button>

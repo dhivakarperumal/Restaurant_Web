@@ -156,7 +156,7 @@ function PayslipTemplate({ payslip }) {
   );
 }
 
-function Modal({ open, onClose, title, children }) {
+function Modal({ open, onClose, title, subtitle, children }) {
   if (!open) return null;
   return (
     <ModalPortal>
@@ -164,20 +164,21 @@ function Modal({ open, onClose, title, children }) {
         className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4"
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
-        <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[#e7e0d8] bg-white p-6 shadow-2xl">
-          <div className="flex items-start justify-between gap-4 mb-6">
+        <div className="scrollbar-hide w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#e7e0d8] bg-white shadow-2xl">
+          <header className="flex items-start justify-between gap-4 px-6 py-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
             <div>
-              <h2 className="text-xl font-semibold text-[#1f3228]">{title}</h2>
+              <h2 className="text-xl font-semibold text-white">{title}</h2>
+              {subtitle && <p className="mt-1 text-sm text-white/75">{subtitle}</p>}
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-[#e7e0d8] bg-[#f8f7f4] p-2 text-[#44534a] hover:bg-[#f2f3f0] hover:text-[#1f3228] transition"
+              className="rounded-full border border-white/25 bg-white/10 p-2 text-white/85 transition hover:bg-white/20 hover:text-white"
             >
               <X size={20} />
             </button>
-          </div>
-          {children}
+          </header>
+          <div className="p-6">{children}</div>
         </div>
       </div>
     </ModalPortal>
@@ -555,7 +556,12 @@ export default function EmployeeSalary() {
         })}
       </div>
 
-      <Modal open={showForm} onClose={resetForm} title={editId ? 'Edit Salary Payment' : 'Record Salary Payment'}>
+      <Modal
+        open={showForm}
+        onClose={resetForm}
+        title={editId ? 'Edit Salary Payment' : 'Record Salary Payment'}
+        subtitle="Review attendance and salary details before confirming payment."
+      >
         <form onSubmit={handleSave} className="space-y-6">
           <section className={sectionClass}>
             <div className="mb-5 flex items-center gap-2">
@@ -709,19 +715,18 @@ export default function EmployeeSalary() {
             </section>
           )}
 
-          <div className="flex flex-wrap justify-end gap-3 pt-2">
+          <footer className="-mx-6 -mb-6 mt-6 flex flex-wrap justify-end gap-3 border-t border-white/10 px-6 py-4" style={{ background: 'var(--admin-sidebar-bg)' }}>
             <button type="button" onClick={resetForm} disabled={loading}
-              className="px-5 py-2.5 rounded-xl text-sm font-medium text-[#44534a] hover:bg-[#f8f7f4] transition">
+              className="rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/20">
               {editId ? 'Cancel' : 'Reset'}
             </button>
 
             <button type="submit" disabled={loading || !formData.employee_id || formData.total_salary <= 0 || (formData.alreadyPaid && !editId)}
-              className="inline-flex items-center gap-2 rounded-xl px-8 py-3 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
-              style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}>
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-3 text-sm font-bold text-[#0C3F2E] transition hover:bg-emerald-50 disabled:opacity-60">
               {loading ? <Loader2 size={15} className="animate-spin" /> : <DollarSign size={15} />}
               {loading ? 'Processing...' : (editId ? 'Update Salary' : 'Pay Salary')}
             </button>
-          </div>
+          </footer>
         </form>
       </Modal>
 
@@ -875,7 +880,7 @@ export default function EmployeeSalary() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-[#44534a]">
-              <thead className="bg-orange-50 text-orange-700 border-b border-orange-100">
+              <thead className="border-b border-white/15 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
                 <tr>
                   <th className="px-4 py-4 rounded-l-lg font-medium">Employee</th>
                   <th className="px-4 py-4 font-medium">Period</th>
@@ -950,6 +955,7 @@ export default function EmployeeSalary() {
           open={!!selectedSalaryEmployee}
           onClose={() => setSelectedSalaryEmployee(null)}
           title="Employee Salary History"
+          subtitle="View salary payments and deductions for this employee."
         >
           <div className="space-y-5">
 
@@ -1215,24 +1221,27 @@ export default function EmployeeSalary() {
         <ModalPortal>
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
             <div className="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-              <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-[#f8f7f4]">
-                <h3 className="font-bold text-[#1f3228]">Payslip Preview</h3>
+              <header className="flex items-center justify-between p-4 text-white" style={{ background: 'var(--admin-sidebar-bg)' }}>
+                <div>
+                  <h3 className="font-bold text-white">Payslip Preview</h3>
+                  <p className="mt-1 text-sm text-white/75">Review and print this salary slip.</p>
+                </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handlePrint}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#1f3228] px-4 py-2 text-sm font-medium text-white hover:bg-[#28523c] transition shadow-sm"
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-medium text-white transition shadow-sm hover:bg-white/20"
                   >
                     <Printer size={15} />
                     Print
                   </button>
-                  <button onClick={() => setSelectedPayslip(null)} className="p-2 text-[#748078] hover:text-[#56645b] hover:bg-[#f2f3f0] rounded-lg transition">
+                  <button onClick={() => setSelectedPayslip(null)} className="rounded-lg p-2 text-white/80 transition hover:bg-white/15 hover:text-white">
                     <X size={20} />
                   </button>
                 </div>
-              </div>
+              </header>
 
               {/* Printable Area */}
-              <div className="bg-[#f8f7f4] overflow-y-auto" ref={payslipRef}>
+              <div className="scrollbar-hide bg-[#f8f7f4] overflow-y-auto" ref={payslipRef}>
                 <PayslipTemplate payslip={selectedPayslip} />
               </div>
             </div>
