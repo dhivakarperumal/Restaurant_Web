@@ -276,17 +276,17 @@ const ChefInventoryRequests = () => {
       )}
 
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4" onMouseDown={(event) => event.target === event.currentTarget && setIsModalOpen(false)}>
-          <section role="dialog" aria-modal="true" aria-labelledby="new-chef-request-title" className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <div className="admin-theme fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md" onMouseDown={(event) => event.target === event.currentTarget && setIsModalOpen(false)}>
+          <section role="dialog" aria-modal="true" aria-labelledby="new-chef-request-title" className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#e7e0d8] bg-white shadow-2xl">
+            <header className="flex shrink-0 items-center justify-between gap-4 px-5 py-4 text-white md:px-6" style={{ background: "var(--admin-sidebar-bg)" }}>
               <div>
-                <h2 id="new-chef-request-title" className="text-lg font-bold text-slate-900">Add New Request</h2>
-                <p className="mt-1 text-sm text-slate-500">Add kitchen items and quantities.</p>
+                <h2 id="new-chef-request-title" className="text-lg font-bold text-white">Add New Request</h2>
+                <p className="mt-1 text-sm text-white/70">Add kitchen items and quantities.</p>
               </div>
-              <button type="button" onClick={() => setIsModalOpen(false)} aria-label="Close dialog" className="rounded-md p-2 text-slate-500 hover:bg-slate-100"><X size={18} /></button>
-            </div>
+              <button type="button" onClick={() => setIsModalOpen(false)} aria-label="Close dialog" className="rounded-full border border-white/25 bg-white/10 p-2 text-white/85 transition hover:bg-white/20 hover:text-white"><X size={18} /></button>
+            </header>
 
-            <form onSubmit={handleSubmit} className="space-y-5 p-5">
+            <form id="chef-request-form" onSubmit={handleSubmit} className="hide-scrollbar min-h-0 flex-1 space-y-5 overflow-y-auto p-4 md:p-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="space-y-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2">Priority
                   <select className={fieldClass} value={form.priority} onChange={(event) => setForm({ ...form, priority: event.target.value })}>
@@ -333,11 +333,11 @@ const ChefInventoryRequests = () => {
                 <textarea className={fieldClass} rows="3" value={form.notes} onChange={(event) => setForm({ ...form, notes: event.target.value })} placeholder="Optional request notes" />
               </label>
 
-              <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
-                <button type="button" onClick={() => setIsModalOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700">Cancel</button>
-                <button type="submit" disabled={isSaving} className="rounded-lg bg-[#1a3c36] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60">{isSaving ? "Saving..." : "Send Request"}</button>
-              </div>
             </form>
+            <footer className="flex shrink-0 justify-end gap-3 border-t border-white/10 px-4 py-4" style={{ background: "var(--admin-sidebar-bg)" }}>
+              <button type="button" onClick={() => setIsModalOpen(false)} className="rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20">Cancel</button>
+              <button form="chef-request-form" type="submit" disabled={isSaving} className="rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0C3F2E] transition hover:bg-emerald-50 disabled:opacity-60">{isSaving ? "Saving..." : "Send Request"}</button>
+            </footer>
           </section>
         </div>
       )}

@@ -76,36 +76,46 @@ const GalleryManagement = () => {
       title: "Total Albums",
       value: totalAlbums,
       subtext: "All gallery albums",
+      badge: "All",
       icon: Package,
-      color: "#f97316",
+      gradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)",
+      glow: "#60A5FA",
     },
     {
       title: "Total Photos",
       value: totalPhotos,
       subtext: "Across all albums",
+      badge: "Media",
       icon: ImageIcon,
-      color: "#10b981",
+      gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)",
+      glow: "#34D399",
     },
     {
       title: "Total Views",
       value: "0", // Views not tracked yet
       subtext: "Album & photo views",
+      badge: "Views",
       icon: MonitorPlay,
-      color: "#3b82f6",
+      gradient: "linear-gradient(135deg, #0F766E 0%, #134E4A 100%)",
+      glow: "#2DD4BF",
     },
     {
       title: "Active Albums",
       value: activeAlbums,
-      subtext: "Currently active",
+      subtext: "Currently visible",
+      badge: "Live",
       icon: Users,
-      color: "#ec4899",
+      gradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)",
+      glow: "#A78BFA",
     },
     {
       title: "Inactive Albums",
       value: inactiveAlbums,
-      subtext: "Currently inactive",
+      subtext: "Currently hidden",
+      badge: "Hidden",
       icon: Star,
-      color: "#8b5cf6",
+      gradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)",
+      glow: "#FBBF24",
     },
   ];
 
@@ -141,33 +151,38 @@ const GalleryManagement = () => {
   const handleView = (albumId) => navigate(`/admin/gallery/${albumId}`);
 
   return (
-    <div className="min-h-screen  p-2 md:p-2">
-      <div className="mx-auto max-w-[1500px]">
-        
+    <div className="space-y-6 pb-8">
+      <div className="mx-auto max-w-[1500px] space-y-6">
         {/* ── HEADER ── */}
-        <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-[2.1rem] font-bold tracking-[-0.05em] text-[#1f1d1b]">
+            <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-[1.75rem]">
               Gallery Management
             </h1>
-            <p className="mt-1 text-[13px] text-[#646464]">
-              Dashboard <span className="mx-2 text-[#9a9a9a]">&gt;</span>
-              <span className="font-medium text-[#2a2a2a]">Gallery Management</span>
+            <p className="mt-1 text-xs font-medium text-slate-500">
+              Dashboard <span className="mx-1.5 text-slate-400">&gt;</span>
+              <span className="font-semibold text-slate-700">Gallery Management</span>
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <button className="inline-flex h-[42px] items-center gap-2 rounded-xl border border-[#d9d6d2] bg-white px-4 text-[14px] font-medium text-[#2d2d2d] shadow-sm transition hover:bg-[#faf7f3]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              className="inline-flex h-[40px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+            >
               <Download className="h-4 w-4" />
               Export
             </button>
-            <button className="inline-flex h-[42px] items-center gap-2 rounded-xl border border-[#d9d6d2] bg-white px-4 text-[14px] font-medium text-[#2d2d2d] shadow-sm transition hover:bg-[#faf7f3]">
+            <button
+              type="button"
+              className="inline-flex h-[40px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+            >
               <Upload className="h-4 w-4" />
               Import
             </button>
             <Link
               to="/admin/gallery/add"
-              className="inline-flex h-[42px] items-center gap-2 rounded-xl bg-[#162420] px-4 text-[14px] font-semibold text-white shadow-md transition hover:bg-[#1a3c36]"
+              className="admin-primary-button inline-flex h-[40px] items-center gap-2 rounded-xl px-4 text-xs font-bold text-white shadow-sm transition active:scale-95"
             >
               <Plus className="h-4 w-4" />
               Add New Album
@@ -176,296 +191,394 @@ const GalleryManagement = () => {
         </div>
 
         {/* ── STAT CARDS ── */}
-        <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {statCards.map((card) => {
             const Icon = card.icon;
             return (
-              <div key={card.title} className="relative flex min-h-[194px] flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-5 shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)] sm:p-6" style={{ background: `linear-gradient(135deg, #ffffff 48%, ${card.color}12 100%)` }}>
+              <div
+                key={card.title}
+                className="relative flex min-h-[144px] flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-5 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)]"
+                style={{ background: card.gradient }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-35 blur-2xl"
+                  style={{ backgroundColor: card.glow }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-10 left-6 h-24 w-24 rounded-full opacity-20 blur-2xl"
+                  style={{ backgroundColor: card.glow }}
+                />
                 <div className="relative z-10 flex items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1 pt-1">
-                    <p className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{card.title}</p>
-                    <p className="mt-4 truncate text-[30px] font-black leading-none tracking-tight text-slate-900">{card.value}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-white/80">
+                      {card.title}
+                    </p>
+                    <p className="mt-2.5 truncate text-3xl font-black leading-none tracking-tight text-white">
+                      {card.value}
+                    </p>
                   </div>
-                  <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[18px] text-white shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)]" style={{ backgroundColor: card.color }}><Icon className="h-7 w-7" /></span>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm">
+                    <Icon className="h-5 w-5" />
+                  </span>
                 </div>
-                <div className="relative z-10 mt-5 flex items-center gap-2 border-t border-slate-100/90 pt-3.5 text-xs">
-                  <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 text-[11px] font-bold text-emerald-600">Live</span>
-                  <span className="truncate font-medium text-slate-500">{card.subtext}</span>
-                  <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: card.color }} />
+                <div className="relative z-10 mt-4 flex items-center gap-2 rounded-xl border border-white/20 bg-black/20 px-3 py-1.5 text-xs backdrop-blur-sm">
+                  <span className="inline-flex shrink-0 items-center rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                    {card.badge}
+                  </span>
+                  <span className="truncate font-medium text-white/85">{card.subtext}</span>
                 </div>
-                <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: card.color }} />
               </div>
             );
           })}
         </div>
 
-        {/* ── MAIN CONTENT AREA ── */}
-        <div className="rounded-2xl border border-[#e7e0d8] bg-white p-2 shadow-sm">
-          
-          {/* TOOLBAR */}
-          <div className="p-3 flex flex-col gap-3 lg:flex-row lg:flex-nowrap lg:items-center lg:justify-between mt-2">
-            
-            {/* Search & Filters */}
-            <div className="flex flex-wrap items-center gap-3 lg:flex-nowrap lg:shrink-0">
-              <div className="relative w-full max-w-[260px]">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a7a7a]" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search albums..."
-                  className="h-[42px] w-full rounded-xl border border-[#dfe2e5] bg-white pl-9 pr-3 text-[13px] text-[#2d2d2d] outline-none placeholder:text-[#8a8a8a] focus:border-[#d2bc8a]"
-                />
-              </div>
+        {/* ── TOOLBAR ── */}
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] lg:flex-row lg:items-center">
+          <div className="flex flex-1 flex-wrap items-center gap-3">
+            <div className="relative w-full sm:max-w-[300px]">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search albums..."
+                className="h-[40px] w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm font-medium text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#0A4731] focus:bg-white focus:ring-2 focus:ring-[#0A4731]/15"
+              />
             </div>
-
-            {/* Sort & View Toggles */}
-            <div className="flex items-center gap-3">
-            
-              
-           <div className="relative">
-                <select 
-                  value={categoryFilter}
-                  onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="h-[42px] appearance-none rounded-xl border border-[#dfe2e5] bg-white pl-3 pr-8 text-[13px] font-medium text-[#2d2d2d] outline-none focus:border-[#d2bc8a] cursor-pointer"
-                >
-                  <option value="All Categories">All Categories</option>
-                  <option value="Photo Frames">Photo Frames</option>
-                  <option value="Collage Frames">Collage Frames</option>
-                  <option value="Photo Prints">Photo Prints</option>
-                  <option value="Canvas Prints">Canvas Prints</option>
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#666]" />
-              </div>
-
-              <div className="relative">
-                <select 
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  className="h-[42px] appearance-none rounded-xl border border-[#dfe2e5] bg-white pl-3 pr-8 text-[13px] font-medium text-[#2d2d2d] outline-none focus:border-[#d2bc8a] cursor-pointer"
-                >
-                  <option value="All Status">All Status</option>
-                  <option value="Active">Active</option>
-                  <option value="Inactive">Inactive</option>
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#666]" />
-              </div>
-
-              <div className="flex overflow-hidden rounded-xl border border-[#dfe2e5] bg-white">
-                <button
-                  onClick={() => setViewMode("table")}
-                  className={`flex h-[40px] w-[40px] items-center justify-center border-r border-[#dfe2e5] transition ${
-                    viewMode === "table" ? "bg-[#f2f3f0] text-[#1a3c36]" : "text-[#6a6a6a] hover:bg-[#faf9f8]"
-                  }`}
-                >
-                  <List className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => setViewMode("card")}
-                  className={`flex h-[40px] w-[40px] items-center justify-center transition ${
-                    viewMode === "card" ? "bg-[#162420] text-white" : "text-[#6a6a6a] hover:bg-[#faf9f8]"
-                  }`}
-                >
-                  <LayoutGrid className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
+            <span className="inline-flex shrink-0 items-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600">
+              {filteredAlbums.length} of {albums.length} albums
+            </span>
           </div>
 
-          
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="relative">
+              <select
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+                className="h-[40px] cursor-pointer appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-3.5 pr-9 text-xs font-semibold text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white focus:ring-2 focus:ring-[#0A4731]/15"
+              >
+                <option value="All Categories">All Categories</option>
+                <option value="Photo Frames">Photo Frames</option>
+                <option value="Collage Frames">Collage Frames</option>
+                <option value="Photo Prints">Photo Prints</option>
+                <option value="Canvas Prints">Canvas Prints</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            </div>
 
-          {/* TABLE CONTENT */}
-          <div className="overflow-x-auto p-1">
-            {viewMode === "card" ? (
-              <div className="grid gap-4 p-2 sm:grid-cols-2 xl:grid-cols-3">
-                {loading ? (
-                  <div className="col-span-full flex min-h-[200px] items-center justify-center text-sm text-[#5d5d5d]">
-                    <Loader2 className="mr-2 h-6 w-6 animate-spin text-[#d4a843]" />
-                    Loading albums...
-                  </div>
-                ) : filteredAlbums.length === 0 ? (
-                  <p className="col-span-full px-4 py-10 text-center text-sm text-[#6a6a6a]">No albums found.</p>
-                ) : (
-                  filteredAlbums.map((album) => {
-                    const isActive = album.status === "Active";
-                    return (
-                      <article key={album.album_id} className="overflow-hidden rounded-xl border border-[#e7e0d8] bg-white shadow-sm transition-shadow hover:shadow-md">
-                        <div className="h-48 w-full bg-[#f3f0ec] bg-cover bg-center" style={{ backgroundImage: getImageUrl(album.cover_image) }} />
-                        <div className="p-4">
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                              <h2 className="truncate text-base font-bold text-[#1f1d1b]">{album.title}</h2>
-                              <p className="mt-1 text-xs text-[#7a7a7a]">{album.album_id}</p>
+            <div className="relative">
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="h-[40px] cursor-pointer appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-3.5 pr-9 text-xs font-semibold text-slate-700 outline-none transition focus:border-[#0A4731] focus:bg-white focus:ring-2 focus:ring-[#0A4731]/15"
+              >
+                <option value="All Status">All Status</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            </div>
+
+            <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
+              <button
+                type="button"
+                onClick={() => setViewMode("table")}
+                aria-label="Table View"
+                title="Table View"
+                className={`rounded-lg p-2 transition-all ${
+                  viewMode === "table"
+                    ? "bg-[#0A4731] text-white shadow-sm"
+                    : "text-slate-500 hover:text-slate-800"
+                }`}
+              >
+                <List className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("card")}
+                aria-label="Card View"
+                title="Card View"
+                className={`rounded-lg p-2 transition-all ${
+                  viewMode === "card"
+                    ? "bg-[#0A4731] text-white shadow-sm"
+                    : "text-slate-500 hover:text-slate-800"
+                }`}
+              >
+                <LayoutGrid className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* ── MAIN CONTENT AREA ── */}
+        {viewMode === "card" ? (
+          loading ? (
+            <div className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+              <Loader2 className="mb-3 h-7 w-7 animate-spin text-[#0A4731]" />
+              <p className="text-sm font-semibold text-slate-500">Loading albums...</p>
+            </div>
+          ) : filteredAlbums.length === 0 ? (
+            <div className="rounded-2xl border border-slate-200/90 bg-white py-16 text-center shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+              <ImageIcon className="mx-auto mb-2.5 h-8 w-8 text-slate-300" />
+              <p className="text-sm font-bold text-slate-500">No albums found.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {filteredAlbums.map((album) => {
+                const isActive = album.status === "Active";
+                return (
+                  <article
+                    key={album.album_id}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_20px_-8px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-10px_rgba(15,23,42,0.14)]"
+                  >
+                    <div
+                      className="relative h-48 w-full bg-slate-100 bg-cover bg-center"
+                      style={{ backgroundImage: getImageUrl(album.cover_image) }}
+                    >
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-slate-950/35" />
+                      <span className="absolute left-3 top-3 rounded-lg bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-800 shadow-sm backdrop-blur-sm">
+                        {album.category || "Uncategorized"}
+                      </span>
+                      <span
+                        className={`absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm backdrop-blur-sm ${
+                          isActive
+                            ? "border-emerald-200/80 bg-emerald-600/90 text-white"
+                            : "border-rose-200/80 bg-rose-600/90 text-white"
+                        }`}
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                        {album.status}
+                      </span>
+                      <div className="absolute inset-x-3.5 bottom-3">
+                        <h2 className="truncate text-base font-bold text-white drop-shadow-sm">
+                          {album.title}
+                        </h2>
+                        <p className="mt-0.5 truncate text-[11px] font-medium text-white/75">
+                          ID: {album.album_id}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between gap-4 p-4">
+                      <div className="space-y-3">
+                        <p className="line-clamp-2 min-h-[40px] text-xs font-medium leading-relaxed text-slate-600">
+                          {album.short_description || "No description available."}
+                        </p>
+                        <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/80 px-3.5 py-2 text-xs">
+                          <span className="flex items-center gap-1.5 font-semibold text-slate-700">
+                            <ImageIcon className="h-3.5 w-3.5 text-[#0A4731]" />
+                            {album.photo_count || 0} photos
+                          </span>
+                          <span className="font-medium text-slate-400">
+                            {formatDate(album.created_at).date}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleEdit(album.album_id)}
+                          aria-label="Edit gallery album"
+                          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100"
+                        >
+                          <Pencil className="h-3.5 w-3.5" /> Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleView(album.album_id)}
+                          aria-label="View gallery album"
+                          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100"
+                        >
+                          <Eye className="h-3.5 w-3.5" /> View
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(album.album_id)}
+                          aria-label="Delete gallery album"
+                          className="flex items-center justify-center rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-2 text-xs font-bold text-rose-600 transition-colors hover:bg-rose-100"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )
+        ) : (
+          <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
+            <div className="overflow-x-auto">
+              <table className="min-w-full border-separate border-spacing-0">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/90 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    <th className="whitespace-nowrap px-4 py-3.5">S.No</th>
+                    <th className="whitespace-nowrap px-4 py-3.5">Album</th>
+                    <th className="whitespace-nowrap px-4 py-3.5">Category</th>
+                    <th className="whitespace-nowrap px-4 py-3.5">Photos</th>
+                    <th className="whitespace-nowrap px-4 py-3.5">Status</th>
+                    <th className="whitespace-nowrap px-4 py-3.5">Created At</th>
+                    <th className="whitespace-nowrap px-4 py-3.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {loading ? (
+                    <tr>
+                      <td colSpan="7" className="px-4 py-14 text-center">
+                        <Loader2 className="mx-auto mb-2.5 h-7 w-7 animate-spin text-[#0A4731]" />
+                        <p className="text-sm font-semibold text-slate-500">Loading albums...</p>
+                      </td>
+                    </tr>
+                  ) : filteredAlbums.length === 0 ? (
+                    <tr>
+                      <td colSpan="7" className="px-4 py-14 text-center">
+                        <ImageIcon className="mx-auto mb-2.5 h-8 w-8 text-slate-300" />
+                        <p className="text-sm font-bold text-slate-500">No albums found.</p>
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredAlbums.map((album, index) => {
+                      const isActive = album.status === "Active";
+                      const { date, time } = formatDate(album.created_at);
+                      return (
+                        <tr
+                          key={album.album_id}
+                          className="align-middle transition-colors hover:bg-slate-50/80"
+                        >
+                          <td className="border-t border-slate-100 px-4 py-3.5 text-xs font-bold text-slate-500">
+                            <span className="inline-flex h-7 min-w-[28px] items-center justify-center rounded-lg bg-slate-100 px-2 text-slate-600">
+                              {index + 1}
+                            </span>
+                          </td>
+
+                          {/* Album Info */}
+                          <td className="border-t border-slate-100 px-4 py-3.5">
+                            <div className="flex items-center gap-3">
+                              <div
+                                className="h-12 w-[72px] shrink-0 rounded-xl border border-slate-200/90 bg-slate-100 bg-cover bg-center shadow-sm"
+                                style={{ backgroundImage: getImageUrl(album.cover_image) }}
+                              />
+                              <div>
+                                <div className="text-sm font-bold text-slate-900">
+                                  {album.title}
+                                </div>
+                                <div className="line-clamp-1 max-w-[220px] text-xs font-medium text-slate-500">
+                                  {album.short_description || "—"}
+                                </div>
+                              </div>
                             </div>
-                            <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${isActive ? "bg-[#edf7f1] text-[#2d7b5a]" : "bg-[#fff0f0] text-[#d04d4d]"}`}>
+                          </td>
+
+                          {/* Category */}
+                          <td className="border-t border-slate-100 px-4 py-3.5 text-xs font-semibold text-slate-700">
+                            {album.category || "—"}
+                          </td>
+
+                          {/* Photos */}
+                          <td className="border-t border-slate-100 px-4 py-3.5 text-xs font-semibold text-slate-700">
+                            <div className="flex items-center gap-1.5">
+                              <ImageIcon className="h-4 w-4 text-slate-400" />
+                              {album.photo_count || 0}
+                            </div>
+                          </td>
+
+                          {/* Status */}
+                          <td className="border-t border-slate-100 px-4 py-3.5">
+                            <span
+                              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold ${
+                                isActive
+                                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                                  : "border-rose-200 bg-rose-50 text-rose-700"
+                              }`}
+                            >
+                              <span
+                                className={`h-1.5 w-1.5 rounded-full ${
+                                  isActive ? "bg-emerald-600" : "bg-rose-600"
+                                }`}
+                              />
                               {album.status}
                             </span>
-                          </div>
-                          <p className="mt-3 line-clamp-2 min-h-10 text-sm text-[#5f5f5f]">{album.short_description || "No description available."}</p>
-                          <div className="mt-4 flex items-center justify-between border-t border-[#f0ebe6] pt-3 text-xs text-[#6a6a6a]">
-                            <span>{album.category || "Uncategorized"}</span>
-                            <span>{album.photo_count || 0} photos</span>
-                          </div>
-                          <div className="mt-4 flex justify-end gap-2">
-                            <button type="button" onClick={() => handleEdit(album.album_id)} aria-label="Edit gallery album" className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e2d9cf] bg-white text-[#4d4d4d] transition hover:border-[#d0b997] hover:text-[#1a1a1a]">
-                              <Pencil className="h-3.5 w-3.5" />
-                            </button>
-                            <button type="button" onClick={() => handleView(album.album_id)} aria-label="View gallery album" className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e2d9cf] bg-white text-[#4d4d4d] transition hover:border-[#d0b997] hover:text-[#1a1a1a]">
-                              <Eye className="h-3.5 w-3.5" />
-                            </button>
-                            <button type="button" onClick={() => handleDelete(album.album_id)} aria-label="Delete gallery album" className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#f3d7d7] bg-[#fff8f8] text-[#d04d4d] transition hover:bg-[#fff0f0]">
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        </div>
-                      </article>
-                    );
-                  })
-                )}
-              </div>
-            ) : (
-            <table className="min-w-full border-separate border-spacing-0">
-              <thead>
-                <tr className="bg-orange-50 text-left text-sm font-semibold text-orange-700 border-b border-orange-100">
-                  <th className="rounded-tl-md px-4 py-4 whitespace-nowrap">S.No</th>
-                  <th className="px-4 py-4 whitespace-nowrap">Album</th>
-                  <th className="px-4 py-4 whitespace-nowrap">Category</th>
-                  <th className="px-4 py-4 whitespace-nowrap">Photos</th>
-                  <th className="px-4 py-4 whitespace-nowrap">Status</th>
-                  <th className="px-4 py-4 whitespace-nowrap">Created At</th>
-                  <th className="rounded-tr-md px-4 py-4 whitespace-nowrap">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {loading ? (
-                  <tr>
-                    <td colSpan="8" className="px-4 py-10 text-center">
-                      <Loader2 className="h-8 w-8 animate-spin text-[#d4a843] mx-auto mb-2" />
-                      <p className="text-[#6a6a6a] text-sm">Loading albums...</p>
-                    </td>
-                  </tr>
-                ) : filteredAlbums.length === 0 ? (
-                  <tr>
-                    <td colSpan="8" className="px-4 py-10 text-center">
-                      <p className="text-[#6a6a6a] text-sm">No albums found.</p>
-                    </td>
-                  </tr>
-                ) : (
-                  filteredAlbums.map((album) => {
-                    const isActive = album.status === "Active";
-                    const { date, time } = formatDate(album.created_at);
-                    return (
-                      <tr
-                        key={album.album_id}
-                        className="border-b border-[#f0ebe6] align-middle transition-colors hover:bg-[#faf9f8]"
-                      >
-                        <td className="border-t border-[#f0ebe6] px-4 py-3 text-[13px] text-[#5d5d5d]">
-                          {filteredAlbums.indexOf(album) + 1}
-                        </td>
+                          </td>
 
-                        {/* Album Info */}
-                        <td className="border-t border-[#f0ebe6] px-4 py-3">
-                          <div className="flex items-center gap-3">
-                            <div
-                              className="h-12 w-[72px] shrink-0 rounded-lg bg-cover bg-center border border-[#e7e0d8] shadow-inner"
-                              style={{ backgroundImage: getImageUrl(album.cover_image) }}
-                            />
-                            <div>
-                              <div className="text-[14px] font-bold text-[#1f1f1f]">
-                                {album.title}
-                              </div>
-                              <div className="text-[12px] text-[#7a7a7a] line-clamp-1 max-w-[200px]">
-                                {album.short_description || "—"}
-                              </div>
+                          {/* Created At */}
+                          <td className="border-t border-slate-100 px-4 py-3.5 text-xs">
+                            <div className="font-semibold text-slate-700">{date}</div>
+                            <div className="text-slate-400">{time}</div>
+                          </td>
+
+                          {/* Actions */}
+                          <td className="border-t border-slate-100 px-4 py-3.5 text-right">
+                            <div className="flex items-center justify-end gap-2">
+                              <button
+                                type="button"
+                                onClick={() => handleEdit(album.album_id)}
+                                aria-label="Edit gallery album"
+                                className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100"
+                              >
+                                <Pencil className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleView(album.album_id)}
+                                aria-label="View gallery album"
+                                className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100"
+                              >
+                                <Eye className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(album.album_id)}
+                                aria-label="Delete gallery album"
+                                className="flex h-8 w-8 items-center justify-center rounded-xl border border-rose-200 bg-rose-50/70 text-rose-600 transition hover:bg-rose-100"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
                             </div>
-                          </div>
-                        </td>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
 
-                        {/* Category */}
-                        <td className="border-t border-[#f0ebe6] px-4 py-3 text-[13px] text-[#4d4d4d]">
-                          {album.category || "—"}
-                        </td>
+            {/* PAGINATION */}
+            <div className="flex flex-col gap-3 border-t border-slate-100 px-5 py-3.5 text-xs font-medium text-slate-500 md:flex-row md:items-center md:justify-between">
+              <span>
+                Showing {filteredAlbums.length > 0 ? 1 : 0} to {filteredAlbums.length} of {albums.length} albums
+              </span>
 
-                        {/* Photos */}
-                        <td className="border-t border-[#f0ebe6] px-4 py-3 text-[13px] text-[#4d4d4d]">
-                          <div className="flex items-center gap-2">
-                            <ImageIcon className="h-4 w-4 text-[#8a8a8a]" />
-                            {album.photo_count || 0}
-                          </div>
-                        </td>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous page"
+                  className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
 
-                        {/* Status */}
-                        <td className="border-t border-[#f0ebe6] px-4 py-3">
-                          <span
-                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                              isActive
-                                ? "bg-[#edf7f1] text-[#2d7b5a]"
-                                : "bg-[#fff0f0] text-[#d04d4d]"
-                            }`}
-                          >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                isActive ? "bg-[#2d7b5a]" : "bg-[#d04d4d]"
-                              }`}
-                            />
-                            {album.status}
-                          </span>
-                        </td>
+                <button
+                  type="button"
+                  className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0A4731] text-xs font-bold text-white shadow-sm"
+                >
+                  1
+                </button>
 
-                        {/* Created At */}
-                        <td className="border-t border-[#f0ebe6] px-4 py-3 text-[12px] text-[#4d4d4d]">
-                          <div>{date}</div>
-                          <div className="text-[#8a8a8a]">{time}</div>
-                        </td>
-
-                        {/* Actions */}
-                        <td className="border-t border-[#f0ebe6] px-4 py-3">
-                          <div className="flex items-center gap-2">
-                            <button type="button" onClick={() => handleEdit(album.album_id)} aria-label="Edit gallery album" className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e2d9cf] bg-white text-[#4d4d4d] transition hover:border-[#d0b997] hover:text-[#1a1a1a]">
-                              <Pencil className="h-3.5 w-3.5" />
-                            </button>
-                            <button type="button" onClick={() => handleView(album.album_id)} aria-label="View gallery album" className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e2d9cf] bg-white text-[#4d4d4d] transition hover:border-[#d0b997] hover:text-[#1a1a1a]">
-                              <Eye className="h-3.5 w-3.5" />
-                            </button>
-                            <button 
-                              onClick={() => handleDelete(album.album_id)}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#f3d7d7] bg-[#fff8f8] text-[#d04d4d] transition hover:bg-[#fff0f0]"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })
-                )}
-              </tbody>
-            </table>
-            )}
-          </div>
-
-          {/* PAGINATION */}
-          <div className="flex flex-col gap-3 p-4 text-[13px] text-[#6a6a6a] md:flex-row md:items-center md:justify-between border-t border-[#f0ebe6]">
-            <span>
-              Showing {filteredAlbums.length > 0 ? 1 : 0} to {filteredAlbums.length} of {albums.length} albums
-            </span>
-
-            <div className="flex items-center gap-2">
-              <button className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e3dbd2] bg-white text-[#7d7d7d]">
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              
-              <button className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#162420] text-white font-medium">
-                1
-              </button>
-              
-              <button className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e3dbd2] bg-white text-[#7d7d7d]">
-                <ChevronRight className="h-4 w-4" />
-              </button>
+                <button
+                  type="button"
+                  aria-label="Next page"
+                  className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
             </div>
           </div>
-
-        </div>
+        )}
       </div>
       <Outlet />
     </div>

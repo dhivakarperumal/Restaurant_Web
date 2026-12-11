@@ -849,18 +849,17 @@ const AdminReviews = () => {
                     </p>
                   </div>
                 </div>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                aria-label="Close dialog"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white/85 transition hover:bg-white/20 hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  aria-label="Close dialog"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white/85 transition hover:bg-white/20 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </header>
 
-              <div className="hide-scrollbar min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
-              <form id="review-form" onSubmit={handleSubmitReview} className="space-y-4">
+              <form id="review-form" onSubmit={handleSubmitReview} className="hide-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto p-4 md:p-6">
                 {/* UNIQUE ID & PRODUCT SELECTOR */}
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
@@ -1072,7 +1071,6 @@ const AdminReviews = () => {
                 </div>
 
               </form>
-              </div>
               <footer className="flex shrink-0 justify-end gap-3 border-t border-white/10 px-4 py-4" style={{ background: "var(--admin-sidebar-bg)" }}>
                 <button
                   type="button"
@@ -1105,7 +1103,7 @@ const AdminReviews = () => {
               <header className="flex shrink-0 items-center justify-between gap-4 px-5 py-4 text-white" style={{ background: "var(--admin-sidebar-bg)" }}>
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10">
-                  <MessageSquare className="h-5 w-5" />
+                    <MessageSquare className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
                     <h2 id="review-detail-title" className="text-base font-bold text-white">
@@ -1124,8 +1122,7 @@ const AdminReviews = () => {
                 </button>
               </header>
 
-              <div className="hide-scrollbar min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
-              <div className="space-y-3 text-xs">
+              <div className="hide-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto p-4 text-xs md:p-6">
                 <div className="flex items-center justify-between rounded-xl bg-[#faf8f5] p-3">
                   <div>
                     <p className="font-bold text-[#222]">{viewingReview.reviewer_name}</p>
@@ -1211,7 +1208,6 @@ const AdminReviews = () => {
                     </div>
                   </div>
                 </div>
-              </div>
               </div>
               <footer className="flex shrink-0 justify-end border-t border-white/10 px-4 py-4" style={{ background: "var(--admin-sidebar-bg)" }}>
                 <button
