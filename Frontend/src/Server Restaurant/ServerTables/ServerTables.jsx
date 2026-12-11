@@ -861,6 +861,11 @@ export default function ServerTables() {
     return menuUrl.toString();
   };
 
+  const openTableQr = (table) => {
+    setQrTable(table);
+    setQrCodesOpen(true);
+  };
+
   const handlePrintTableQrs = () => {
     const tablesToPrint = qrTable ? [qrTable] : baseTables;
     const qrCodes = qrPrintRef.current?.querySelectorAll("svg");
@@ -1348,12 +1353,25 @@ export default function ServerTables() {
                       </div>
                     </div>
 
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${config.bg}`}
-                    >
-                      <span className={`w-1.5 h-1.5 rounded-full ${config.badge}`} />
-                      {displayStatus}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      {!isAdminTablesPage && (
+                        <button
+                          type="button"
+                          onClick={() => openTableQr(table)}
+                          className="grid h-8 w-8 place-items-center rounded-lg border border-emerald-200 text-emerald-800 transition hover:bg-emerald-50"
+                          title={`Show QR code for Table ${table.table_number}`}
+                          aria-label={`Show QR code for Table ${table.table_number}`}
+                        >
+                          <QrCode className="h-4 w-4" />
+                        </button>
+                      )}
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${config.bg}`}
+                      >
+                        <span className={`w-1.5 h-1.5 rounded-full ${config.badge}`} />
+                        {displayStatus}
+                      </span>
+                    </div>
                   </div>
 
                   {reservationSchedule && (
@@ -1527,10 +1545,7 @@ export default function ServerTables() {
                     <div className="flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
                       <button
                         type="button"
-                        onClick={() => {
-                          setQrTable(table);
-                          setQrCodesOpen(true);
-                        }}
+                        onClick={() => openTableQr(table)}
                         className="rounded-lg border border-emerald-200 p-1.5 text-emerald-800 transition hover:bg-emerald-50"
                         title={`Show QR code for Table ${table.table_number}`}
                         aria-label={`Show QR code for Table ${table.table_number}`}
@@ -1805,6 +1820,16 @@ export default function ServerTables() {
                           </td>
                           <td className="py-3 px-4 text-right">
                             <div className="flex items-center justify-end gap-2">
+                              <button
+                                type="button"
+                                onClick={() => openTableQr(table)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 px-2 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-50"
+                                title={`Show QR code for Table ${table.table_number}`}
+                                aria-label={`Show QR code for Table ${table.table_number}`}
+                              >
+                                <QrCode className="h-3.5 w-3.5" />
+                                QR
+                              </button>
                               {(() => {
                                 const activeBill = getTableActiveBill(table);
                                 const displayStatus = getDisplayStatus(table);
@@ -2530,7 +2555,7 @@ export default function ServerTables() {
         </div>
       )}
       </div>
-      {isAdminTablesPage && qrCodesOpen && (
+      {qrCodesOpen && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
           onClick={(event) => {
