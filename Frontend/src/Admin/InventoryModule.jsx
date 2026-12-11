@@ -495,10 +495,10 @@ function ProductsPage({ readOnly = false }) {
       key: 'actions',
       label: 'Actions',
       render: (row) => (
-        <div className="flex gap-3">
-          <button type="button" className="text-[#FF5A00] transition hover:text-[#E94B00]" title="View" aria-label={`View ${row.product_name}`} onClick={() => setViewProduct(row)}><Eye size={15} /></button>
-          <button type="button" className="text-[#FF5A00] transition hover:text-[#E94B00]" title="Edit" aria-label={`Edit ${row.product_name}`} onClick={() => openEditProduct(row)}><Pencil size={15} /></button>
-          <button type="button" className="text-rose-600 hover:text-rose-800" title="Delete" aria-label={`Delete ${row.product_name}`} onClick={() => deleteProduct(row)}><Trash2 size={15} /></button>
+        <div className="flex gap-2">
+          <button type="button" className="rounded-lg border border-sky-200 bg-sky-50 p-1.5 text-sky-700 transition hover:bg-sky-600 hover:text-white" title="View" aria-label={`View ${row.product_name}`} onClick={() => setViewProduct(row)}><Eye size={14} /></button>
+          <button type="button" className="rounded-lg border border-emerald-200 bg-emerald-50 p-1.5 text-emerald-700 transition hover:bg-emerald-600 hover:text-white" title="Edit" aria-label={`Edit ${row.product_name}`} onClick={() => openEditProduct(row)}><Pencil size={14} /></button>
+          <button type="button" className="rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 transition hover:bg-rose-600 hover:text-white" title="Delete" aria-label={`Delete ${row.product_name}`} onClick={() => deleteProduct(row)}><Trash2 size={14} /></button>
         </div>
       ),
     }] : []),
@@ -509,10 +509,10 @@ function ProductsPage({ readOnly = false }) {
   const outOfStockCount = products.filter(p => (Number(p.current_stock) || 0) === 0).length;
 
   const statCardsData = [
-    { title: readOnly ? "Total Stock Items" : "Total Groceries", value: products.length, icon: Package, accent: "#f97316", iconBg: "bg-orange-500", hint: "Registered inventory items" },
-    { title: "Categories", value: totalCategories, icon: Tags, accent: "#10b981", iconBg: "bg-emerald-500", hint: "Active categories" },
-    { title: "Low Stock", value: lowStockCount, icon: AlertTriangle, accent: "#3b82f6", iconBg: "bg-blue-500", hint: "Below reorder level" },
-    { title: "Out of Stock", value: outOfStockCount, icon: TrendingDown, accent: "#ec4899", iconBg: "bg-pink-500", hint: "No units left" },
+    { title: readOnly ? "Total Stock Items" : "Total Groceries", value: products.length, icon: Package, cardGradient: "linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)", borderColor: "rgba(251, 146, 60, 0.35)", glowColor: "#FB923C", hint: "Registered inventory items" },
+    { title: "Categories", value: totalCategories, icon: Tags, cardGradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)", borderColor: "rgba(52, 211, 153, 0.35)", glowColor: "#34D399", hint: "Active categories" },
+    { title: "Low Stock", value: lowStockCount, icon: AlertTriangle, cardGradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)", borderColor: "rgba(251, 191, 36, 0.35)", glowColor: "#FBBF24", hint: "Below reorder level" },
+    { title: "Out of Stock", value: outOfStockCount, icon: TrendingDown, cardGradient: "linear-gradient(135deg, #BE123C 0%, #881337 100%)", borderColor: "rgba(251, 113, 133, 0.35)", glowColor: "#FB7185", hint: "No units left" },
   ];
 
   return (
@@ -537,50 +537,55 @@ function ProductsPage({ readOnly = false }) {
         )}
         
         <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {statCardsData.map(({ title, value, icon: Icon, accent, iconBg, hint }) => (
+          {statCardsData.map(({ title, value, icon: Icon, cardGradient, borderColor, glowColor, hint }) => (
             <article
               key={title}
-              className="relative flex min-h-[194px] min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-5 shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)] sm:p-6"
-              style={{ background: `linear-gradient(135deg, #ffffff 48%, ${accent}12 100%)` }}
+              style={{ background: cardGradient, borderColor }}
+              className="group relative flex min-h-[168px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-5 text-white shadow-[0_12px_28px_-10px_rgba(15,23,42,0.35)] transition-all duration-250 hover:-translate-y-1 hover:shadow-[0_18px_36px_-10px_rgba(15,23,42,0.45)]"
             >
+              <span aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-30 blur-2xl transition-transform duration-300 group-hover:scale-125 group-hover:opacity-45" style={{ backgroundColor: glowColor }} />
               <div className="relative z-10 flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1 pt-1">
-                  <h3 className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{title}</h3>
-                  <div className="mt-4 truncate text-[30px] font-black leading-none tracking-tight text-slate-900 sm:text-[34px]">{value}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-white/85" />
+                    <h3 className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-white/85">{title}</h3>
+                  </div>
+                  <div className="mt-3 truncate text-[30px] font-extrabold leading-none tracking-tight text-white tabular-nums">{value}</div>
                 </div>
-                <span className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[18px] text-white shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)] ${iconBg}`}>
-                  <Icon size={27} strokeWidth={2.2} />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-xs transition-transform duration-250 group-hover:scale-105">
+                  <Icon size={23} strokeWidth={2.2} />
                 </span>
               </div>
-              <div className="relative z-10 mt-5 flex items-center gap-2 border-t border-slate-100/90 pt-3.5 text-xs">
-                <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 text-[11px] font-bold text-emerald-600">
-                  {readOnly ? "Live" : "↑ 12%"}
-                </span>
-                <span className="truncate font-medium text-slate-500">{hint}</span>
-                <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} />
+              <div className="relative z-10 mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/20 px-3 py-2 text-xs backdrop-blur-xs">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="inline-flex shrink-0 items-center rounded-md border border-white/20 bg-white/15 px-1.5 py-0.5 text-[11px] font-bold text-white">
+                    {readOnly ? "Live" : "↑ 12%"}
+                  </span>
+                  <span className="truncate text-[11px] font-medium text-white/85">{hint}</span>
+                </div>
+                <span className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
               </div>
-              <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: accent }} />
             </article>
           ))}
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="mb-4 flex flex-col gap-3 xl:flex-row xl:items-center">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] sm:p-5">
+          <div className="mb-5 flex flex-col gap-3 xl:flex-row xl:items-center">
             <label className="relative block w-full xl:max-w-[340px] xl:flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                className={`h-[46px] w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm text-slate-700 outline-none placeholder:text-slate-400 ${readOnly ? 'focus:border-[#1a3c36]' : 'focus:border-[#FF5A00]'}`}
+                className="h-[46px] w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[#0A4731] focus:bg-white"
                 placeholder={readOnly ? "Search stock items by name, SKU or barcode..." : "Search groceries by name, SKU or barcode..."}
               />
             </label>
-            <div className="flex flex-wrap items-center gap-3 xl:ml-auto">
+            <div className="flex flex-wrap items-center gap-2.5 xl:ml-auto">
               <select
                 aria-label="Filter by status"
                 value={selectedStatus}
                 onChange={(event) => setSelectedStatus(event.target.value)}
-                className={`h-[46px] min-w-36 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none ${readOnly ? 'focus:border-[#1a3c36]' : 'focus:border-[#FF5A00]'}`}
+                className="h-[46px] min-w-36 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none focus:border-[#0A4731] focus:bg-white"
               >
                 <option value="All Status">All Status</option>
                 <option value="Active">Active</option>
@@ -590,7 +595,7 @@ function ProductsPage({ readOnly = false }) {
                 aria-label="Filter by stock level"
                 value={selectedStockLevel}
                 onChange={(event) => setSelectedStockLevel(event.target.value)}
-                className={`h-[46px] min-w-36 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none ${readOnly ? 'focus:border-[#1a3c36]' : 'focus:border-[#FF5A00]'}`}
+                className="h-[46px] min-w-36 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none focus:border-[#0A4731] focus:bg-white"
               >
                 <option value="All Stock">All Stock</option>
                 <option value="In Stock">In Stock</option>
@@ -601,7 +606,7 @@ function ProductsPage({ readOnly = false }) {
                 aria-label="Sort groceries"
                 value={sortBy}
                 onChange={(event) => setSortBy(event.target.value)}
-                className={`h-[46px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none ${readOnly ? 'focus:border-[#1a3c36]' : 'focus:border-[#FF5A00]'}`}
+                className="h-[46px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none focus:border-[#0A4731] focus:bg-white"
               >
                 <option value="latest">Sort by: Latest</option>
                 <option value="name">Name: A to Z</option>
@@ -615,7 +620,7 @@ function ProductsPage({ readOnly = false }) {
                   aria-label="Card view"
                   aria-pressed={viewMode === 'card'}
                   title="Card view"
-                  className={`flex h-[46px] w-[46px] items-center justify-center transition ${viewMode === 'card' ? `${readOnly ? 'bg-[#1a3c36]' : 'bg-[#FF5A00]'} text-white` : `text-slate-600 ${readOnly ? 'hover:bg-white' : 'hover:bg-orange-50 hover:text-[#FF5A00]'}`}`}
+                  className={`flex h-[46px] w-[46px] items-center justify-center border-r border-slate-200 transition ${viewMode === 'card' ? 'bg-[#0A4731] text-white' : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-800'}`}
                 >
                   <LayoutGrid className="h-4 w-4" />
                 </button>
@@ -625,7 +630,7 @@ function ProductsPage({ readOnly = false }) {
                   aria-label="Table view"
                   aria-pressed={viewMode === 'table'}
                   title="Table view"
-                  className={`flex h-[46px] w-[46px] items-center justify-center transition ${viewMode === 'table' ? `${readOnly ? 'bg-[#1a3c36]' : 'bg-[#FF5A00]'} text-white` : `text-slate-600 ${readOnly ? 'hover:bg-white' : 'hover:bg-orange-50 hover:text-[#FF5A00]'}`}`}
+                  className={`flex h-[46px] w-[46px] items-center justify-center transition ${viewMode === 'table' ? 'bg-[#0A4731] text-white' : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-800'}`}
                 >
                   <Table2 className="h-4 w-4" />
                 </button>
@@ -633,7 +638,7 @@ function ProductsPage({ readOnly = false }) {
               {!readOnly && <button
                 type="button"
                 onClick={openAddGrocery}
-                className="inline-flex h-[46px] items-center gap-2 rounded-xl bg-[#FF5A00] px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#E94B00]"
+                className="admin-primary-button inline-flex h-[46px] items-center gap-2 rounded-xl px-4 text-sm font-semibold text-white shadow-sm transition"
               >
                 <Plus className="h-4 w-4" />
                 Add Grocery
@@ -657,53 +662,137 @@ function ProductsPage({ readOnly = false }) {
           {viewMode === 'table' ? (
             <InventoryTable columns={columns} rows={filtered} emptyText="No groceries found." />
           ) : filtered.length ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((product) => (
-                <article key={product.product_id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                  <div className="mb-3 flex h-36 items-center justify-center overflow-hidden rounded-xl bg-slate-100 text-slate-400">
-                    {product.image_url
-                      ? <img src={inventoryImageUrl(product.image_url)} alt={product.product_name || 'Inventory product'} className="h-full w-full object-cover" />
-                      : <Package size={32} />}
-                  </div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
-                        <Package size={18} />
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="truncate font-semibold text-slate-900">{product.product_name}</h3>
-                        <p className="mt-1 truncate text-xs text-slate-500">{product.category_name || 'Uncategorized'}</p>
-                      </div>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-2">
-                      <StatusBadge value={product.status || 'Active'} />
-                      {!readOnly && (
-                        <div className="flex gap-2">
-                          <button type="button" className="text-[#FF5A00] transition hover:text-[#E94B00]" title="View" aria-label={`View ${product.product_name}`} onClick={() => setViewProduct(product)}><Eye size={15} /></button>
-                          <button type="button" className="text-[#FF5A00] transition hover:text-[#E94B00]" title="Edit" aria-label={`Edit ${product.product_name}`} onClick={() => openEditProduct(product)}><Pencil size={15} /></button>
-                          <button type="button" className="text-rose-600 hover:text-rose-800" title="Delete" aria-label={`Delete ${product.product_name}`} onClick={() => deleteProduct(product)}><Trash2 size={15} /></button>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filtered.map((product) => {
+                const stockQty = Number(product.current_stock ?? 0);
+                const reorderQty = Number(product.reorder_level ?? 0);
+                const stockTone = stockQty === 0
+                  ? 'bg-rose-50 text-rose-700 ring-rose-200/80'
+                  : stockQty <= reorderQty
+                    ? 'bg-amber-50 text-amber-700 ring-amber-200/80'
+                    : 'bg-emerald-50 text-emerald-700 ring-emerald-200/80';
+                const stockBadgeLabel = stockQty === 0 ? 'Out of Stock' : stockQty <= reorderQty ? 'Low Stock' : 'In Stock';
+
+                return (
+                  <article
+                    key={product.product_id || product.id}
+                    className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_20px_-8px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/80 hover:shadow-[0_18px_36px_-12px_rgba(10,71,49,0.18)]"
+                  >
+                    {/* Hero Image */}
+                    <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-[#0A4731] to-[#062D22]">
+                      {product.image_url ? (
+                        <img
+                          src={inventoryImageUrl(product.image_url)}
+                          alt={product.product_name || 'Inventory product'}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center">
+                          <Package size={34} className="text-white/35" />
                         </div>
                       )}
+
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-slate-950/15" />
+
+                      {/* Top Status & Quick Action Buttons */}
+                      <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+                        <StatusBadge value={product.status || 'Active'} />
+                        {!readOnly && (
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setViewProduct(product)}
+                              className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/40 bg-white/90 text-sky-700 shadow-sm backdrop-blur-sm transition hover:bg-sky-600 hover:text-white"
+                              title="View"
+                              aria-label={`View ${product.product_name}`}
+                            >
+                              <Eye size={14} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openEditProduct(product)}
+                              className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/40 bg-white/90 text-emerald-700 shadow-sm backdrop-blur-sm transition hover:bg-emerald-600 hover:text-white"
+                              title="Edit"
+                              aria-label={`Edit ${product.product_name}`}
+                            >
+                              <Pencil size={14} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => deleteProduct(product)}
+                              className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/40 bg-white/90 text-rose-600 shadow-sm backdrop-blur-sm transition hover:bg-rose-600 hover:text-white"
+                              title="Delete"
+                              aria-label={`Delete ${product.product_name}`}
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Bottom Title & Category */}
+                      <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                        <div className="min-w-0">
+                          <h3 className="truncate text-base font-extrabold tracking-tight text-white drop-shadow-xs">
+                            {product.product_name}
+                          </h3>
+                          <p className="truncate text-[11px] font-medium text-emerald-100/90">
+                            {product.category_name || 'Uncategorized'}
+                          </p>
+                        </div>
+                        <span className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[10px] font-bold ring-1 ring-inset ${stockTone}`}>
+                          {stockBadgeLabel}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                  <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-                    <div><dt className="text-xs text-slate-500">SKU</dt><dd className="mt-1 font-medium text-slate-800">{product.sku || '—'}</dd></div>
-                    <div><dt className="text-xs text-slate-500">Current Stock</dt><dd className="mt-1 font-medium text-slate-800">{product.current_stock ?? 0}</dd></div>
-                    {!readOnly && <div><dt className="text-xs text-slate-500">Today Used</dt><dd className="mt-1 font-medium text-slate-800">{formatNumber(product.today_used ?? 0)}</dd></div>}
-                    {!readOnly && <div><dt className="text-xs text-slate-500">Reorder Level</dt><dd className="mt-1 font-medium text-slate-800">{product.reorder_level ?? 0}</dd></div>}
-                    {!readOnly && <div><dt className="text-xs text-slate-500">Purchase Price</dt><dd className="mt-1 font-medium text-slate-800">{formatCurrency(product.purchase_price)}</dd></div>}
-                  </dl>
-                  {readOnly && (
-                    <button
-                      type="button"
-                      onClick={() => navigate('/chef/requests', { state: { requestProduct: { id: product.id, name: product.product_name } } })}
-                      className="mt-4 w-full rounded-lg bg-[#1a3c36] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#214a42]"
-                    >
-                      Request this item
-                    </button>
-                  )}
-                </article>
-              ))}
+
+                    {/* Card Details */}
+                    <div className="flex flex-1 flex-col justify-between p-4">
+                      <dl className="grid grid-cols-2 gap-2.5 rounded-xl border border-slate-100 bg-slate-50/80 p-3 text-xs">
+                        <div className="min-w-0">
+                          <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">SKU</dt>
+                          <dd className="mt-0.5 truncate font-mono font-semibold text-slate-700">{product.sku || '—'}</dd>
+                        </div>
+                        <div className="min-w-0">
+                          <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Current Stock</dt>
+                          <dd className="mt-0.5 truncate font-extrabold text-slate-900 tabular-nums">
+                            {formatNumber(stockQty)} {product.unit_name || ''}
+                          </dd>
+                        </div>
+                        {!readOnly && (
+                          <div className="min-w-0">
+                            <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Today Used</dt>
+                            <dd className="mt-0.5 truncate font-semibold text-slate-700 tabular-nums">{formatNumber(product.today_used ?? 0)}</dd>
+                          </div>
+                        )}
+                        {!readOnly && (
+                          <div className="min-w-0">
+                            <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Reorder Level</dt>
+                            <dd className="mt-0.5 truncate font-semibold text-slate-700 tabular-nums">{formatNumber(reorderQty)}</dd>
+                          </div>
+                        )}
+                      </dl>
+
+                      {!readOnly ? (
+                        <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+                          <span className="font-medium text-slate-500">Purchase Price</span>
+                          <strong className="text-sm font-extrabold text-slate-900 tabular-nums">
+                            {formatCurrency(product.purchase_price)}
+                          </strong>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => navigate('/chef/requests', { state: { requestProduct: { id: product.id, name: product.product_name } } })}
+                          className="mt-4 w-full rounded-xl bg-[#1a3c36] px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-[#214a42]"
+                        >
+                          Request this item
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           ) : (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">No groceries found.</div>
@@ -1722,8 +1811,8 @@ function KitchenRequestsPage() {
     if (status === 'Pending') {
       workflowAction = (
         <>
-          <button type="button" onClick={() => setApprovalRequest(request)} className="rounded-lg bg-[#FF5A00] px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#E94B00]">Approve</button>
-          <button type="button" onClick={() => { setRejectionRequest(request); setRejectionReason(''); }} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700">Reject</button>
+          <button type="button" onClick={() => setApprovalRequest(request)} className="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition hover:bg-emerald-700">Approve</button>
+          <button type="button" onClick={() => { setRejectionRequest(request); setRejectionReason(''); }} className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-600 hover:text-white">Reject</button>
         </>
       );
     }
@@ -1731,11 +1820,11 @@ function KitchenRequestsPage() {
     return (
       <div className="flex flex-wrap items-center gap-2">
         {workflowAction}
-        <button type="button" onClick={() => setViewRequest(request)} className="rounded-lg border border-orange-200 p-1.5 text-[#FF5A00] transition hover:bg-orange-50" title="View" aria-label={`View ${request.request_number}`}><Eye size={15} /></button>
+        <button type="button" onClick={() => setViewRequest(request)} className="rounded-xl border border-sky-200 bg-sky-50 p-1.5 text-sky-700 transition hover:bg-sky-600 hover:text-white" title="View" aria-label={`View ${request.request_number}`}><Eye size={14} /></button>
         {canEditDelete && (
           <>
-            <button type="button" onClick={() => openEditRequest(request)} className="rounded-lg border border-orange-200 p-1.5 text-[#FF5A00] transition hover:bg-orange-50" title="Edit" aria-label={`Edit ${request.request_number}`}><Pencil size={15} /></button>
-            <button type="button" onClick={() => deleteRequest(request)} className="rounded-lg border border-slate-200 p-1.5 text-rose-600 hover:bg-rose-50" title="Delete" aria-label={`Delete ${request.request_number}`}><Trash2 size={15} /></button>
+            <button type="button" onClick={() => openEditRequest(request)} className="rounded-xl border border-emerald-200 bg-emerald-50 p-1.5 text-emerald-700 transition hover:bg-emerald-600 hover:text-white" title="Edit" aria-label={`Edit ${request.request_number}`}><Pencil size={14} /></button>
+            <button type="button" onClick={() => deleteRequest(request)} className="rounded-xl border border-rose-200 bg-rose-50 p-1.5 text-rose-600 transition hover:bg-rose-600 hover:text-white" title="Delete" aria-label={`Delete ${request.request_number}`}><Trash2 size={14} /></button>
           </>
         )}
       </div>
@@ -1758,10 +1847,10 @@ function KitchenRequestsPage() {
   });
 
   const kitchenCards = [
-    { title: "Total Requests", value: requests.length, icon: ClipboardList, accent: "#f97316", iconBg: "bg-orange-500", hint: "All kitchen requests" },
-    { title: "Pending", value: pendingCount, icon: CalendarClock, accent: "#10b981", iconBg: "bg-emerald-500", hint: "Awaiting approval" },
-    { title: "Approved", value: approvedCount, icon: UtensilsCrossed, accent: "#3b82f6", iconBg: "bg-blue-500", hint: "Ready to issue stock" },
-    { title: "Completed", value: completedCount, icon: Boxes, accent: "#ec4899", iconBg: "bg-pink-500", hint: "Fulfilled requests" },
+    { title: "Total Requests", value: requests.length, icon: ClipboardList, cardGradient: "linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)", borderColor: "rgba(251, 146, 60, 0.35)", glowColor: "#FB923C", hint: "All kitchen requests" },
+    { title: "Pending", value: pendingCount, icon: CalendarClock, cardGradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)", borderColor: "rgba(251, 191, 36, 0.35)", glowColor: "#FBBF24", hint: "Awaiting approval" },
+    { title: "Approved", value: approvedCount, icon: UtensilsCrossed, cardGradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)", borderColor: "rgba(96, 165, 250, 0.35)", glowColor: "#60A5FA", hint: "Ready to issue stock" },
+    { title: "Completed", value: completedCount, icon: Boxes, cardGradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)", borderColor: "rgba(52, 211, 153, 0.35)", glowColor: "#34D399", hint: "Fulfilled requests" },
   ];
 
   return (
@@ -1769,50 +1858,55 @@ function KitchenRequestsPage() {
       <div>
 
         <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {kitchenCards.map(({ title, value, icon: Icon, accent, iconBg, hint }) => (
+          {kitchenCards.map(({ title, value, icon: Icon, cardGradient, borderColor, glowColor, hint }) => (
             <article
               key={title}
-              className="relative flex min-h-[194px] min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-5 shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)] sm:p-6"
-              style={{ background: `linear-gradient(135deg, #ffffff 48%, ${accent}12 100%)` }}
+              style={{ background: cardGradient, borderColor }}
+              className="group relative flex min-h-[168px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-5 text-white shadow-[0_12px_28px_-10px_rgba(15,23,42,0.35)] transition-all duration-250 hover:-translate-y-1 hover:shadow-[0_18px_36px_-10px_rgba(15,23,42,0.45)]"
             >
+              <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-30 blur-2xl transition-transform duration-300 group-hover:scale-125 group-hover:opacity-45" style={{ backgroundColor: glowColor }} />
               <div className="relative z-10 flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1 pt-1">
-                  <h3 className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{title}</h3>
-                  <div className="mt-4 truncate text-[30px] font-black leading-none tracking-tight text-slate-900 sm:text-[34px]">{value}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-white/85" />
+                    <h3 className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-white/85">{title}</h3>
+                  </div>
+                  <div className="mt-3 truncate text-[30px] font-extrabold leading-none tracking-tight text-white tabular-nums">{value}</div>
                 </div>
-                <div className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[18px] shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)] ${iconBg}`}>
-                  <Icon size={27} strokeWidth={2.2} className="text-white" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-xs transition-transform duration-250 group-hover:scale-105">
+                  <Icon size={23} strokeWidth={2.2} />
                 </div>
               </div>
-              <div className="relative z-10 mt-5 flex items-center gap-2 border-t border-slate-100/90 pt-3.5 text-xs">
-                <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 text-[11px] font-bold text-emerald-600">Live</span>
-                <span className="truncate text-xs font-medium text-slate-500">{hint}</span>
-                <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} />
+              <div className="relative z-10 mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/20 px-3 py-2 text-xs backdrop-blur-xs">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="inline-flex shrink-0 items-center rounded-md border border-white/20 bg-white/15 px-1.5 py-0.5 text-[11px] font-bold text-white">Live</span>
+                  <span className="truncate text-[11px] font-medium text-white/85">{hint}</span>
+                </div>
+                <span className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
               </div>
-              <div aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: accent }} />
             </article>
           ))}
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="mb-4 flex flex-col gap-3 xl:flex-row xl:items-center">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] sm:p-5">
+          <div className="mb-5 flex flex-col gap-3 xl:flex-row xl:items-center">
             <label className="relative block min-w-0 flex-1">
-              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="search"
                 value={requestSearch}
                 onChange={(event) => setRequestSearch(event.target.value)}
                 placeholder="Search request number, requester, or notes..."
                 aria-label="Search kitchen requests"
-                className="h-[52px] w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-3 text-sm outline-none focus:border-[#FF5A00]"
+                className="h-[46px] w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[#0A4731] focus:bg-white"
               />
             </label>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:flex">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:flex">
               <select
                 value={priorityFilter}
                 onChange={(event) => setPriorityFilter(event.target.value)}
                 aria-label="Filter by priority"
-                className="h-[52px] min-w-0 rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-700 outline-none focus:border-[#FF5A00] xl:w-[170px]"
+                className="h-[46px] min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm font-medium text-slate-700 outline-none focus:border-[#0A4731] focus:bg-white xl:w-[160px]"
               >
                 <option value="All">All Priorities</option>
                 <option value="Low">Low</option>
@@ -1824,7 +1918,7 @@ function KitchenRequestsPage() {
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
                 aria-label="Filter by status"
-                className="h-[52px] min-w-0 rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-700 outline-none focus:border-[#FF5A00] xl:w-[170px]"
+                className="h-[46px] min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm font-medium text-slate-700 outline-none focus:border-[#0A4731] focus:bg-white xl:w-[155px]"
               >
                 <option value="All">All Status</option>
                 <option value="Pending">Pending</option>
@@ -1837,38 +1931,38 @@ function KitchenRequestsPage() {
                 value={requestSort}
                 onChange={(event) => setRequestSort(event.target.value)}
                 aria-label="Sort kitchen requests"
-                className="col-span-2 h-[52px] min-w-0 rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-700 outline-none focus:border-[#FF5A00] sm:col-span-1 xl:w-[180px]"
+                className="col-span-2 h-[46px] min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm font-medium text-slate-700 outline-none focus:border-[#0A4731] focus:bg-white sm:col-span-1 xl:w-[165px]"
               >
                 <option value="latest">Sort by: Latest</option>
                 <option value="oldest">Sort by: Oldest</option>
               </select>
             </div>
-            <div className="flex h-[52px] shrink-0 items-stretch overflow-hidden rounded-xl border border-slate-200" role="group" aria-label="Request display mode">
+            <div className="flex h-[46px] shrink-0 items-stretch overflow-hidden rounded-xl border border-slate-200 bg-slate-50" role="group" aria-label="Request display mode">
               <button
                 type="button"
                 onClick={() => setRequestView('grid')}
                 aria-label="Grid view"
                 aria-pressed={requestView === 'grid'}
-                className={`flex w-14 items-center justify-center transition-colors ${requestView === 'grid' ? 'bg-[#FF5A00] text-white' : 'bg-white text-slate-600 hover:bg-orange-50 hover:text-[#FF5A00]'}`}
+                className={`flex w-12 items-center justify-center transition-colors ${requestView === 'grid' ? 'bg-[#0A4731] text-white' : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-800'}`}
               >
-                <LayoutGrid size={19} />
+                <LayoutGrid size={18} />
               </button>
               <button
                 type="button"
                 onClick={() => setRequestView('table')}
                 aria-label="Table view"
                 aria-pressed={requestView === 'table'}
-                className={`flex w-14 items-center justify-center border-l border-slate-200 transition-colors ${requestView === 'table' ? 'bg-[#FF5A00] text-white' : 'bg-white text-slate-600 hover:bg-orange-50 hover:text-[#FF5A00]'}`}
+                className={`flex w-12 items-center justify-center border-l border-slate-200 transition-colors ${requestView === 'table' ? 'bg-[#0A4731] text-white' : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-800'}`}
               >
-                <Table2 size={19} />
+                <Table2 size={18} />
               </button>
             </div>
             <button
               type="button"
               onClick={() => setIsAddModalOpen(true)}
-              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF5A00] px-5 text-sm font-semibold text-white transition hover:bg-[#E94B00]"
+              className="admin-primary-button inline-flex h-[46px] shrink-0 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-white shadow-sm transition"
             >
-              <Plus size={18} />
+              <Plus size={17} />
               Add Kitchen Request
             </button>
           </div>
@@ -1884,23 +1978,70 @@ function KitchenRequestsPage() {
             ]} rows={filteredRequests} emptyText={requests.length ? 'No requests match these filters.' : 'No kitchen requests created yet.'} />
           ) : filteredRequests.length ? (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {filteredRequests.map((request) => (
-                <article key={request.id} className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <h2 className="truncate font-semibold text-slate-900">{request.request_number}</h2>
-                      <p className="mt-1 text-sm text-slate-500">{request.requested_by || 'Unknown requester'}</p>
+              {filteredRequests.map((request) => {
+                const priorityValue = request.priority || 'Normal';
+                const priorityBadge = priorityValue === 'Urgent'
+                  ? 'bg-rose-50 text-rose-700 ring-rose-200/80'
+                  : priorityValue === 'High'
+                    ? 'bg-amber-50 text-amber-700 ring-amber-200/80'
+                    : priorityValue === 'Low'
+                      ? 'bg-slate-100 text-slate-600 ring-slate-200/80'
+                      : 'bg-emerald-50 text-emerald-700 ring-emerald-200/80';
+                const accentBar = priorityValue === 'Urgent'
+                  ? '#e11d48'
+                  : priorityValue === 'High'
+                    ? '#d97706'
+                    : priorityValue === 'Low'
+                      ? '#64748b'
+                      : '#10b981';
+
+                return (
+                  <article
+                    key={request.id}
+                    className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_20px_-8px_rgba(15,23,42,0.10)] transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300/80 hover:shadow-[0_16px_30px_-10px_rgba(10,71,49,0.16)] sm:p-5"
+                  >
+                    <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg, ${accentBar}, transparent 85%)` }} />
+
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200/80">
+                            <ClipboardList size={18} />
+                          </span>
+                          <div className="min-w-0">
+                            <h2 className="truncate font-mono text-sm font-extrabold text-slate-900">{request.request_number}</h2>
+                            <p className="mt-0.5 truncate text-xs font-medium text-slate-500">{request.requested_by || 'Unknown requester'}</p>
+                          </div>
+                        </div>
+                        <StatusBadge value={request.status || 'Pending'} />
+                      </div>
+
+                      <dl className="mt-4 grid grid-cols-3 gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-3 text-xs">
+                        <div className="col-span-2 min-w-0">
+                          <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Request Period</dt>
+                          <dd className="mt-1 truncate font-semibold text-slate-800">{formatRequestPeriod(request)}</dd>
+                        </div>
+                        <div className="min-w-0 text-right">
+                          <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Items</dt>
+                          <dd className="mt-1 font-extrabold text-slate-900 tabular-nums">{request.items?.length || 0}</dd>
+                        </div>
+                        <div className="col-span-3 flex items-center justify-between border-t border-slate-200/70 pt-2">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Priority</span>
+                          <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold ring-1 ring-inset ${priorityBadge}`}>
+                            {priorityValue}
+                          </span>
+                        </div>
+                      </dl>
+
+                      <p className={`mt-3 line-clamp-2 min-h-[36px] text-xs leading-relaxed ${request.notes ? 'text-slate-600' : 'italic text-slate-400'}`}>
+                        {request.notes || 'No notes provided'}
+                      </p>
                     </div>
-                    <StatusBadge value={request.status || 'Pending'} />
-                  </div>
-                  <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-                    <div><dt className="text-xs text-slate-500">Request period</dt><dd className="mt-1 text-slate-800">{formatRequestPeriod(request)}</dd></div>
-                    <div><dt className="text-xs text-slate-500">Priority</dt><dd className="mt-1 text-slate-800">{request.priority || 'Normal'}</dd></div>
-                  </dl>
-                  <p className="mt-3 min-h-10 text-sm text-slate-600">{request.notes || 'No notes'}</p>
-                  <div className="mt-4 border-t border-slate-100 pt-3">{getRequestActions(request)}</div>
-                </article>
-              ))}
+
+                    <div className="mt-4 border-t border-slate-100 pt-3">{getRequestActions(request)}</div>
+                  </article>
+                );
+              })}
             </div>
           ) : (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">

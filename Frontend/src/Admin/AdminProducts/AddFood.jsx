@@ -470,17 +470,20 @@ const AddFood = ({ drawer = false, onClose, onSaved, foodId: requestedFoodId }) 
     >
     <form onSubmit={handleSave} className={drawer ? 'scrollbar-hide h-full w-full max-w-4xl overflow-y-auto bg-[#f4f5f2] p-4 shadow-2xl md:p-6' : 'min-h-screen bg-[#f4f5f2] p-4 md:p-6'}>
       <div className="mx-auto max-w-5xl pb-24">
-        <header className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-gray-200  pb-4">
+        <header
+          className="-mx-4 -mt-4 mb-5 flex flex-wrap items-end justify-between gap-4 rounded-b-2xl border border-white/10 px-5 py-4 shadow-lg md:-mx-6 md:-mt-6"
+          style={{ background: 'var(--admin-sidebar-bg)' }}
+        >
           <div>
             
             
-            <h1 className="mt-1 text-2xl font-semibold text-gray-900">{editingFoodId ? 'Edit Food' : 'Add Food'}</h1>
-            <div className="flex items-center gap-2 text-emerald-800"><Utensils className="h-5 w-5" /><span className="text-xs font-semibold uppercase tracking-[0.14em]">Restaurant menu</span></div>
-            <p className="mt-1 text-sm text-gray-600">Create a menu item with pricing, availability, add-ons, and customizations.</p>
+            <h1 className="mt-1 text-2xl font-semibold text-white">{editingFoodId ? 'Edit Food' : 'Add Food'}</h1>
+            <div className="flex items-center gap-2 text-emerald-200"><Utensils className="h-5 w-5" /><span className="text-xs font-semibold uppercase tracking-[0.14em]">Restaurant menu</span></div>
+            <p className="mt-1 text-sm text-white/75">Create a menu item with pricing, availability, add-ons, and customizations.</p>
           </div>
           <div className="flex items-center gap-2">
-            <div className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm"><span className="text-gray-500">Food ID</span><span className="ml-2 font-mono font-semibold text-gray-900">{form.foodId || 'Generating...'}</span></div>
-            {drawer && <button type="button" onClick={closeForm} disabled={saving || uploading} className="flex h-10 w-10 items-center justify-center rounded-md border border-gray-300 bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-50" aria-label="Close Add Food" title="Close"><X className="h-4 w-4" /></button>}
+            <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"><span className="text-white/70">Food ID</span><span className="ml-2 font-mono font-semibold text-white">{form.foodId || 'Generating...'}</span></div>
+            {drawer && <button type="button" onClick={closeForm} disabled={saving || uploading} className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-50" aria-label="Close Add Food" title="Close"><X className="h-4 w-4" /></button>}
           </div>
         </header>
 
@@ -638,10 +641,13 @@ const AddFood = ({ drawer = false, onClose, onSaved, foodId: requestedFoodId }) 
 
         </div>
       </div>
-      <div className={`${drawer ? 'sticky bottom-0 -mx-4 md:-mx-6' : 'fixed inset-x-0 bottom-0'} z-20 border-t border-gray-200 bg-white/95 px-4 py-3 backdrop-blur sm:px-6`}>
+      <div
+        className={`${drawer ? 'fixed bottom-0 right-0 w-full max-w-4xl' : 'fixed inset-x-0 bottom-0'} z-20 border-t border-white/10 px-4 py-3 shadow-[0_-8px_24px_rgba(4,22,17,0.2)] backdrop-blur sm:px-6`}
+        style={{ background: 'var(--admin-sidebar-bg)' }}
+      >
         <div className={`mx-auto flex flex-wrap justify-end gap-2 ${drawer ? '' : 'max-w-5xl'}`}>
-          <button type="button" onClick={closeForm} className="inline-flex h-10 items-center gap-2 rounded-md border border-gray-300 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50"><ArrowLeft className="h-4 w-4" /> Cancel</button>
-          <button type="button" onClick={handleReset} disabled={saving || uploading} className="h-10 rounded-md border border-gray-300 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50">Reset</button>
+          <button type="button" onClick={closeForm} className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 text-sm font-medium text-white transition hover:bg-white/20"><ArrowLeft className="h-4 w-4" /> Cancel</button>
+          <button type="button" onClick={handleReset} disabled={saving || uploading} className="h-10 rounded-xl border border-white/25 bg-white/10 px-4 text-sm font-medium text-white transition hover:bg-white/20 disabled:opacity-50">Reset</button>
           <button type="submit" disabled={saving || uploading || loading} className="inline-flex h-10 items-center gap-2 rounded-md bg-[#FF5A00] px-4 text-sm font-semibold text-white transition hover:bg-[#E94B00] disabled:opacity-50"><Save className="h-4 w-4" />{saving ? 'Saving…' : 'Save Food'}</button>
         </div>
       </div>

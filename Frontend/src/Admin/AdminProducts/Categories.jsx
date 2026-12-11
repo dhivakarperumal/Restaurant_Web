@@ -26,13 +26,6 @@ const normalizeImageUrl = (value) => {
   return `${baseUrl}${relativePath}`;
 };
 
-const categoryCardTones = [
-  { accent: "#f97316", glow: "#fff0e5", iconBg: "bg-orange-500 text-white" },
-  { accent: "#10b981", glow: "#e5faf3", iconBg: "bg-emerald-500 text-white" },
-  { accent: "#3b82f6", glow: "#eaf4ff", iconBg: "bg-blue-500 text-white" },
-  { accent: "#ec4899", glow: "#fff0f6", iconBg: "bg-pink-500 text-white" },
-];
-
 const AdminCategories = () => {
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
@@ -296,52 +289,56 @@ const AdminCategories = () => {
   const productCount = listData.reduce((sum, item) => sum + Number(item.products || 0), 0);
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4 md:p-2">
+    <div className="min-h-screen p-1 sm:p-2">
       <div className="mx-auto max-w-[1500px]">
         
 
         {/* ================= STAT CARDS ================= */}
         {(() => {
-          const inactiveCount = listData.filter((item) => item.status !== 'Active').length;
           const subCategoryCount = listData.reduce((sum, item) => sum + (item.subCategories?.length || 0), 0);
           const statCards = [
-            { title: 'Total Categories', value: String(listData.length), inc: '18.6%', icon: <Layers />, accent: '#f97316', iconBg: 'bg-orange-500' },
-            { title: 'Active Categories', value: String(activeCount), inc: '12.4%', icon: <PackageCheck />, accent: '#10b981', iconBg: 'bg-emerald-500' },
-            { title: 'Total Products', value: String(productCount), inc: '15.3%', icon: <Package />, accent: '#3b82f6', iconBg: 'bg-blue-500' },
-            { title: 'Subcategories', value: String(subCategoryCount), inc: '10.7%', icon: <TrendingUp />, accent: '#ec4899', iconBg: 'bg-pink-500' },
+            { title: 'Total Categories', value: String(listData.length), inc: '18.6%', icon: <Layers />, cardGradient: 'linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)', borderColor: 'rgba(251, 146, 60, 0.35)', glowColor: '#FB923C' },
+            { title: 'Active Categories', value: String(activeCount), inc: '12.4%', icon: <PackageCheck />, cardGradient: 'linear-gradient(135deg, #047857 0%, #064E3B 100%)', borderColor: 'rgba(52, 211, 153, 0.35)', glowColor: '#34D399' },
+            { title: 'Total Products', value: String(productCount), inc: '15.3%', icon: <Package />, cardGradient: 'linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)', borderColor: 'rgba(96, 165, 250, 0.35)', glowColor: '#60A5FA' },
+            { title: 'Subcategories', value: String(subCategoryCount), inc: '10.7%', icon: <TrendingUp />, cardGradient: 'linear-gradient(135deg, #BE123C 0%, #881337 100%)', borderColor: 'rgba(251, 113, 133, 0.35)', glowColor: '#FB7185' },
           ];
           return (
             <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {statCards.map((stat) => (
                 <article
                   key={stat.title}
-                  className="relative flex min-h-[194px] min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-5 shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)] sm:p-6"
-                  style={{ background: `linear-gradient(135deg, #ffffff 48%, ${stat.accent}12 100%)` }}
+                  style={{ background: stat.cardGradient, borderColor: stat.borderColor }}
+                  className="group relative flex min-h-[168px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-5 text-white shadow-[0_12px_28px_-10px_rgba(15,23,42,0.35)] transition-all duration-250 hover:-translate-y-1 hover:shadow-[0_18px_36px_-10px_rgba(15,23,42,0.45)]"
                 >
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-30 blur-2xl transition-transform duration-300 group-hover:scale-125 group-hover:opacity-45" style={{ backgroundColor: stat.glowColor }} />
                   <div className="relative z-10 flex items-start justify-between gap-3">
-                    <div className="min-w-0 flex-1 pt-1">
-                      <h3 className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{stat.title}</h3>
-                      <div className="mt-4 truncate text-[30px] font-black leading-none tracking-tight text-slate-900 sm:text-[34px]">{stat.value}</div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-white/85" />
+                        <h3 className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-white/85">{stat.title}</h3>
+                      </div>
+                      <div className="mt-3 truncate text-[30px] font-extrabold leading-none tracking-tight text-white tabular-nums">{stat.value}</div>
                     </div>
-                    <div className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[18px] shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)] ${stat.iconBg}`}>
-                      {React.cloneElement(stat.icon, { size: 27, strokeWidth: 2.2, className: 'text-white' })}
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-xs transition-transform duration-250 group-hover:scale-105">
+                      {React.cloneElement(stat.icon, { size: 23, strokeWidth: 2.2, className: 'text-white' })}
                     </div>
                   </div>
-                  <div className="relative z-10 mt-5 flex items-center gap-2 border-t border-slate-100/90 pt-3.5 text-xs">
-                    <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 text-[11px] font-bold text-emerald-600">
-                      ↑ {stat.inc}
-                    </span>
-                    <span className="truncate text-xs font-medium text-slate-500">vs last week</span>
-                    <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: stat.accent }} />
+                  <div className="relative z-10 mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/20 px-3 py-2 text-xs backdrop-blur-xs">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className="inline-flex shrink-0 items-center rounded-md border border-white/20 bg-white/15 px-1.5 py-0.5 text-[11px] font-bold text-white">
+                        ↑ {stat.inc}
+                      </span>
+                      <span className="truncate text-[11px] font-medium text-white/85">vs last week</span>
+                    </div>
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-white/80" aria-hidden="true" />
                   </div>
-                  <div aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: stat.accent }} />
                 </article>
               ))}
             </div>
           );
         })()}
 
-        <div className="rounded-lg border border-[#e7e0d8] bg-gray-100 p-3 shadow-sm">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] sm:p-5">
           <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center">
             <div className="flex flex-1 flex-wrap items-center gap-3">
               <div className="relative w-full max-w-[340px]">
@@ -426,80 +423,144 @@ const AdminCategories = () => {
           {productLoadError && <p role="status" className="mb-4 text-sm text-amber-800">{productLoadError}</p>}
 
           {loading ? (
-            <div role="status" className="py-12 text-center text-sm text-gray-500">Loading categories...</div>
+            <div role="status" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {[0, 1, 2, 3].map((item) => (
+                <div key={item} className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-slate-100" />
+              ))}
+            </div>
           ) : !error && !listData.length ? (
-            <div className="rounded-2xl border border-dashed border-[#e7e0d8] bg-gray-100 p-10 text-center text-[#666]">
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-12 text-center text-slate-600">
               No categories found yet.
             </div>
           ) : !error && !filteredCategories.length ? (
-            <div className="rounded-2xl border border-dashed border-[#e7e0d8] bg-gray-100 p-10 text-center text-[#666]">
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-12 text-center text-slate-600">
               No categories match these filters. Try changing the search or status.
             </div>
           ) : !error ? (
             <>
               {viewMode === 'card' ? (
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-                  {paginatedCategories.map((category, index) => (
-                    <div
-                      key={category.id}
-                      className="group relative flex min-h-[194px] flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.1)] sm:p-6"
-                      style={{ background: `linear-gradient(135deg, #ffffff 48%, ${categoryCardTones[index % categoryCardTones.length].glow} 100%)` }}
-                    >
-                      <div
-                        className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-70 blur-2xl transition-all duration-500 group-hover:scale-150"
-                        style={{ backgroundColor: categoryCardTones[index % categoryCardTones.length].glow }}
-                      />
-                      <div className="relative z-10 flex items-start justify-between gap-3">
-                        <div className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-110 ${categoryCardTones[index % categoryCardTones.length].iconBg}`}>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {paginatedCategories.map((category) => {
+                    const isActiveStatus = category.status === 'Active';
+                    const visibleSubs = category.subCategories.slice(0, 3);
+                    const extraSubCount = Math.max(0, category.subCategories.length - visibleSubs.length);
+
+                    return (
+                      <article
+                        key={category.id}
+                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_20px_-8px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/80 hover:shadow-[0_18px_36px_-12px_rgba(10,71,49,0.18)]"
+                      >
+                        {/* Category Hero Image */}
+                        <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#0A4731] to-[#062D22]">
                           {category.image ? (
-                            <img src={category.image} alt={category.name} className="h-full w-full object-cover" />
+                            <img
+                              src={category.image}
+                              alt={category.name}
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
                           ) : (
-                            <ImageIcon className="h-6 w-6" />
+                            <div className="flex h-full w-full items-center justify-center">
+                              <ImageIcon className="h-10 w-10 text-white/35" />
+                            </div>
                           )}
+
+                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-slate-950/15" />
+
+                          {/* Top Status & Quick Action Buttons */}
+                          <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+                            <span
+                              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm backdrop-blur-md ${
+                                isActiveStatus
+                                  ? 'bg-emerald-600/90 text-white'
+                                  : 'bg-slate-800/85 text-slate-200'
+                              }`}
+                            >
+                              <span
+                                className={`h-1.5 w-1.5 rounded-full ${
+                                  isActiveStatus ? 'animate-pulse bg-emerald-200' : 'bg-slate-400'
+                                }`}
+                              />
+                              {category.status}
+                            </span>
+
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => openEditCategory(category.id)}
+                                className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/40 bg-white/90 text-emerald-700 shadow-sm backdrop-blur-sm transition hover:bg-emerald-600 hover:text-white"
+                                aria-label={`Edit ${category.name}`}
+                                title="Edit category"
+                              >
+                                <Pencil className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteCategory(category.id)}
+                                className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/40 bg-white/90 text-rose-600 shadow-sm backdrop-blur-sm transition hover:bg-rose-600 hover:text-white"
+                                aria-label={`Delete ${category.name}`}
+                                title="Delete category"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Bottom Title & Product Count */}
+                          <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                            <h3 className="truncate text-base font-extrabold tracking-tight text-white drop-shadow-xs">
+                              {category.name}
+                            </h3>
+                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/25 bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-md tabular-nums">
+                              {category.products} {category.products === 1 ? 'item' : 'items'}
+                            </span>
+                          </div>
                         </div>
 
-                        <div className="relative z-10 flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => openEditCategory(category.id)}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-orange-200 bg-white text-[#FF5A00] transition hover:bg-orange-50"
-                            aria-label={`Edit ${category.name}`}
-                            title="Edit category"
-                          >
-                            <Pencil className="h-4 w-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteCategory(category.id)}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#f1d8d8] bg-[#fff5f5] text-[#d94848] hover:bg-[#ffeded]"
-                            aria-label={`Delete ${category.name}`}
-                            title="Delete category"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
+                        {/* Subcategories & Footer */}
+                        <div className="flex flex-1 flex-col justify-between p-4">
+                          <div>
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                              Subcategories
+                            </p>
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {visibleSubs.length ? (
+                                <>
+                                  {visibleSubs.map((sub) => (
+                                    <span
+                                      key={sub}
+                                      className="inline-flex max-w-[140px] truncate rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-700"
+                                    >
+                                      {sub}
+                                    </span>
+                                  ))}
+                                  {extraSubCount > 0 && (
+                                    <span className="inline-flex rounded-lg bg-emerald-50 px-2 py-1 text-[11px] font-bold text-emerald-700">
+                                      +{extraSubCount} more
+                                    </span>
+                                  )}
+                                </>
+                              ) : (
+                                <span className="text-xs italic text-slate-400">No subcategories</span>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+                            <span className="font-semibold text-slate-600">
+                              <strong className="font-extrabold text-slate-900 tabular-nums">{category.products}</strong> Products
+                            </span>
+                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+                              {category.subCategories.length} {category.subCategories.length === 1 ? 'subcategory' : 'subcategories'}
+                            </span>
+                          </div>
                         </div>
-                      </div>
-
-                      <div className="relative z-10 mt-4 min-w-0">
-                        <div className="truncate text-[11px] font-bold uppercase tracking-wider text-slate-500">{category.name}</div>
-                        <div className="mt-1 truncate text-[28px] font-black tracking-tight text-slate-800">{category.products}</div>
-                        <div className="text-xs font-medium text-slate-500">Products</div>
-                      </div>
-
-                      <div className="relative z-10 mt-4 flex min-w-0 items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
-                        <span className="flex min-w-0 items-center gap-1.5">
-                          <span className={`h-2 w-2 shrink-0 rounded-full ${category.status === 'Active' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                          <span className="truncate font-medium text-slate-600">{category.status}</span>
-                        </span>
-                        <span className="shrink-0 font-medium text-slate-500">{category.subCategories.length} subcategories</span>
-                      </div>
-                      <div className="absolute bottom-0 left-0 h-[3px] w-0 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: categoryCardTones[index % categoryCardTones.length].accent }} />
-                    </div>
-                  ))}
+                      </article>
+                    );
+                  })}
                 </div>
               ) : (
-                <div className="mt-0 overflow-x-auto rounded-[16px] border border-[#e8e4df]">
-                  <table className="w-full min-w-[760px] border-collapse bg-gray-100 text-left">
+                <div className="mt-0 overflow-x-auto rounded-2xl border border-slate-200/90 bg-white">
+                  <table className="w-full min-w-[760px] border-collapse bg-white text-left">
                     <thead className="bg-orange-50 text-left text-sm font-semibold text-orange-700 border-b border-orange-100">
                       <tr>
                         <th className="px-4 py-4">S.No</th>
@@ -514,29 +575,29 @@ const AdminCategories = () => {
                     </thead>
                     <tbody>
                       {paginatedCategories.map((item, idx) => (
-                        <tr key={item.id} className="border-t border-[#efefef] text-[13px] text-[#444444]">
-                          <td className="px-4 py-4 font-medium text-[#2d2d2d]">{(currentPage - 1) * pageSize + idx + 1}</td>
+                        <tr key={item.id} className="border-t border-slate-100 text-[13px] text-slate-700 transition hover:bg-slate-50/80">
+                          <td className="px-4 py-4 font-semibold text-slate-800">{(displayPage - 1) * pageSize + idx + 1}</td>
                           <td className="px-4 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="flex h-[32px] w-[32px] items-center justify-center rounded-lg bg-[#f5efe5] text-[#a05c2a]">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 text-slate-500">
                                 {item.image ? (
-                                  <img src={item.image} alt={item.name} className="h-full w-full rounded-lg object-cover" />
+                                  <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
                                 ) : (
                                   <ImageIcon className="h-4 w-4" />
                                 )}
                               </div>
-                              <span className="font-medium text-[#202020]">{item.name}</span>
+                              <span className="font-semibold text-slate-900">{item.name}</span>
                             </div>
                           </td>
-                          <td className="px-4 py-4 text-[#5d5d5d]">
+                          <td className="px-4 py-4 text-slate-500">
                             {item.subCategories.length ? item.subCategories.join(', ') : 'No subcategories'}
                           </td>
                           <td className="whitespace-nowrap px-4 py-4">{item.createdAt}</td>
                           <td className="whitespace-nowrap px-4 py-4">{item.updatedAt}</td>
-                          <td className="px-4 py-4">{item.products}</td>
+                          <td className="px-4 py-4 font-semibold text-slate-900 tabular-nums">{item.products}</td>
                           <td className="px-4 py-4">
-                            <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium ${item.status === 'Active' ? 'bg-[#eaf7ef] text-[#2b7a4b]' : 'bg-[#fdf1f1] text-[#b85c5c]'}`}>
-                              <span className={`mr-1.5 h-2 w-2 rounded-full ${item.status === 'Active' ? 'bg-[#2b7a4b]' : 'bg-[#b85c5c]'}`} />
+                            <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ${item.status === 'Active' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
+                              <span className={`mr-1.5 h-2 w-2 rounded-full ${item.status === 'Active' ? 'bg-emerald-600' : 'bg-rose-500'}`} />
                               {item.status}
                             </span>
                           </td>
@@ -545,7 +606,7 @@ const AdminCategories = () => {
                               <button
                                 type="button"
                                 onClick={() => openEditCategory(item.id)}
-                                className="rounded-lg border border-orange-200 bg-white p-2 text-[#FF5A00] transition hover:bg-orange-50"
+                                className="rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
                                 aria-label={`Edit ${item.name}`}
                               >
                                 <Pencil className="h-4 w-4" />
@@ -553,7 +614,7 @@ const AdminCategories = () => {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteCategory(item.id)}
-                                className="rounded-lg border border-[#f1d8d8] bg-[#fff5f5] p-2 text-[#d94848] hover:bg-[#ffeded]"
+                                className="rounded-xl border border-rose-200 bg-rose-50 p-2 text-rose-600 transition hover:bg-rose-600 hover:text-white"
                                 aria-label={`Delete ${item.name}`}
                               >
                                 <Trash2 className="h-4 w-4" />
@@ -567,14 +628,14 @@ const AdminCategories = () => {
                 </div>
               )}
 
-              <div className="mt-4 flex items-center justify-between text-[12px] text-[#666]">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs text-slate-500">
                 <span>Showing {(displayPage - 1) * pageSize + 1}-{Math.min(displayPage * pageSize, filteredCategories.length)} of {filteredCategories.length} categories</span>
                 <div className="flex items-center gap-2">
-                  <button type="button" onClick={() => setCurrentPage((page) => Math.max(1, Math.min(page, pageCount) - 1))} disabled={displayPage === 1} aria-label="Previous page" className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e7e0d8] bg-white text-[#666] disabled:cursor-not-allowed disabled:opacity-40">&lt;</button>
+                  <button type="button" onClick={() => setCurrentPage((page) => Math.max(1, Math.min(page, pageCount) - 1))} disabled={displayPage === 1} aria-label="Previous page" className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40">&lt;</button>
                   {Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
-                    <button key={page} type="button" onClick={() => setCurrentPage(page)} aria-current={displayPage === page ? 'page' : undefined} aria-label={`Page ${page}`} className={`flex h-8 min-w-8 items-center justify-center rounded-lg px-2 ${displayPage === page ? 'bg-[#FF5A00] text-white' : 'border border-[#e7e0d8] bg-white text-[#666] hover:border-orange-200 hover:text-[#FF5A00]'}`}>{page}</button>
+                    <button key={page} type="button" onClick={() => setCurrentPage(page)} aria-current={displayPage === page ? 'page' : undefined} aria-label={`Page ${page}`} className={`flex h-8 min-w-8 items-center justify-center rounded-xl px-2.5 font-semibold transition ${displayPage === page ? 'bg-[#0A4731] text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-emerald-300 hover:text-emerald-800'}`}>{page}</button>
                   ))}
-                  <button type="button" onClick={() => setCurrentPage((page) => Math.min(pageCount, Math.min(page, pageCount) + 1))} disabled={displayPage === pageCount} aria-label="Next page" className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e7e0d8] bg-white text-[#666] disabled:cursor-not-allowed disabled:opacity-40">&gt;</button>
+                  <button type="button" onClick={() => setCurrentPage((page) => Math.min(pageCount, Math.min(page, pageCount) + 1))} disabled={displayPage === pageCount} aria-label="Next page" className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40">&gt;</button>
                 </div>
               </div>
             </>
@@ -584,7 +645,7 @@ const AdminCategories = () => {
 
       {isAddOpen && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 backdrop-blur-md"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !isSavingCategory && !isUploadingImage) {
               setIsAddOpen(false);
@@ -596,13 +657,16 @@ const AdminCategories = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="category-modal-title"
-            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white shadow-2xl"
+            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
           >
             <form onSubmit={handleSaveCategory}>
-              <header className="flex items-center justify-between border-b border-gray-200 px-5 py-4 sm:px-6">
+              <header
+                className="flex items-center justify-between border-b border-white/10 px-5 py-4 text-white sm:px-6"
+                style={{ background: 'var(--admin-sidebar-bg)' }}
+              >
                 <div>
-                  <h2 id="category-modal-title" className="text-xl font-semibold text-gray-900">{editingCategoryId ? 'Edit category' : 'Add category'}</h2>
-                  <p className="mt-1 text-sm text-gray-500">{editingCategoryId ? 'Update category details and subcategories.' : 'Create a category and its subcategories.'}</p>
+                  <h2 id="category-modal-title" className="text-xl font-semibold text-white">{editingCategoryId ? 'Edit category' : 'Add category'}</h2>
+                  <p className="mt-1 text-sm text-white/75">{editingCategoryId ? 'Update category details and subcategories.' : 'Create a category and its subcategories.'}</p>
                 </div>
                 <button
                   type="button"
@@ -611,7 +675,7 @@ const AdminCategories = () => {
                     setImagePreview('');
                   }}
                   disabled={isSavingCategory || isUploadingImage}
-                  className="rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-800 disabled:opacity-50"
+                  className="rounded-md p-2 text-white/75 transition hover:bg-white/15 hover:text-white disabled:opacity-50"
                   aria-label="Close category dialog"
                 >
                   <X className="h-5 w-5" />
@@ -725,7 +789,10 @@ const AdminCategories = () => {
                 {modalError && <p role="alert" className="text-sm text-red-700 sm:col-span-2">{modalError}</p>}
               </div>
 
-              <footer className="flex justify-end gap-2 border-t border-gray-200 px-5 py-4 sm:px-6">
+              <footer
+                className="flex justify-end gap-2 border-t border-white/10 px-5 py-4 sm:px-6"
+                style={{ background: 'var(--admin-sidebar-bg)' }}
+              >
                 <button
                   type="button"
                   onClick={() => {
@@ -733,7 +800,7 @@ const AdminCategories = () => {
                     setImagePreview('');
                   }}
                   disabled={isSavingCategory || isUploadingImage}
-                  className="h-10 rounded-md border border-gray-300 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                  className="h-10 rounded-md border border-white/25 bg-white/10 px-4 text-sm font-medium text-white transition hover:bg-white/20 disabled:opacity-50"
                 >
                   Cancel
                 </button>

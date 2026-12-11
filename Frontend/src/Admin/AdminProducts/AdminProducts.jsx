@@ -9,7 +9,6 @@ import {
   Clock,
   Download,
   Eye,
-  Filter,
   Frame,
   IndianRupee,
   Layers,
@@ -251,40 +250,41 @@ const AdminProducts = () => {
           })}
         </div>
 
-        {/* ================= TABLE CARD ================= */}
-        <div className="rounded-[18px] border border-[#e7e0d8] bg-white p-4 shadow-[0_1px_0_rgba(16,24,40,0.02)]">
-          <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center xl:flex-nowrap xl:gap-2">
-            <div className="flex flex-1 flex-wrap items-center gap-3 xl:min-w-0 xl:flex-nowrap xl:gap-2">
-              <div className="relative w-full max-w-[340px] xl:w-[180px] xl:shrink-0">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a7a7a]" />
-                <input
-                  type="text"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Search products by name or code..."
-                  className="h-[46px] w-full rounded-xl border border-[#dfe2e5] bg-[#faf9f8] pl-10 pr-3 text-[14px] text-[#2d2d2d] outline-none placeholder:text-[#8a8a8a] focus:border-[#FF5A00]"
-                />
-              </div>
+        {/* ================= PRODUCT FILTERS AND CONTROLS ================= */}
+        <div className="mb-4 flex flex-col gap-3 rounded-[18px] border border-[#e7e0d8] bg-white p-4 shadow-[0_1px_0_rgba(16,24,40,0.02)] xl:flex-row xl:flex-wrap xl:items-end">
+          <div className="relative w-full min-w-[220px] xl:w-[260px] xl:min-w-0 xl:flex-none">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a7a7a]" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search products by name or code..."
+              className="h-[46px] w-full rounded-xl border border-[#dfe2e5] bg-[#faf9f8] pl-10 pr-3 text-[14px] text-[#2d2d2d] outline-none placeholder:text-[#8a8a8a] focus:border-[#FF5A00]"
+            />
+          </div>
 
-              <div className="flex flex-wrap items-center gap-3 lg:ml-auto xl:ml-0 xl:flex-nowrap xl:gap-1.5">
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="h-[46px] rounded-xl border border-[#dfe2e5] bg-[#faf9f8] px-3 text-[14px] font-medium text-[#2d2d2d] outline-none focus:border-[#FF5A00] xl:h-[42px] xl:w-[112px] xl:px-2 xl:text-xs"
-                >
-                  <option value="All Categories">All Categories</option>
-                  <option value="Gift">Gifts</option>
-                  {categoriesList.map((cat) => (
-                    <option key={cat.category_id || cat.id} value={cat.category_name}>
-                      {cat.category_name}
+          <div className="flex flex-wrap items-end gap-2 xl:ml-auto">
+            <div className="min-w-[150px] flex-1 xl:flex-none">
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="h-[42px] w-full rounded-xl border border-[#dfe2e5] bg-[#faf9f8] px-3 text-sm font-medium text-[#2d2d2d] outline-none focus:border-[#FF5A00] xl:w-[150px]"
+                aria-label="Filter by category"
+              >
+                <option value="All Categories">All Categories</option>
+                <option value="Gift">Gifts</option>
+                {categoriesList.map((cat) => (
+                  <option key={cat.category_id || cat.id} value={cat.category_name}>
+                    {cat.category_name}
                   </option>
                 ))}
               </select>
-
+            </div>
+            <div className="min-w-[150px] flex-1 xl:flex-none">
               <select
                 value={selectedCuisine}
                 onChange={(e) => setSelectedCuisine(e.target.value)}
-                className="h-[46px] rounded-xl border border-[#dfe2e5] bg-[#faf9f8] px-3 text-[14px] font-medium text-[#2d2d2d] outline-none focus:border-[#FF5A00] xl:h-[42px] xl:w-[112px] xl:px-2 xl:text-xs"
+                className="h-[42px] w-full rounded-xl border border-[#dfe2e5] bg-[#faf9f8] px-3 text-sm font-medium text-[#2d2d2d] outline-none focus:border-[#FF5A00] xl:w-[150px]"
                 aria-label="Filter by cuisine"
               >
                 <option value="All Cuisines">All Cuisines</option>
@@ -294,69 +294,69 @@ const AdminProducts = () => {
                   .map((cuisine) => (
                     <option key={cuisine.cuisine_id || cuisine.id} value={String(cuisine.cuisine_id || cuisine.id)}>
                       {cuisine.cuisine_name}
-                      </option>
-                    ))}
-                </select>
-
-                <select
-                  value={selectedStatus}
-                  onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="h-[46px] rounded-xl border border-[#dfe2e5] bg-[#faf9f8] px-3 text-[14px] font-medium text-[#2d2d2d] outline-none focus:border-[#FF5A00] xl:h-[42px] xl:w-[96px] xl:px-2 xl:text-xs"
-                >
-                  <option value="All Status">All Status</option>
-                  <option value="Active">Active</option>
-                  <option value="Inactive">Inactive</option>
-                </select>
-
-                
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 lg:shrink-0 xl:gap-2">
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="h-[46px] rounded-xl border border-[#dfe2e5] bg-[#faf9f8] px-3 text-[14px] font-medium text-[#2d2d2d] outline-none focus:border-[#FF5A00] xl:h-[42px] xl:w-[160px] xl:px-2 xl:text-xs"
-              >
-                <option value="latest">Sort by: Latest</option>
-                <option value="prep-time">Preparation: Shortest first</option>
-                <option value="price-high">Price: High to Low</option>
-                <option value="price-low">Price: Low to High</option>
+                    </option>
+                  ))}
               </select>
-
-              <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#dfe2e5] bg-[#faf9f8]">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('table')}
-                  aria-pressed={viewMode === 'table'}
-                  className={`flex h-[46px] w-[46px] items-center justify-center border-r border-[#dfe2e5] transition-colors xl:h-[42px] xl:w-[40px] ${viewMode === 'table' ? 'bg-[#FF5A00] text-white' : 'text-[#4d4d4d] hover:bg-orange-50 hover:text-[#FF5A00]'}`}
-                  aria-label="Table view"
-                  title="Table view"
-                >
-                  <Table2 className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('card')}
-                  aria-pressed={viewMode === 'card'}
-                  className={`flex h-[46px] w-[46px] items-center justify-center transition-colors xl:h-[42px] xl:w-[40px] ${viewMode === 'card' ? 'bg-[#FF5A00] text-white' : 'text-[#4d4d4d] hover:bg-orange-50 hover:text-[#FF5A00]'}`}
-                  aria-label="Card view"
-                  title="Card view"
-                >
-                  <LayoutGrid className="h-4 w-4" />
-                </button>
-              </div>
-              <button
-                  type="button"
-                  onClick={() => setAddFoodOpen(true)}
-                  className="admin-primary-button inline-flex h-[46px] shrink-0 items-center gap-2 rounded-xl px-4 text-[15px] font-semibold text-white shadow-md transition xl:h-[42px] xl:gap-1.5 xl:px-2.5 xl:text-xs"
-                >
-                  <Plus className="h-4 w-4" />
-                  Add Food
-                </button>
             </div>
-          </div>
+            <div className="min-w-[130px] flex-1 xl:flex-none">
+              <select
+                value={selectedStatus}
+                onChange={(e) => setSelectedStatus(e.target.value)}
+                className="h-[42px] w-full rounded-xl border border-[#dfe2e5] bg-[#faf9f8] px-3 text-sm font-medium text-[#2d2d2d] outline-none focus:border-[#FF5A00] xl:w-[130px]"
+                aria-label="Filter by status"
+              >
+                <option value="All Status">All Status</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
 
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="h-[42px] min-w-[160px] flex-1 rounded-xl border border-[#dfe2e5] bg-[#faf9f8] px-3 text-sm font-medium text-[#2d2d2d] outline-none focus:border-[#FF5A00] xl:flex-none"
+            >
+              <option value="latest">Sort by: Latest</option>
+              <option value="prep-time">Preparation: Shortest first</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="price-low">Price: Low to High</option>
+            </select>
+
+            <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#dfe2e5] bg-[#faf9f8]">
+              <button
+                type="button"
+                onClick={() => setViewMode('table')}
+                aria-pressed={viewMode === 'table'}
+                className={`flex h-[46px] w-[46px] items-center justify-center border-r border-[#dfe2e5] transition-colors xl:h-[42px] xl:w-[40px] ${viewMode === 'table' ? 'bg-[#FF5A00] text-white' : 'text-[#4d4d4d] hover:bg-orange-50 hover:text-[#FF5A00]'}`}
+                aria-label="Table view"
+                title="Table view"
+              >
+                <Table2 className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('card')}
+                aria-pressed={viewMode === 'card'}
+                className={`flex h-[46px] w-[46px] items-center justify-center transition-colors xl:h-[42px] xl:w-[40px] ${viewMode === 'card' ? 'bg-[#FF5A00] text-white' : 'text-[#4d4d4d] hover:bg-orange-50 hover:text-[#FF5A00]'}`}
+                aria-label="Card view"
+                title="Card view"
+              >
+                <LayoutGrid className="h-4 w-4" />
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setAddFoodOpen(true)}
+              className="admin-primary-button inline-flex h-[46px] shrink-0 items-center gap-2 rounded-xl px-4 text-[15px] font-semibold text-white shadow-md transition xl:h-[42px] xl:gap-1.5 xl:px-2.5 xl:text-xs"
+            >
+              <Plus className="h-4 w-4" />
+              Add Food
+            </button>
+          </div>
+        </div>
+
+        {/* ================= PRODUCT RESULTS ================= */}
+        <div className="rounded-[18px] border border-[#e7e0d8] bg-white p-4 shadow-[0_1px_0_rgba(16,24,40,0.02)]">
           {loading ? (
             <div className="py-16 text-center text-sm text-[#777]">
               Loading foods...
@@ -522,12 +522,12 @@ const AdminProducts = () => {
                 <div className="overflow-hidden rounded-md border border-[#e8e4df]">
                   <div className="overflow-x-auto">
                     <table className="min-w-full border-separate border-spacing-0">
-                      <thead>
-                        <tr className="bg-orange-50 text-left text-sm font-semibold text-orange-700 border-b border-orange-100">
+                      <thead style={{ background: 'var(--admin-sidebar-bg)' }}>
+                        <tr className="border-b border-white/15 text-left text-sm font-semibold text-white">
                           <th className="px-4 py-4">S.No</th>
                           <th className="px-4 py-4">Product</th>
                           <th className="px-4 py-4">Category</th>
-                      <th className="px-4 py-4">Cuisine</th>
+                          <th className="px-4 py-4">Cuisine</th>
                           <th className="px-4 py-4">Price</th>
                           <th className="px-4 py-4">Prep time</th>
                           <th className="px-4 py-4">Status</th>
@@ -633,17 +633,20 @@ const AdminProducts = () => {
                 </div>
               )}
 
-              <div className="mt-6 flex flex-col gap-3 border-t border-[#efebe7] pt-4 text-sm text-[#6a6a6a] md:flex-row md:items-center md:justify-between">
+              <div
+                className="mt-5 flex flex-col gap-3 rounded-xl border border-emerald-950/10 px-4 py-3 text-sm text-white shadow-sm md:flex-row md:items-center md:justify-between"
+                style={{ background: 'var(--admin-sidebar-bg)' }}
+              >
                 <span>Showing {filteredProducts.length} of {productsList.length} products</span>
 
                 <div className="flex items-center gap-2">
-                  <button type="button" className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#e3dbd2] bg-white text-[#7d7d7d]">
+                  <button type="button" className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white transition hover:bg-white/20">
                     <ChevronLeft className="h-4 w-4" />
                   </button>
-                  <button type="button" className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FF5A00] text-white">
+                  <button type="button" className="flex h-9 w-9 items-center justify-center rounded-lg bg-white font-semibold text-[#0C3F2E] shadow-sm">
                     1
                   </button>
-                  <button type="button" className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#e3dbd2] bg-white text-[#7d7d7d]">
+                  <button type="button" className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white transition hover:bg-white/20">
                     <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
