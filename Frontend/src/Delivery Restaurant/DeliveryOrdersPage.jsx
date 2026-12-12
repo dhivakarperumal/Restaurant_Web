@@ -206,10 +206,10 @@ const DeliveryOrdersPage = ({ view = "all" }) => {
   const visibleOrders = sortedOrders.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const countStatuses = (statuses) => orders.filter((order) => statuses.includes(normalizeStatus(order.order_status))).length;
   const summaryCards = [
-    { label: "New Orders", value: countStatuses(["NEW", "NEW_ORDER", "PENDING", "ORDER_PLACED"]), icon: Clock3, accent: "#ec4899", iconStyle: "bg-pink-500 text-white", caption: "Awaiting action" },
-    { label: "Active Deliveries", value: countStatuses(["ASSIGNED", "ACCEPTED", "REACHED_PICKUP", "PICKED_UP", "OUT_FOR_DELIVERY", "REACHED_CUSTOMER", "SHIPPED"]), icon: Bike, accent: "#3b82f6", iconStyle: "bg-blue-500 text-white", caption: "Assigned to you" },
-    { label: "Delivered", value: countStatuses(["DELIVERED", "COMPLETED"]), icon: CheckCircle2, accent: "#8b5cf6", iconStyle: "bg-violet-500 text-white", caption: "Completed" },
-    { label: "Cancelled", value: countStatuses(["CANCELLED"]), icon: XCircle, accent: "#f59e0b", iconStyle: "bg-amber-500 text-white", caption: "Closed" },
+    { label: "New Orders", value: countStatuses(["NEW", "NEW_ORDER", "PENDING", "ORDER_PLACED"]), icon: Clock3, gradient: "linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)", glow: "#FB923C", caption: "Awaiting action" },
+    { label: "Active Deliveries", value: countStatuses(["ASSIGNED", "ACCEPTED", "REACHED_PICKUP", "PICKED_UP", "OUT_FOR_DELIVERY", "REACHED_CUSTOMER", "SHIPPED"]), icon: Bike, gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)", glow: "#34D399", caption: "Assigned to you" },
+    { label: "Delivered", value: countStatuses(["DELIVERED", "COMPLETED"]), icon: CheckCircle2, gradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)", glow: "#60A5FA", caption: "Completed" },
+    { label: "Cancelled", value: countStatuses(["CANCELLED"]), icon: XCircle, gradient: "linear-gradient(135deg, #BE123C 0%, #881337 100%)", glow: "#FB7185", caption: "Closed" },
   ];
 
   const updateOrderStatus = async () => {
@@ -261,19 +261,34 @@ const DeliveryOrdersPage = ({ view = "all" }) => {
   return (
     <section className="min-h-[60vh] text-gray-900">
       <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {summaryCards.map(({ label, value, icon: Icon, accent, iconStyle, caption }) => (
-          <article key={label} className="group relative flex min-h-[140px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.1)] sm:p-5">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:opacity-35" style={{ backgroundColor: accent }} />
+        {summaryCards.map(({ label, value, icon: Icon, gradient, glow, caption }) => (
+          <article
+            key={label}
+            className="group relative flex min-h-[188px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-4 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)] sm:p-5"
+            style={{ background: gradient }}
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-25 blur-2xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-40" style={{ backgroundColor: glow }} />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 left-6 h-24 w-24 rounded-full opacity-15 blur-2xl" style={{ backgroundColor: glow }} />
             <div className="relative z-10 flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] font-bold uppercase tracking-wider text-slate-500">{label}</p>
-                {loading ? <div className="mt-2.5 h-8 w-16 animate-pulse rounded-lg bg-slate-100" /> : <p className="mt-2.5 truncate text-[23px] font-black tracking-tight text-slate-800 sm:text-[27px]">{error ? "—" : value}</p>}
+                <div className="flex items-center gap-2">
+                  <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
+                  <p className="truncate text-[11px] font-extrabold uppercase tracking-[0.08em] text-white/85">{label}</p>
+                </div>
+                {loading ? (
+                  <div className="mt-3 h-8 w-16 animate-pulse rounded-lg bg-white/20" />
+                ) : (
+                  <p className="mt-3 truncate text-[27px] font-black leading-none tracking-tight text-white tabular-nums sm:text-[30px]">{error ? "—" : value}</p>
+                )}
               </div>
+              <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+                <Icon size={23} strokeWidth={2.2} />
+              </span>
             </div>
-            <div className={`relative z-10 grid h-11 w-11 place-items-center rounded-xl ${iconStyle}`}>
-              <Icon size={21} />
+            <div className="relative z-10 mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/20 px-3 py-2.5 text-xs backdrop-blur-sm">
+              <span className="truncate font-medium text-white/85">{caption}</span>
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
             </div>
-            <p className="relative z-10 mt-4 text-xs text-slate-500">{caption}</p>
           </article>
         ))}
       </div>

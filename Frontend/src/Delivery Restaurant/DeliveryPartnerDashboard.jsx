@@ -33,47 +33,54 @@ const metrics = [
 ];
 
 const tones = {
-  mint: { icon: "bg-orange-500 text-white", accent: "#f97316" },
-  violet: { icon: "bg-blue-500 text-white", accent: "#3b82f6" },
-  pink: { icon: "bg-pink-500 text-white", accent: "#ec4899" },
-  amber: { icon: "bg-amber-500 text-white", accent: "#f59e0b" },
-  green: { icon: "bg-violet-500 text-white", accent: "#8b5cf6" },
-  rose: { icon: "bg-rose-500 text-white", accent: "#f43f5e" },
-  lime: { icon: "bg-cyan-500 text-white", accent: "#06b6d4" },
-  forest: { icon: "bg-emerald-500 text-white", accent: "#10b981" },
+  mint: { cardGradient: "linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)", glow: "#FB923C" },
+  violet: { cardGradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)", glow: "#60A5FA" },
+  pink: { cardGradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)", glow: "#34D399" },
+  amber: { cardGradient: "linear-gradient(135deg, #BE123C 0%, #881337 100%)", glow: "#FB7185" },
+  green: { cardGradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)", glow: "#FBBF24" },
+  rose: { cardGradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)", glow: "#A78BFA" },
+  lime: { cardGradient: "linear-gradient(135deg, #0F766E 0%, #134E4A 100%)", glow: "#2DD4BF" },
+  forest: { cardGradient: "linear-gradient(135deg, #4338CA 0%, #312E81 100%)", glow: "#818CF8" },
 };
 
 const money = (value) => value == null ? "—" : `₹${Number(value).toLocaleString("en-IN")}`;
 
 function DashboardMetricCard({ label, value, loading, icon: Icon, caption, tone }) {
   return (
-    <article className="group relative flex min-h-[176px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.1)] sm:p-5">
+    <article
+      className="group relative flex min-h-[188px] flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-4 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)] sm:p-5"
+      style={{ background: tone.cardGradient }}
+    >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-15 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:opacity-30"
-        style={{ backgroundColor: tone.accent }}
+        className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-25 blur-2xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-40"
+        style={{ backgroundColor: tone.glow }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-12 left-6 h-24 w-24 rounded-full opacity-15 blur-2xl"
+        style={{ backgroundColor: tone.glow }}
       />
       <div className="relative z-10 flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[11px] font-bold uppercase tracking-wider text-slate-500">{label}</p>
+          <div className="flex items-center gap-2">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
+            <p className="truncate text-[11px] font-extrabold uppercase tracking-[0.08em] text-white/85">{label}</p>
+          </div>
           {loading ? (
-            <div className="mt-3 h-8 w-24 animate-pulse rounded-lg bg-slate-100" />
+            <div className="mt-3 h-8 w-24 animate-pulse rounded-lg bg-white/20" />
           ) : (
-            <p className="mt-2.5 truncate text-[23px] font-black tracking-tight text-slate-800 sm:text-[27px]">{value}</p>
+            <p className="mt-3 truncate text-[27px] font-black leading-none tracking-tight text-white tabular-nums sm:text-[30px]">{value}</p>
           )}
         </div>
-        <span className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-110 ${tone.icon}`}>
-          <Icon size={24} strokeWidth={2.3} />
+        <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+          <Icon size={23} strokeWidth={2.2} />
         </span>
       </div>
-      <div className="relative z-10 mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-        <span className="truncate font-medium text-slate-500">{caption}</span>
-        <span className="h-2 w-2 shrink-0 rounded-full shadow-sm" style={{ backgroundColor: tone.accent }} />
+      <div className="relative z-10 mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/20 px-3 py-2.5 text-xs backdrop-blur-sm">
+        <span className="truncate font-medium text-white/85">{caption}</span>
+        <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
       </div>
-      <div
-        className="absolute bottom-0 left-0 h-[3px] w-0 transition-all duration-300 group-hover:w-full"
-        style={{ backgroundColor: tone.accent }}
-      />
     </article>
   );
 }
@@ -257,35 +264,29 @@ const DeliveryPartnerDashboard = () => {
 
   return (
     <section className="space-y-4 text-[#17231c]">
-      {/* Top Header */}
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold sm:text-3xl">Your day, at a glance</h1>
-          <p className="mt-1 text-sm text-gray-500">Live delivery duty status, active assignments and earnings.</p>
-        </div>
-      </header>
-
       {/* Attendance & availability banner */}
-      <section className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-r from-white via-white to-emerald-50/70 p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] sm:p-5">
-        <div className="pointer-events-none absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-transparent" />
+      <section className="relative isolate overflow-hidden rounded-3xl border border-emerald-900/20 bg-gradient-to-br from-[#0b392b] via-[#14513d] to-[#0d6650] p-5 text-white shadow-[0_20px_50px_-25px_rgba(6,78,59,0.65)] sm:p-7">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-emerald-300/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-teal-300/10 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-emerald-300 via-teal-300/70 to-transparent" />
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-start gap-4">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-emerald-100 bg-emerald-50 text-emerald-600">
+            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-white/20 bg-white/10 text-emerald-100 shadow-inner backdrop-blur-sm">
               <Bike size={24} />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">Today's Attendance</p>
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase ${
-                  isOnline ? "bg-emerald-100 text-emerald-800" : isCheckedIn ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-700"
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-200">Your delivery shift</p>
+                <span className={`rounded-full border px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide ${
+                  isOnline ? "border-emerald-200/25 bg-emerald-300/15 text-emerald-100" : isCheckedIn ? "border-amber-200/25 bg-amber-300/15 text-amber-100" : "border-white/15 bg-white/10 text-white/80"
                 }`}>
                   {isOnline ? "Online" : isCheckedIn ? "Paused" : attendance?.check_out ? "Completed" : "Offline"}
                 </span>
               </div>
-              <h2 className="mt-1 text-lg font-bold text-slate-900 sm:text-xl">
+              <h2 className="mt-2 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
                 {isOnline ? "You're on duty and ready for deliveries" : isCheckedIn ? "You're checked in and temporarily offline" : attendance?.check_out ? "Shift completed for today" : "Ready to start your shift?"}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-1 text-sm leading-relaxed text-emerald-50/75">
                 {isOnline
                   ? `Checked in at ${formatTime(attendance?.check_in)} · On duty for ${formatDuration(liveSeconds)}`
                   : isCheckedIn
@@ -303,7 +304,7 @@ const DeliveryPartnerDashboard = () => {
                 type="button"
                 onClick={() => toggleOnline(false)}
                 disabled={availabilityBusy || loading}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-amber-950 shadow-sm transition hover:bg-amber-600 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-amber-300 px-4 py-2.5 text-sm font-bold text-amber-950 shadow-lg shadow-black/10 transition hover:bg-amber-200 disabled:opacity-50"
               >
                 <Power size={16} />
                 {availabilityBusy ? "Updating..." : "Go Offline"}
@@ -313,7 +314,7 @@ const DeliveryPartnerDashboard = () => {
                 type="button"
                 onClick={() => toggleOnline(true)}
                 disabled={availabilityBusy || loading}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-emerald-900 shadow-lg shadow-black/10 transition hover:bg-emerald-50 disabled:opacity-50"
               >
                 {attendance?.check_out ? <RotateCcw size={16} /> : <Zap size={16} />}
                 {availabilityBusy ? "Updating..." : isCheckedIn ? "Resume Shift" : attendance?.check_out ? "Resume Shift" : "Go Online & Check In"}
@@ -324,7 +325,7 @@ const DeliveryPartnerDashboard = () => {
                 type="button"
                 onClick={handleEndShift}
                 disabled={availabilityBusy || loading}
-                className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-50 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl border border-rose-200/25 bg-rose-400/10 px-3.5 py-2.5 text-sm font-semibold text-rose-100 transition hover:bg-rose-400/20 disabled:opacity-50"
               >
                 <LogOut size={15} />
                 Clock Out
@@ -332,7 +333,7 @@ const DeliveryPartnerDashboard = () => {
             )}
             <Link
               to="/delivery/attendance"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-800"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:border-white/35 hover:bg-white/15"
             >
               <CalendarCheck size={14} />
               Attendance Page
@@ -340,7 +341,7 @@ const DeliveryPartnerDashboard = () => {
             <button
               type="button"
               onClick={loadHistory}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-800"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:border-white/35 hover:bg-white/15"
             >
               <History size={14} />
               History

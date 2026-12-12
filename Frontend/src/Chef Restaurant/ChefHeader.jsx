@@ -18,7 +18,18 @@ import AttendanceWidget from "../CommonComponents/AttendanceWidget";
 /* ── page title map ── */
 const pageInfo = {
   "/chef/orders":                 { title: "Kitchen Orders",          icon: UtensilsCrossed },
+  "/chef/requests":               { title: "Inventory Requests",      icon: ClipboardList },
+  "/chef/event-orders":           { title: "Event Orders",            icon: CalendarDays },
+  "/chef/attendance":             { title: "Attendance",              icon: CalendarCheck },
   "/chef/products":               { title: "All Foods",               icon: Package },
+  "/chef/customer-orders/homedelivery": { title: "Home Delivery Orders", icon: ShoppingCart },
+  "/chef/customer-orders/pickup": { title: "Pickup Orders",            icon: ShoppingCart },
+  "/chef/customer-orders/dining": { title: "Dining Orders",            icon: ShoppingCart },
+  "/chef/customer-orders/new":    { title: "New Order",                icon: ShoppingCart },
+  "/chef/customer-orders/delivery": { title: "Delivery Orders",        icon: ShoppingCart },
+  "/chef/customer-orders/cancelled": { title: "Cancelled Orders",      icon: ShoppingCart },
+  "/chef/customer-orders":        { title: "All Orders",               icon: ShoppingCart },
+  "/chef/stock-details":          { title: "Stock Details",           icon: Package },
   "/admin":                         { title: "Dashboard",             icon: LayoutDashboard },
   "/admin/billing":                 { title: "Billing",               icon: Receipt },
   "/admin/billing/new":             { title: "New Billing",            icon: Plus },

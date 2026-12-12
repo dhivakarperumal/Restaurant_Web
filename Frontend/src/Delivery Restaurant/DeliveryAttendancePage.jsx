@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
   Bike,
@@ -56,35 +56,30 @@ const fmtShiftTime = (t) => {
 
 const PAGE_SIZE = 8;
 
-/* ─── Coloured stat card — identical to admin/products/categories style ─── */
-const StatCard = ({ title, value, inc, icon, bg, cardLoading }) => (
-  <article className={`relative min-w-0 overflow-hidden rounded-xl border border-transparent p-4 sm:p-5 shadow-[0_2px_10px_rgba(20,56,34,0.04)] flex flex-col justify-between min-h-[140px] ${bg} text-white`}>
-    <div className="flex items-start gap-3 relative z-10">
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/20 shadow-sm">
-        {React.cloneElement(icon, { size: 24, strokeWidth: 2.2, className: "text-white" })}
-      </div>
-      <div className="flex-1 mt-0.5 min-w-0">
-        <h3 className="text-[12px] font-semibold opacity-90 mb-1 truncate">{title}</h3>
+const StatCard = ({ title, value, icon: Icon, gradient, glow, caption, cardLoading }) => (
+  <article
+    className="group relative flex min-h-[188px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-4 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)] sm:p-5"
+    style={{ background: gradient }}
+  >
+    <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-25 blur-2xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-40" style={{ backgroundColor: glow }} />
+    <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 left-6 h-24 w-24 rounded-full opacity-15 blur-2xl" style={{ backgroundColor: glow }} />
+    <div className="relative z-10 flex items-start justify-between gap-3">
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2">
+          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
+          <h3 className="truncate text-[11px] font-extrabold uppercase tracking-[0.08em] text-white/85">{title}</h3>
+        </div>
         {cardLoading
-          ? <div className="mt-1 h-7 w-20 animate-pulse rounded-lg bg-white/30" />
-          : <div className="text-[22px] sm:text-[25px] font-extrabold leading-none tracking-tight truncate">{value}</div>}
+          ? <div className="mt-3 h-8 w-20 animate-pulse rounded-lg bg-white/20" />
+          : <p className="mt-3 truncate text-[27px] font-black leading-none tracking-tight text-white tabular-nums sm:text-[30px]">{value}</p>}
       </div>
+      <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+        <Icon size={23} strokeWidth={2.2} />
+      </span>
     </div>
-    <div className="flex items-center gap-2 mt-5 relative z-10">
-      <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-bold bg-white/25">↑ {inc}</span>
-      <span className="text-[11px] font-medium opacity-75 truncate">from last month</span>
-    </div>
-    <div className="absolute right-0 bottom-0 w-24 h-16 pointer-events-none opacity-50">
-      <svg viewBox="0 0 100 50" preserveAspectRatio="none" className="w-full h-full">
-        <defs>
-          <linearGradient id={`attgrad-${title.replace(/\s+/g, "")}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"   stopColor="#ffffff" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.0" />
-          </linearGradient>
-        </defs>
-        <path d="M0,50 L0,40 Q25,30 50,40 T100,20 L100,50 Z" fill={`url(#attgrad-${title.replace(/\s+/g,"")})`} />
-        <path d="M0,40 Q25,30 50,40 T100,20" fill="none" stroke="#ffffff" strokeWidth="2.5" />
-      </svg>
+    <div className="relative z-10 mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/20 px-3 py-2.5 text-xs backdrop-blur-sm">
+      <span className="truncate font-medium text-white/85">{caption}</span>
+      <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
     </div>
   </article>
 );
@@ -313,11 +308,20 @@ export default function DeliveryAttendancePage() {
   const visible     = filtered.slice((displayPage-1)*PAGE_SIZE, displayPage*PAGE_SIZE);
 
   const statCards = [
-    { title: "Days Present",   value: String(stats.totalDays),  inc: "12.4%", icon: <CalendarCheck />,bg: "bg-[#22c55e]" },
-    { title: "Total Hours",    value: `${stats.totalHours} hrs`, inc: "18.6%", icon: <Clock />,        bg: "bg-[#3b82f6]" },
-    { title: "Avg Shift",      value: `${stats.avgHours} hrs`,  inc: "8.3%",  icon: <Timer />,        bg: "bg-[#8b5cf6]" },
-    { title: "On-Time Rate",   value: `${stats.onTimeRate}%`,   inc: "5.7%",  icon: <CheckCircle2 />, bg: "bg-[#10b981]" },
-    { title: "Late Arrivals",  value: String(stats.lateCount),  inc: "2.1%",  icon: <AlertCircle />,  bg: Number(stats.lateCount) > 0 ? "bg-[#f59e0b]" : "bg-[#06b6d4]" },
+    { title: "Days Present", value: String(stats.totalDays), icon: CalendarCheck, gradient: "linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)", glow: "#FB923C", caption: "Total recorded shifts" },
+    { title: "Total Hours", value: `${stats.totalHours} hrs`, icon: Clock, gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)", glow: "#34D399", caption: "Logged on duty" },
+    { title: "Avg Shift", value: `${stats.avgHours} hrs`, icon: Timer, gradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)", glow: "#60A5FA", caption: "Per logged shift" },
+    { title: "On-Time Rate", value: `${stats.onTimeRate}%`, icon: CheckCircle2, gradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)", glow: "#A78BFA", caption: "Punctuality score" },
+    {
+      title: "Late Arrivals",
+      value: String(stats.lateCount),
+      icon: AlertCircle,
+      gradient: Number(stats.lateCount) > 0
+        ? "linear-gradient(135deg, #BE123C 0%, #881337 100%)"
+        : "linear-gradient(135deg, #0F766E 0%, #134E4A 100%)",
+      glow: Number(stats.lateCount) > 0 ? "#FB7185" : "#2DD4BF",
+      caption: "Past scheduled shift",
+    },
   ];
 
   const statusBadge = (r, isActive) => {

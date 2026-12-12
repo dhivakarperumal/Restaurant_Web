@@ -73,39 +73,68 @@ const ServiceNotice = ({ error, loading, refresh, noun }) => {
   );
 };
 
-const EarningsCard = ({ label, value, icon: Icon, tone, loading }) => {
-  const toneClasses = {
-    mint: "bg-emerald-50 text-emerald-700",
-    violet: "bg-violet-50 text-violet-700",
-    pink: "bg-pink-50 text-pink-700",
-    amber: "bg-amber-50 text-amber-700",
-    green: "bg-green-50 text-green-700",
-    forest: "bg-[#e8f2eb] text-[#21643a]",
+const EarningsCard = ({ label, value, icon: Icon, tone, caption, loading }) => {
+  const toneStyles = {
+    mint: { gradient: "linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)", glow: "#FB923C" },
+    violet: { gradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)", glow: "#60A5FA" },
+    pink: { gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)", glow: "#34D399" },
+    amber: { gradient: "linear-gradient(135deg, #BE123C 0%, #881337 100%)", glow: "#FB7185" },
+    green: { gradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)", glow: "#FBBF24" },
+    forest: { gradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)", glow: "#A78BFA" },
   };
+  const colors = toneStyles[tone] || toneStyles.mint;
 
   return (
-    <article className="flex min-h-[120px] items-center gap-4 rounded-xl border border-[#e2e9e3] bg-white p-4 shadow-sm">
-      <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${toneClasses[tone] || toneClasses.mint}`}>
-        <Icon size={22} />
-      </span>
-      <div className="min-w-0">
-        <p className="text-xs font-semibold text-gray-500">{label}</p>
-        {loading
-          ? <div className="mt-2 h-7 w-24 animate-pulse rounded bg-slate-100" />
-          : <p className="mt-1 truncate text-xl font-bold text-slate-800">{value}</p>}
+    <article
+      className="group relative flex min-h-[188px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-4 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)] sm:p-5"
+      style={{ background: colors.gradient }}
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-25 blur-2xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-40" style={{ backgroundColor: colors.glow }} />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 left-6 h-24 w-24 rounded-full opacity-15 blur-2xl" style={{ backgroundColor: colors.glow }} />
+      <div className="relative z-10 flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
+            <p className="truncate text-[11px] font-extrabold uppercase tracking-[0.08em] text-white/85">{label}</p>
+          </div>
+          {loading
+            ? <div className="mt-3 h-8 w-24 animate-pulse rounded-lg bg-white/20" />
+            : <p className="mt-3 truncate text-[27px] font-black leading-none tracking-tight text-white tabular-nums sm:text-[30px]">{value}</p>}
+        </div>
+        <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+          <Icon size={23} strokeWidth={2.2} />
+        </span>
+      </div>
+      <div className="relative z-10 mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/20 px-3 py-2.5 text-xs backdrop-blur-sm">
+        <span className="truncate font-medium text-white/85">{caption}</span>
+        <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
       </div>
     </article>
   );
 };
 
-const SummaryCard = ({ label, value, icon: Icon }) => (
-  <article className="flex min-w-0 items-center gap-3 rounded-xl border border-[#e2e9e3] bg-white p-4">
-    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#e8f2eb] text-[#21643a]">
-      <Icon size={19} />
-    </span>
-    <div className="min-w-0">
-      <p className="text-xs font-semibold text-gray-500">{label}</p>
-      <p className="mt-1 truncate text-lg font-bold text-slate-800">{value}</p>
+const SummaryCard = ({ label, value, icon: Icon, gradient, glow, caption }) => (
+  <article
+    className="group relative flex min-h-[188px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-4 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)] sm:p-5"
+    style={{ background: gradient }}
+  >
+    <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-25 blur-2xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-40" style={{ backgroundColor: glow }} />
+    <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 left-6 h-24 w-24 rounded-full opacity-15 blur-2xl" style={{ backgroundColor: glow }} />
+    <div className="relative z-10 flex items-start justify-between gap-3">
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2">
+          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
+          <p className="truncate text-[11px] font-extrabold uppercase tracking-[0.08em] text-white/85">{label}</p>
+        </div>
+        <p className="mt-3 truncate text-[27px] font-black leading-none tracking-tight text-white tabular-nums sm:text-[30px]">{value}</p>
+      </div>
+      <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+        <Icon size={23} strokeWidth={2.2} />
+      </span>
+    </div>
+    <div className="relative z-10 mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/20 px-3 py-2.5 text-xs backdrop-blur-sm">
+      <span className="truncate font-medium text-white/85">{caption}</span>
+      <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
     </div>
   </article>
 );
@@ -146,8 +175,13 @@ const EarningsPage = () => {
   return <section className="space-y-5">
     <ServiceNotice error={error} loading={loading} refresh={refresh} noun="Earnings" />
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">{[
-      ["Today's earnings", summary.today_earnings ?? summary.todayEarnings, IndianRupee, "mint"], ["This week", summary.week_earnings ?? summary.weekEarnings, IndianRupee, "violet"], ["This month", summary.month_earnings ?? summary.monthEarnings, IndianRupee, "pink"], ["Total earnings", summary.total_earnings ?? summary.totalEarnings, WalletCards, "amber"], ["Completed deliveries", summary.completed_deliveries ?? summary.completedDeliveries, CheckCheck, "green"], ["Cash collected", summary.cash_collected ?? summary.cashCollected, WalletCards, "forest"],
-    ].map(([label, value, Icon, tone]) => <EarningsCard key={label} label={label} value={currency(value)} icon={Icon} tone={tone} loading={loading} />)}</div>
+      ["Today's earnings", summary.today_earnings ?? summary.todayEarnings, IndianRupee, "mint", "Today"],
+      ["This week", summary.week_earnings ?? summary.weekEarnings, IndianRupee, "violet", "Current week"],
+      ["This month", summary.month_earnings ?? summary.monthEarnings, IndianRupee, "pink", "Current month"],
+      ["Total earnings", summary.total_earnings ?? summary.totalEarnings, WalletCards, "amber", "All time"],
+      ["Completed deliveries", summary.completed_deliveries ?? summary.completedDeliveries, CheckCheck, "green", "Completed orders"],
+      ["Cash collected", summary.cash_collected ?? summary.cashCollected, WalletCards, "forest", "Cash payments"],
+    ].map(([label, value, Icon, tone, caption]) => <EarningsCard key={label} label={label} value={currency(value)} icon={Icon} tone={tone} caption={caption} loading={loading} />)}</div>
     <div className="overflow-hidden rounded-xl border border-[#e2e9e3] bg-white">
       <div className="border-b border-gray-100 px-4 py-4"><h2 className="font-bold">Delivery pricing settings</h2><p className="mt-1 text-xs text-gray-500">Current rates from restaurant settings; these are not historical rate snapshots.</p></div>
       <div className="p-4">
@@ -243,7 +277,11 @@ const DeliveryHistoryPage = () => {
   const summary = resource?.summary || {};
 
   return <section className="space-y-5"><ServiceNotice error={error} loading={loading} refresh={refresh} noun="History" />
-    <div className="grid grid-cols-3 gap-3"><SummaryCard label="Completed" value={summary.completed ?? entries.filter((row) => row.status === "Delivered").length} icon={CheckCheck} /><SummaryCard label="Cancelled" value={summary.cancelled ?? entries.filter((row) => row.status === "Cancelled").length} icon={FileText} /><SummaryCard label="Failed" value={summary.failed ?? entries.filter((row) => row.status === "Failed").length} icon={CircleHelp} /></div>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <SummaryCard label="Completed" value={summary.completed ?? entries.filter((row) => row.status === "Delivered").length} icon={CheckCheck} gradient="linear-gradient(135deg, #047857 0%, #064E3B 100%)" glow="#34D399" caption="Successfully delivered" />
+      <SummaryCard label="Cancelled" value={summary.cancelled ?? entries.filter((row) => row.status === "Cancelled").length} icon={FileText} gradient="linear-gradient(135deg, #BE123C 0%, #881337 100%)" glow="#FB7185" caption="Closed orders" />
+      <SummaryCard label="Failed" value={summary.failed ?? entries.filter((row) => row.status === "Failed").length} icon={CircleHelp} gradient="linear-gradient(135deg, #B45309 0%, #78350F 100%)" glow="#FBBF24" caption="Could not be completed" />
+    </div>
     <div className="overflow-hidden rounded-2xl border border-[#e5e1dc] bg-white">
       <div className="flex flex-col gap-3 border-b border-gray-100 p-3 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
         <label className="relative block min-w-0 flex-1">
