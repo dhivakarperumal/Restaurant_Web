@@ -188,8 +188,9 @@ export default function ChefEventOrders() {
       statusKey: "Confirmed",
       icon: Clock3,
       desc: "New catering bookings",
-      accent: "#f97316",
-      iconBg: "bg-orange-500",
+      badge: "Queue",
+      gradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)",
+      glow: "#FBBF24",
     },
     {
       label: "Cooking In Progress",
@@ -197,8 +198,9 @@ export default function ChefEventOrders() {
       statusKey: "Preparing",
       icon: Flame,
       desc: "Kitchen active tickets",
-      accent: "#10b981",
-      iconBg: "bg-emerald-500",
+      badge: "Cooking",
+      gradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)",
+      glow: "#60A5FA",
     },
     {
       label: "Ready for Event",
@@ -206,8 +208,9 @@ export default function ChefEventOrders() {
       statusKey: "Ready",
       icon: CheckCircle2,
       desc: "Packed & plated hot",
-      accent: "#3b82f6",
-      iconBg: "bg-blue-500",
+      badge: "Ready",
+      gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)",
+      glow: "#34D399",
     },
     {
       label: "Completed Events",
@@ -215,8 +218,9 @@ export default function ChefEventOrders() {
       statusKey: "Completed",
       icon: Package,
       desc: "Fulfilled event orders",
-      accent: "#ec4899",
-      iconBg: "bg-pink-500",
+      badge: "Done",
+      gradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)",
+      glow: "#A78BFA",
     },
   ];
 
@@ -260,30 +264,36 @@ export default function ChefEventOrders() {
               key={card.label}
               type="button"
               onClick={() => setActiveStatus(activeStatus === card.statusKey ? "All Confirmed" : card.statusKey)}
-              className={`group relative flex min-h-[174px] min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border bg-white p-5 text-left shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)] ${
-                isSelected ? "border-slate-300 ring-2 ring-offset-2" : "border-slate-200/90"
+              className={`relative flex min-h-[144px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)] ${
+                isSelected ? "border-white/60 ring-2 ring-[#0A4731] ring-offset-2" : "border-white/15"
               }`}
-              style={{
-                background: `linear-gradient(135deg, #ffffff 48%, ${card.accent}12 100%)`,
-                ...(isSelected ? { '--tw-ring-color': card.accent } : {}),
-              }}
+              style={{ background: card.gradient }}
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-35 blur-2xl"
+                style={{ backgroundColor: card.glow }}
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 left-6 h-24 w-24 rounded-full opacity-20 blur-2xl"
+                style={{ backgroundColor: card.glow }}
+              />
               <div className="relative z-10 flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1 pt-1">
-                  <p className="truncate text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500">{card.label}</p>
-                  <p className="mt-4 text-[30px] font-black leading-none tracking-tight text-slate-900">{loading ? "..." : card.value}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-white/80">{card.label}</p>
+                  <p className="mt-2.5 text-3xl font-black leading-none tracking-tight text-white">{loading ? "..." : card.value}</p>
                 </div>
-                <span className={`flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[16px] text-white shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)] ${card.iconBg}`}>
-                  <Icon size={25} />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm">
+                  <Icon size={22} />
                 </span>
               </div>
-              <div className="relative z-10 mt-4 flex items-center gap-2 border-t border-slate-100/90 pt-3 text-[11px]">
-                <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 font-bold text-emerald-600">Live</span>
-                <span className="truncate font-medium text-slate-500">{card.desc}</span>
-                <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: card.accent }} />
+              <div className="relative z-10 mt-4 flex items-center gap-2 rounded-xl border border-white/20 bg-black/20 px-3 py-1.5 text-xs backdrop-blur-sm">
+                <span className="inline-flex shrink-0 items-center rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  {card.badge}
+                </span>
+                <span className="truncate font-medium text-white/85">{card.desc}</span>
               </div>
-              <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: card.accent }} />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100" style={{ backgroundColor: card.accent }} />
             </button>
           );
         })}
@@ -574,7 +584,7 @@ export default function ChefEventOrders() {
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-orange-50 text-orange-700 uppercase tracking-wider font-extrabold border-b border-orange-100">
+              <thead className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold uppercase tracking-wider text-slate-600">
                 <tr>
                   <th className="px-4 py-3.5">Order #</th>
                   <th className="px-4 py-3.5">Event Info</th>

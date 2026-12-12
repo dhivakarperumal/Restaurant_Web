@@ -144,19 +144,51 @@ const ChefInventoryRequests = () => {
   const paginatedRequests = requests.slice(pageOffset, pageOffset + pageSize);
 
   const statCards = [
-    { title: "Total Requests", value: requests.length, hint: "All kitchen stock tickets", icon: ClipboardList, accent: "#f97316", iconBg: "bg-orange-500" },
-    { title: "Pending", value: pendingCount, hint: "Awaiting store review", icon: Clock3, accent: "#10b981", iconBg: "bg-emerald-500" },
-    { title: "Approved", value: approvedCount, hint: "Stock being allocated", icon: AlertCircle, accent: "#3b82f6", iconBg: "bg-blue-500" },
-    { title: "Completed", value: completedCount, hint: "Issued to kitchen", icon: CheckCircle2, accent: "#ec4899", iconBg: "bg-pink-500" },
+    {
+      title: "Total Requests",
+      value: requests.length,
+      hint: "All kitchen stock tickets",
+      badge: "All",
+      icon: ClipboardList,
+      gradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)",
+      glow: "#60A5FA",
+    },
+    {
+      title: "Pending",
+      value: pendingCount,
+      hint: "Awaiting store review",
+      badge: "Queue",
+      icon: Clock3,
+      gradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)",
+      glow: "#FBBF24",
+    },
+    {
+      title: "Approved",
+      value: approvedCount,
+      hint: "Stock being allocated",
+      badge: "Active",
+      icon: AlertCircle,
+      gradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)",
+      glow: "#A78BFA",
+    },
+    {
+      title: "Completed",
+      value: completedCount,
+      hint: "Issued to kitchen",
+      badge: "Done",
+      icon: CheckCircle2,
+      gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)",
+      glow: "#34D399",
+    },
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6 pb-8">
       <header className="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Chef workspace</p>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900">Inventory Requests</h1>
-          <p className="mt-1 text-sm text-slate-600">Track kitchen stock requests and their current status.</p>
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900">Inventory Requests</h1>
+          <p className="mt-1 text-sm text-slate-500">Track kitchen stock requests and their current status.</p>
         </div>
         <button
           type="button"
@@ -164,7 +196,7 @@ const ChefInventoryRequests = () => {
             setForm(newRequestForm(requester));
             setIsModalOpen(true);
           }}
-          className="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-[#1a3c36] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#244e45] sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-[#0A4731] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#083A28] sm:self-auto"
         >
           <Plus size={17} />
           Add New Request
@@ -178,37 +210,45 @@ const ChefInventoryRequests = () => {
           return (
             <article
               key={stat.title}
-              className="relative flex min-h-[194px] min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-5 shadow-[0_4px_16px_-5px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-7px_rgba(15,23,42,0.12)] sm:p-6"
-              style={{ background: `linear-gradient(135deg, #ffffff 48%, ${stat.accent}12 100%)` }}
+              className="relative flex min-h-[144px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-5 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)]"
+              style={{ background: stat.gradient }}
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-35 blur-2xl"
+                style={{ backgroundColor: stat.glow }}
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 left-6 h-24 w-24 rounded-full opacity-20 blur-2xl"
+                style={{ backgroundColor: stat.glow }}
+              />
               <div className="relative z-10 flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1 pt-1">
-                  <h3 className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500">{stat.title}</h3>
-                  <div className="mt-4 truncate text-[30px] font-black leading-none tracking-tight text-slate-900">
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-white/80">{stat.title}</h3>
+                  <div className="mt-2.5 truncate text-3xl font-black leading-none tracking-tight text-white">
                     {isLoading ? "..." : stat.value}
                   </div>
                 </div>
-                <span className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[18px] text-white shadow-[0_5px_12px_-4px_rgba(15,23,42,0.25)] ${stat.iconBg}`}>
-                  <Icon size={27} strokeWidth={2.3} />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm">
+                  <Icon size={22} strokeWidth={2.2} />
                 </span>
               </div>
-              <div className="relative z-10 mt-5 flex items-center gap-2 border-t border-slate-100/90 pt-3.5 text-xs">
-                <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2 py-0.5 text-[11px] font-bold text-emerald-600">
-                  Live
+              <div className="relative z-10 mt-4 flex items-center gap-2 rounded-xl border border-white/20 bg-black/20 px-3 py-1.5 text-xs backdrop-blur-sm">
+                <span className="inline-flex shrink-0 items-center rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  {stat.badge}
                 </span>
-                <span className="truncate font-medium text-slate-500">{stat.hint}</span>
-                <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: stat.accent }} />
+                <span className="truncate font-medium text-white/85">{stat.hint}</span>
               </div>
-              <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl" style={{ backgroundColor: stat.accent }} />
             </article>
           );
         })}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)]">
         <div className="overflow-x-auto">
           <table className="min-w-full text-left text-sm">
-            <thead className="bg-orange-50 text-xs uppercase tracking-wide text-orange-700 border-b border-orange-100">
+            <thead className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold uppercase tracking-wider text-slate-600">
               <tr>
                 <th className="px-4 py-4 font-semibold">Request No.</th>
                 <th className="px-4 py-4 font-semibold">Items</th>

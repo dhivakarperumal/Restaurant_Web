@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
-  Bike,
   Calendar,
   CalendarCheck,
   CheckCircle2,
@@ -20,7 +19,6 @@ import {
   Search,
   Timer,
   UserCheck,
-  UtensilsCrossed,
   X,
   Zap,
 } from "lucide-react";
@@ -189,7 +187,7 @@ export default function StaffAttendancePage({
 
   const isWorking = Boolean(attendance?.check_in && !attendance?.check_out);
   const isCompleted = Boolean(attendance?.check_in && attendance?.check_out);
-  const isLightAttendance = isDeliveryPartner || role === "Chef";
+  const isLightAttendance = isDeliveryPartner;
 
   // Clock In
   const handleClockIn = async () => {
@@ -420,12 +418,6 @@ export default function StaffAttendancePage({
     });
   }, [historyRecords, searchTerm, statusFilter, monthFilter, historySort, isDeliveryPartner]);
 
-  const RoleIcon = isDeliveryPartner
-    ? Bike
-    : role === "Chef"
-    ? UtensilsCrossed
-    : UserCheck;
-
   const todayFormatted = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     year: "numeric",
@@ -438,15 +430,9 @@ export default function StaffAttendancePage({
       {/* Header section */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
-            <RoleIcon size={14} className="text-emerald-700" />
-            <span>{role} Workspace</span>
-            <span className="text-emerald-300">•</span>
-            <span>Attendance & Shift Management</span>
-          </div>
           {!isDeliveryPartner && (
             <>
-              <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+              <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
                 {role} Attendance & Shift Log
               </h1>
               <p className="mt-1 text-xs text-gray-500 sm:text-sm">
@@ -670,116 +656,87 @@ export default function StaffAttendancePage({
             title: "Days Present",
             value: stats.totalDays,
             hint: "Total recorded shifts",
+            badge: "Shifts",
             icon: Calendar,
-            bg: "bg-[#22c55e]",
-            tone: "bg-gradient-to-tr from-orange-500 to-amber-400 text-white shadow-orange-500/25",
-            accentColor: "#f97316",
-            glowColor: "#fb923c",
+            gradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)",
+            glow: "#60A5FA",
           },
           {
             title: "Total Hours",
             value: `${stats.totalHours} hrs`,
             hint: "Logged on duty",
+            badge: "Logged",
             icon: Clock,
-            bg: "bg-[#3b82f6]",
-            tone: "bg-gradient-to-tr from-blue-600 to-cyan-400 text-white shadow-blue-500/25",
-            accentColor: "#3b82f6",
-            glowColor: "#60a5fa",
+            gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)",
+            glow: "#34D399",
           },
           {
             title: "Avg Shift",
             value: `${stats.avgHours} hrs`,
             hint: "Per logged shift",
+            badge: "Avg",
             icon: Timer,
-            bg: "bg-[#8b5cf6]",
-            tone: "bg-gradient-to-tr from-violet-600 to-purple-400 text-white shadow-purple-500/25",
-            accentColor: "#8b5cf6",
-            glowColor: "#a78bfa",
+            gradient: "linear-gradient(135deg, #0F766E 0%, #134E4A 100%)",
+            glow: "#2DD4BF",
           },
           {
             title: "On-Time Rate",
             value: `${stats.onTimeRate}%`,
             hint: "Punctuality score",
+            badge: "Score",
             icon: CheckCircle2,
-            bg: "bg-[#10b981]",
-            tone: "bg-gradient-to-tr from-emerald-600 to-teal-400 text-white shadow-emerald-500/25",
-            accentColor: "#10b981",
-            glowColor: "#34d399",
+            gradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)",
+            glow: "#A78BFA",
           },
           {
             title: "Late Arrivals",
             value: stats.lateCount,
             hint: ">15m past scheduled shift",
+            badge: "Late",
             icon: AlertCircle,
-            bg: Number(stats.lateCount) > 0 ? "bg-[#f59e0b]" : "bg-[#06b6d4]",
-            tone: "bg-gradient-to-tr from-rose-600 to-pink-400 text-white shadow-rose-500/25",
-            accentColor: "#f43f5e",
-            glowColor: "#fb7185",
+            gradient: Number(stats.lateCount) > 0
+              ? "linear-gradient(135deg, #BE123C 0%, #881337 100%)"
+              : "linear-gradient(135deg, #B45309 0%, #78350F 100%)",
+            glow: Number(stats.lateCount) > 0 ? "#FB7185" : "#FBBF24",
           },
-        ].map((stat, index) => {
+        ].map((stat) => {
           const Icon = stat.icon;
-          const useAdminCardStyle = role === "Chef" || role === "Server" || isDeliveryPartner;
           return (
             <article
               key={stat.title}
-              className={useAdminCardStyle
-                ? "group relative flex min-h-[140px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.1)] sm:p-5"
-                : `relative flex min-h-[140px] min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-transparent p-4 text-white shadow-[0_2px_10px_rgba(20,56,34,0.08)] sm:p-5 ${stat.bg}`}
+              className="relative flex min-h-[144px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-5 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)]"
+              style={{ background: stat.gradient }}
             >
-              {useAdminCardStyle && (
-                <div
-                  className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:opacity-35"
-                  style={{ backgroundColor: stat.glowColor }}
-                />
-              )}
-              <div className={`relative z-10 flex items-start ${useAdminCardStyle ? "justify-between gap-3" : "gap-3"}`}>
-                {!useAdminCardStyle && (
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/20 shadow-sm">
-                    <Icon size={24} strokeWidth={2.2} className="text-white" />
-                  </div>
-                )}
-                <div className={`min-w-0 ${useAdminCardStyle ? "flex-1" : "mt-0.5 flex-1"}`}>
-                  <h3 className={useAdminCardStyle ? "truncate text-[11px] font-bold uppercase tracking-wider text-slate-500" : "mb-1 truncate text-[12px] font-semibold opacity-90"}>{stat.title}</h3>
-                  <div className={useAdminCardStyle ? "mt-2.5 truncate text-[23px] font-black tracking-tight text-slate-800 sm:text-[27px]" : "truncate text-[24px] font-extrabold leading-none tracking-tight sm:text-[26px]"}>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-35 blur-2xl"
+                style={{ backgroundColor: stat.glow }}
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 left-6 h-24 w-24 rounded-full opacity-20 blur-2xl"
+                style={{ backgroundColor: stat.glow }}
+              />
+              <div className="relative z-10 flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-white/80">
+                    {stat.title}
+                  </h3>
+                  <div className="mt-2.5 truncate text-3xl font-black leading-none tracking-tight text-white">
                     {stat.value}
                   </div>
                 </div>
-                {useAdminCardStyle && (
-                  <div className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-110 ${stat.tone}`}>
-                    <Icon size={24} strokeWidth={2.3} />
-                  </div>
-                )}
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm">
+                  <Icon size={21} strokeWidth={2.2} />
+                </div>
               </div>
 
-              <div className={useAdminCardStyle ? "relative z-10 mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs" : "relative z-10 mt-5 flex items-center gap-2"}>
-                <div className={useAdminCardStyle ? "flex min-w-0 items-center gap-1.5" : "contents"}>
-                <span className={useAdminCardStyle ? "inline-flex shrink-0 items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-600 ring-1 ring-inset ring-emerald-500/20" : "inline-flex items-center gap-1 rounded-md bg-white/25 px-1.5 py-0.5 text-[11px] font-bold"}>
-                  Live
+              <div className="relative z-10 mt-4 flex items-center gap-2 rounded-xl border border-white/20 bg-black/20 px-3 py-1.5 text-xs backdrop-blur-sm">
+                <span className="inline-flex shrink-0 items-center rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  {stat.badge}
                 </span>
-                <span className={useAdminCardStyle ? "truncate font-medium text-slate-500" : "truncate text-[11px] font-medium opacity-75"}>{stat.hint}</span>
-                </div>
-                {useAdminCardStyle && <span className="h-2 w-2 shrink-0 rounded-full shadow-sm" style={{ backgroundColor: stat.accentColor }} />}
+                <span className="truncate font-medium text-white/85">{stat.hint}</span>
               </div>
-
-              {useAdminCardStyle ? (
-                <div
-                  className="absolute bottom-0 left-0 h-[3px] w-0 transition-all duration-300 group-hover:w-full"
-                  style={{ backgroundColor: stat.accentColor }}
-                />
-              ) : (
-                <div className="pointer-events-none absolute bottom-0 right-0 h-16 w-24 opacity-50">
-                  <svg viewBox="0 0 100 50" preserveAspectRatio="none" className="h-full w-full">
-                    <defs>
-                      <linearGradient id={`staff-att-grad-${index}`} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#ffffff" stopOpacity="0.4" />
-                        <stop offset="100%" stopColor="#ffffff" stopOpacity="0.0" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M0,50 L0,40 Q25,30 50,40 T100,20 L100,50 Z" fill={`url(#staff-att-grad-${index})`} />
-                    <path d="M0,40 Q25,30 50,40 T100,20" fill="none" stroke="#ffffff" strokeWidth="2.5" />
-                  </svg>
-                </div>
-              )}
             </article>
           );
         })}
@@ -928,9 +885,9 @@ export default function StaffAttendancePage({
             })}
           </div>
         ) : (
-        <div className="overflow-x-auto rounded-2xl border border-gray-100 shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200/90 shadow-sm">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-orange-100 bg-orange-50 text-[11px] font-bold uppercase tracking-wider text-orange-700">
+            <thead className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold uppercase tracking-wider text-slate-600">
               <tr>
                 <th className="px-5 py-3.5">Date</th>
                 <th className="px-4 py-3.5">Scheduled Shift</th>

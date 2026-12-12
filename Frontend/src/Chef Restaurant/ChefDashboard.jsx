@@ -181,30 +181,97 @@ const ChefDashboard = () => {
   }, [eventOrders]);
 
   const stats = [
-    { label: "Active Orders", value: orderCounts.active, detail: "Open kitchen orders", icon: UtensilsCrossed, tone: "bg-gradient-to-tr from-emerald-600 to-green-400 text-white shadow-emerald-500/25", accentColor: "#10b981", glowColor: "#34d399" },
-    { label: "Pending", value: orderCounts.pending, detail: "Waiting to start", icon: Clock3, tone: "bg-gradient-to-tr from-amber-500 to-yellow-400 text-white shadow-amber-500/25", accentColor: "#f59e0b", glowColor: "#fbbf24" },
-    { label: "Preparing", value: orderCounts.preparing, detail: "In progress", icon: Flame, tone: "bg-gradient-to-tr from-blue-600 to-cyan-400 text-white shadow-blue-500/25", accentColor: "#3b82f6", glowColor: "#60a5fa" },
-    { label: "Ready to Serve", value: orderCounts.ready, detail: "Plated & hot", icon: CheckCircle2, tone: "bg-gradient-to-tr from-violet-600 to-purple-400 text-white shadow-purple-500/25", accentColor: "#8b5cf6", glowColor: "#a78bfa" },
+    {
+      label: "Active Orders",
+      value: orderCounts.active,
+      detail: "Open kitchen orders",
+      badge: "Live",
+      icon: UtensilsCrossed,
+      gradient: "linear-gradient(135deg, #047857 0%, #064E3B 100%)",
+      glow: "#34D399",
+    },
+    {
+      label: "Pending",
+      value: orderCounts.pending,
+      detail: "Waiting to start",
+      badge: "Queue",
+      icon: Clock3,
+      gradient: "linear-gradient(135deg, #B45309 0%, #78350F 100%)",
+      glow: "#FBBF24",
+    },
+    {
+      label: "Preparing",
+      value: orderCounts.preparing,
+      detail: "In progress",
+      badge: "Cooking",
+      icon: Flame,
+      gradient: "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%)",
+      glow: "#60A5FA",
+    },
+    {
+      label: "Ready to Serve",
+      value: orderCounts.ready,
+      detail: "Plated & hot",
+      badge: "Ready",
+      icon: CheckCircle2,
+      gradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)",
+      glow: "#A78BFA",
+    },
   ];
 
   return (
     <main className="space-y-6">
-      <header className="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Kitchen workspace</p>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900">Welcome{profileName ? `, ${profileName}` : ""}</h1>
-        </div>
-        <div className="flex items-center gap-3">
-          {lastUpdated && <span className="text-xs text-slate-500">Updated {lastUpdated.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>}
-          <button type="button" onClick={() => loadDashboard(true)} disabled={loading} className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60">
-            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
-            Refresh
-          </button>
-        </div>
-      </header>
+      <section className="group relative isolate overflow-hidden rounded-2xl border border-emerald-900/20 bg-white shadow-[0_14px_34px_-12px_rgba(6,78,59,0.28)]">
+        <div
+          className="relative overflow-hidden px-5 py-6 text-white md:px-7 md:py-7"
+          style={{ background: "linear-gradient(135deg, #0C3F2E 0%, #07271D 58%, #041611 100%)" }}
+        >
+          <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-emerald-400/20 blur-3xl transition-transform duration-500 group-hover:scale-110" />
+          <div className="pointer-events-none absolute -bottom-14 left-1/3 h-44 w-44 rounded-full bg-teal-400/15 blur-3xl" />
 
-      {/* Attendance Banner */}
-      <AttendanceWidget variant="dashboard" />
+          <div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-200 backdrop-blur-sm">
+                <UtensilsCrossed size={13} className="text-emerald-300" /> Kitchen Workspace
+              </div>
+              <h1 className="mt-3 font-serif text-2xl font-bold tracking-tight text-white md:text-3xl">
+                Welcome back{profileName ? `, ${profileName}` : ""}!
+              </h1>
+              <p className="mt-1.5 text-xs text-white/75 md:text-sm">
+                Monitor live kitchen tickets, track dish preparation, and coordinate service with dining staff.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              {lastUpdated && (
+                <span className="rounded-xl border border-white/15 bg-black/20 px-3 py-2 text-xs font-medium text-white/80 backdrop-blur-sm">
+                  Updated {lastUpdated.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => loadDashboard(true)}
+                disabled={loading}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/20 disabled:opacity-60"
+              >
+                <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
+                Refresh
+              </button>
+              <Link
+                to="/chef/orders"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#0A4731] shadow-sm transition hover:bg-emerald-50"
+              >
+                <Flame size={14} />
+                <span>Kitchen Orders</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative z-10 border-t border-slate-100 bg-gradient-to-r from-slate-50/80 to-emerald-50/40">
+          <AttendanceWidget variant="dashboard" embedded />
+        </div>
+      </section>
 
       {/* Confirmed Event Orders Banner */}
       {upcomingEventOrders.length > 0 && (
@@ -239,37 +306,37 @@ const ChefDashboard = () => {
           return (
             <article
               key={stat.label}
-              className="group relative flex min-h-[140px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.1)] sm:p-5"
+              className="relative flex min-h-[144px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 p-5 text-white shadow-[0_12px_26px_-10px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-10px_rgba(15,23,42,0.5)]"
+              style={{ background: stat.gradient }}
             >
-              <div
-                className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:opacity-35"
-                style={{ backgroundColor: stat.glowColor }}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-35 blur-2xl"
+                style={{ backgroundColor: stat.glow }}
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 left-6 h-24 w-24 rounded-full opacity-20 blur-2xl"
+                style={{ backgroundColor: stat.glow }}
               />
               <div className="relative z-10 flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-[11px] font-bold uppercase tracking-wider text-slate-500">{stat.label}</h3>
-                  <div className="mt-2.5 truncate text-[23px] font-black tracking-tight text-slate-800 sm:text-[27px]">
+                  <h3 className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-white/80">{stat.label}</h3>
+                  <div className="mt-2.5 truncate text-3xl font-black leading-none tracking-tight text-white">
                     {loading ? "..." : stat.value}
                   </div>
                 </div>
-                <div className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-110 ${stat.tone}`}>
-                  <Icon size={24} strokeWidth={2.3} />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white shadow-inner backdrop-blur-sm">
+                  <Icon size={22} strokeWidth={2.2} />
                 </div>
               </div>
 
-              <div className="relative z-10 mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-                <div className="flex min-w-0 items-center gap-1.5">
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-600 ring-1 ring-inset ring-emerald-500/20">
-                    Live
-                  </span>
-                  <span className="truncate font-medium text-slate-500">{stat.detail}</span>
-                </div>
-                <span className="h-2 w-2 shrink-0 rounded-full shadow-sm" style={{ backgroundColor: stat.accentColor }} />
+              <div className="relative z-10 mt-4 flex items-center gap-2 rounded-xl border border-white/20 bg-black/20 px-3 py-1.5 text-xs backdrop-blur-sm">
+                <span className="inline-flex shrink-0 items-center rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  {stat.badge}
+                </span>
+                <span className="truncate font-medium text-white/85">{stat.detail}</span>
               </div>
-              <div
-                className="absolute bottom-0 left-0 h-[3px] w-0 transition-all duration-300 group-hover:w-full"
-                style={{ backgroundColor: stat.accentColor }}
-              />
             </article>
           );
         })}
