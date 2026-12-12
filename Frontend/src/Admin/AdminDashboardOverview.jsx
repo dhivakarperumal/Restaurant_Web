@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  AlertTriangle, ArrowRight, ArrowUpRight, CalendarDays, Flame, Layers, Plus, Receipt,
+  AlertTriangle, ArrowRight, ArrowUpRight, CalendarDays, Flame, Layers, Receipt,
   ChefHat, CircleDollarSign, Clock3, CreditCard, CookingPot, Package,
   PackageCheck, ShoppingBag, Sparkles, Table2,
   TrendingUp, Users, UtensilsCrossed,
@@ -464,8 +464,8 @@ const AdminDashboardOverview = () => {
         <div className="pointer-events-none absolute -right-12 -top-14 h-52 w-52 rounded-full bg-emerald-400/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-16 left-1/3 h-44 w-44 rounded-full bg-amber-300/10 blur-3xl" />
 
-        <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="min-w-0 max-w-2xl">
+        <div className="relative z-10">
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-white/10 px-3 py-1 text-emerald-100 backdrop-blur-sm">
                 <Sparkles size={12} className="text-amber-300" />
@@ -503,33 +503,6 @@ const AdminDashboardOverview = () => {
             </div>
           </div>
 
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-end">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => navigate('/admin/billing/new')}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#0A4731] shadow-md transition hover:-translate-y-0.5 hover:bg-emerald-50"
-              >
-                <Plus size={15} strokeWidth={2.5} />
-                New Order
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/admin/orders')}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
-              >
-                View All Orders
-                <ArrowRight size={14} />
-              </button>
-            </div>
-
-            {period === 'custom' && (
-              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/15 bg-black/15 p-1.5 backdrop-blur-sm">
-                <input type="date" aria-label="Start date" value={customFrom} onChange={(event) => setCustomFrom(event.target.value)} className="h-8 rounded-lg border border-white/20 bg-white px-2 text-xs text-slate-800" />
-                <input type="date" aria-label="End date" value={customTo} onChange={(event) => setCustomTo(event.target.value)} className="h-8 rounded-lg border border-white/20 bg-white px-2 text-xs text-slate-800" />
-              </div>
-            )}
-          </div>
         </div>
       </section>
 
@@ -633,13 +606,21 @@ const AdminDashboardOverview = () => {
                 <p className="truncate text-[11px] text-slate-500">Order volume across selected timeline</p>
               </div>
             </div>
-            <label className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-[11px] font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-white">
-              <CalendarDays size={13} className="text-[#EA580C]" />
-              <span className="sr-only">Order overview date range</span>
-              <select value={period} onChange={(event) => setPeriod(event.target.value)} aria-label="Order overview date range" className="max-w-[120px] bg-transparent outline-none">
-                {PERIODS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-              </select>
-            </label>
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-[11px] font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-white">
+                <CalendarDays size={13} className="text-[#EA580C]" />
+                <span className="sr-only">Order overview date range</span>
+                <select value={period} onChange={(event) => setPeriod(event.target.value)} aria-label="Order overview date range" className="max-w-[120px] bg-transparent outline-none">
+                  {PERIODS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </label>
+              {period === 'custom' && (
+                <>
+                  <input type="date" aria-label="Start date" value={customFrom} onChange={(event) => setCustomFrom(event.target.value)} className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-2 text-[11px] text-slate-700" />
+                  <input type="date" aria-label="End date" value={customTo} onChange={(event) => setCustomTo(event.target.value)} className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-2 text-[11px] text-slate-700" />
+                </>
+              )}
+            </div>
           </div>
 
           <div className="mb-3 grid grid-cols-3 gap-2 rounded-xl border border-slate-200/70 bg-slate-50/75 p-2.5 text-xs">

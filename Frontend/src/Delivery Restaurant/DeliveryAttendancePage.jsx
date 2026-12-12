@@ -339,23 +339,16 @@ export default function DeliveryAttendancePage() {
       <div className="mx-auto max-w-[1500px]">
 
         {/* ─── PAGE HEADER ─── */}
-        <div className="mb-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#39804f]">Delivery Partner</p>
-          <div className="mt-0.5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h1 className="text-2xl font-bold text-[#17231c]">Attendance &amp; Shift Log</h1>
-              <p className="mt-0.5 text-sm text-gray-500">Mark your daily duty check-in, track working hours, and view attendance records.</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={refreshAll} disabled={loading} aria-label="Refresh"
-                className="grid h-10 w-10 place-items-center rounded-lg border border-[#dce6de] bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-50">
-                <RefreshCw size={16} className={loading ? "animate-spin text-emerald-600" : ""} />
-              </button>
-              <button type="button" onClick={handleExport}
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#dce6de] bg-white px-3 text-sm font-semibold text-gray-700 hover:bg-gray-50">
-                <Download size={15} /> Export CSV
-              </button>
-            </div>
+        <div className="mb-6 flex justify-end">
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={refreshAll} disabled={loading} aria-label="Refresh"
+              className="grid h-10 w-10 place-items-center rounded-lg border border-[#dce6de] bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-50">
+              <RefreshCw size={16} className={loading ? "animate-spin text-emerald-600" : ""} />
+            </button>
+            <button type="button" onClick={handleExport}
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#dce6de] bg-white px-3 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+              <Download size={15} /> Export CSV
+            </button>
           </div>
         </div>
 
